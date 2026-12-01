@@ -1,0 +1,1 @@
+# Preencha ADSENSE_PUBLISHER_ID em gerar_site.py quando sua conta Google AdSense for criada.

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Pesquisar Jogos Passados e Estatísticas | Oráculo da Bola</title>
+  <meta name="description" content="Pesquise resultados e estatísticas detalhadas (posse, xG, chutes, escanteios, passes, gols evitados) de mais de 95,456 jogos passados de futebol." />
+  <link rel="canonical" href="https://oraculodabola.com.br/jogos-passados/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Pesquisar Jogos Passados e Estatísticas | Oráculo da Bola" />
+  <meta property="og:description" content="Pesquise resultados e estatísticas detalhadas (posse, xG, chutes, escanteios, passes, gols evitados) de mais de 95,456 jogos passados de futebol." />
+  <meta property="og:url" content="https://oraculodabola.com.br/jogos-passados/" />
+  <meta property="og:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  
+  
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Pesquisar Jogos Passados</div>
+      <a class="appbar-btn" href="../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+    <div id="historicoApp">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+        Pesquisar Jogos Passados (95,456 partidas)
+      </h1>
+      <div class="card">
+        <div class="search-bar-wrap">
+          <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          <input type="search" id="histQuery" class="form-control" placeholder="Pesquisar time, confronto (A x B) ou liga..." />
+          <button type="button" id="histClear" class="search-clear" aria-label="Limpar">✕</button>
+        </div>
+        <div id="histAnos" class="chips-scroll" style="margin-top:8px;"></div>
+        <div style="margin-top:8px;">
+          <select id="histLiga" class="form-control">
+            <option value="">Todas as Competições</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="histResumo" style="font-size:0.82rem;color:var(--muted);font-weight:600;margin:6px 4px;"></div>
+      <div id="histLista"></div>
+
+      <div style="margin-top:14px;">
+        <button type="button" id="histCarregarMais" class="app-btn app-btn-outline" style="display:none;">Carregar mais jogos</button>
+      </div>
+    </div>
+    
+  </main>
+
+  
+    <div id="matchDetailOverlay" class="screen-overlay" role="dialog" aria-modal="true" aria-label="Estatísticas da Partida">
+      <header class="appbar">
+        <div class="appbar-inner">
+          <button type="button" class="appbar-btn" data-close-overlay="matchDetailOverlay" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+          <div class="appbar-title">Estatísticas da Partida</div>
+          <span></span>
+        </div>
+      </header>
+      <div id="matchDetailBody" class="screen-overlay-body"></div>
+      <div class="disclaimer-footer">
+        <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+      </div>
+    </div>
+    
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../sobre/">Sobre</a>
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+      <a href="../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

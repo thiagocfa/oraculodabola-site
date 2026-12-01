@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Sobre o Aplicativo | Oráculo da Bola</title>
+  <meta name="description" content="Conheça o Oráculo da Bola e como funcionam as estatísticas e estimativas de futebol com Machine Learning." />
+  <link rel="canonical" href="https://oraculodabola.com.br/sobre/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Sobre o Aplicativo | Oráculo da Bola" />
+  <meta property="og:description" content="Conheça o Oráculo da Bola e como funcionam as estatísticas e estimativas de futebol com Machine Learning." />
+  <meta property="og:url" content="https://oraculodabola.com.br/sobre/" />
+  <meta property="og:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  
+  
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Sobre o Aplicativo</div>
+      <a class="appbar-btn" href="../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+    <article class="card prose" style="padding:18px;">
+      <h2>Objetivo do Aplicativo</h2>
+      <p>
+        Este aplicativo e site foram desenvolvidos para analisar estatísticas de desempenho de times de futebol e fornecer
+        probabilidades de resultados de partidas utilizando técnicas de Machine Learning (Aprendizado de Máquina).
+      </p>
+
+      <h2>Como funciona?</h2>
+      <p><strong>1. Seleção:</strong> Você escolhe a liga e, em seguida, os times da casa e visitante para a partida da qual deseja as probabilidades — ou combina qualquer confronto em <em>Faça do seu jeito</em> (inclusive em <em>Campo Neutro</em>).</p>
+      <p><strong>2. Coleta de Dados:</strong> O sistema busca as médias estatísticas recentes de ambos os times em diversas categorias (mais de 95,456 jogos em 28 ligas e dezenas de copas), como posse de bola, finalizações, escanteios, xG e passes certos.</p>
+      <p><strong>3. Modelo Preditivo:</strong> Esses dados são processados por modelos de Machine Learning (XGBoost com regressão de Poisson, correção de Dixon-Coles, Elo Rating e k-NN) treinados com milhares de jogos históricos.</p>
+      <p><strong>4. Resultado:</strong> O modelo calcula as probabilidades percentuais para vitória da casa, empate e vitória do visitante, além da expectativa de gols (xG), escanteios, finalizações e passes.</p>
+      <p><strong>5. Informações Adicionais:</strong> Além das probabilidades, exibimos a comparação das médias estatísticas recentes dos times, o histórico dos últimos jogos, tabelas de classificação atualizadas e pesquisa completa de jogos passados.</p>
+
+      <p style="font-style:italic;margin-top:16px;">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+
+      <div style="margin:18px 0 8px;display:flex;flex-direction:column;gap:12px;"><button type="button" class="app-btn app-btn-pwa js-pwa-install">📲 Instalar App (iPhone / Navegador)</button><a class="app-btn app-btn-play" href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">📱 Baixe nosso App Android</a></div>
+
+      <hr class="divider" />
+      <p style="font-size:0.86rem;color:var(--muted);">
+        Consulte também nossa <a href="../privacidade/">Política de Privacidade</a>, os <a href="../termos/">Termos de Uso</a> ou fale conosco em <a href="../contato/">Contato</a>.
+      </p>
+    </article>
+    
+  </main>
+
+  
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../sobre/">Sobre</a>
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+      <a href="../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
