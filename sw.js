@@ -1,11 +1,11 @@
-const CACHE_NAME = 'oraculo-pwa-v1';
+const CACHE_NAME = 'oraculo-pwa-v2';
 const CORE_ASSETS = [
-  '/',
-  '/assets/styles.css',
-  '/assets/app.js',
-  '/assets/oraculo_logo.png',
-  '/assets/oraculo_icone.png',
-  '/manifest.json'
+  './',
+  './assets/styles.css',
+  './assets/app.js',
+  './assets/oraculo_logo.png',
+  './assets/oraculo_icone.png',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
