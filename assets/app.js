@@ -274,14 +274,47 @@
   }
 
   // Abre a tela cheia "Probabilidade da Partida" (overlay estilo push do Flutter)
+  let probReqSeq = 0;
+
+  function buildNeutralToggleHtml(checked, disabled) {
+    return `
+      <label class="neutral-toggle-bar ${checked ? 'checked' : ''}">
+        <input type="checkbox" id="probToggleCampoNeutro" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
+        <div>
+          <div style="font-weight:700;line-height:1.25;">🏟️ Jogo sem mandante (campo neutro)</div>
+          <div style="font-size:0.75rem;color:var(--muted);">
+            ${checked ? 'Simulação espelhada ativa (sem fator casa).' : 'Marque para recalcular sem vantagem do time mandante.'}
+          </div>
+        </div>
+      </label>
+    `;
+  }
+
   async function abrirTelaProbabilidade(payload, nomeCasa, nomeFora) {
     const ov = document.getElementById('probOverlay');
     const body = document.getElementById('probOverlayBody');
     if (!ov || !body) return;
 
+    const mySeq = ++probReqSeq;
+    const isNeutroReq = Boolean(payload && payload.campo_neutro);
+    const podeAlternarNeutro = Boolean(payload && payload.id_casa && payload.id_fora);
+
     ov.classList.add('open');
     document.body.style.overflow = 'hidden';
-    body.innerHTML = '<div class="loader-wrap"><div class="loader"></div><p style="margin-top:12px;">Calculando probabilidades...</p></div>';
+    body.innerHTML =
+      (podeAlternarNeutro ? buildNeutralToggleHtml(isNeutroReq, true) : '') +
+      '<div class="loader-wrap"><div class="loader"></div><p style="margin-top:12px;">' +
+      (isNeutroReq ? 'Calculando probabilidades (campo neutro)...' : 'Calculando probabilidades...') +
+      '</p></div>';
+
+    function bindNeutralToggle() {
+      const chk = document.getElementById('probToggleCampoNeutro');
+      if (!chk || !podeAlternarNeutro) return;
+      chk.addEventListener('change', () => {
+        const nextPayload = Object.assign({}, payload, { campo_neutro: chk.checked });
+        abrirTelaProbabilidade(nextPayload, nomeCasa, nomeFora);
+      });
+    }
 
     try {
       const resp = await fetch(API_BASE + '/prever', {
@@ -290,23 +323,33 @@
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
+      if (mySeq !== probReqSeq) return;
       if (!resp.ok || data.erro) {
-        body.innerHTML = `
-          <div class="card" style="text-align:center;padding:24px;">
+        body.innerHTML =
+          (podeAlternarNeutro ? buildNeutralToggleHtml(isNeutroReq, false) : '') +
+          `<div class="card" style="text-align:center;padding:24px;">
             <p style="color:#C62828;margin-bottom:14px;">${escHtml(data.erro || ('Erro na API: ' + resp.status))}</p>
             <button type="button" class="app-btn" id="btnRetryProb" style="max-width:240px;margin:0 auto;">Tentar Novamente</button>
           </div>`;
+        bindNeutralToggle();
         const retry = document.getElementById('btnRetryProb');
         if (retry) retry.addEventListener('click', () => abrirTelaProbabilidade(payload, nomeCasa, nomeFora));
         return;
       }
-      body.innerHTML = buildPredictionResultHtml(data, nomeCasa, nomeFora, payload.campo_neutro);
+      const isNeutroFinal = Boolean(isNeutroReq || data.campo_neutro);
+      body.innerHTML =
+        (podeAlternarNeutro ? buildNeutralToggleHtml(isNeutroFinal, false) : '') +
+        buildPredictionResultHtml(data, nomeCasa, nomeFora, isNeutroFinal);
+      bindNeutralToggle();
     } catch (err) {
-      body.innerHTML = `
-        <div class="card" style="text-align:center;padding:24px;">
+      if (mySeq !== probReqSeq) return;
+      body.innerHTML =
+        (podeAlternarNeutro ? buildNeutralToggleHtml(isNeutroReq, false) : '') +
+        `<div class="card" style="text-align:center;padding:24px;">
           <p style="color:#C62828;margin-bottom:14px;">Erro de conexão com o servidor. O servidor pode estar iniciando — tente novamente em alguns segundos.</p>
           <button type="button" class="app-btn" id="btnRetryProb" style="max-width:240px;margin:0 auto;">Tentar Novamente</button>
         </div>`;
+      bindNeutralToggle();
       const retry = document.getElementById('btnRetryProb');
       if (retry) retry.addEventListener('click', () => abrirTelaProbabilidade(payload, nomeCasa, nomeFora));
     }
@@ -533,12 +576,13 @@
   }
 
   // =========================================================================
-  // 3. PESQUISAR JOGOS PASSADOS (HistoricalMatchesScreen + DetailScreen)
+  // 3. PESQUISAR JOGOS POR TIME (Próximos Agendados + Histórico Encerrado)
   // =========================================================================
   const histRoot = document.getElementById('historicoApp');
   if (histRoot) {
     const qInput = document.getElementById('histQuery');
     const qClear = document.getElementById('histClear');
+    const statusBox = document.getElementById('histStatus');
     const anosBox = document.getElementById('histAnos');
     const ligaSel = document.getElementById('histLiga');
     const listaEl = document.getElementById('histLista');
@@ -547,13 +591,40 @@
     const detailOverlay = document.getElementById('matchDetailOverlay');
     const detailBody = document.getElementById('matchDetailBody');
 
+    let selectedStatus = 'todos';
     let selectedAno = '';
     let selectedLiga = '';
     let jogos = [];
     let total = 0;
+    let totalFuturos = 0;
+    let totalPassados = 0;
     let hasMore = false;
     let lastQ = '';
     let timer = null;
+
+    function renderStatusChips() {
+      if (!statusBox) return;
+      const opcoes = [
+        { val: 'todos', label: 'Todos os jogos' },
+        { val: 'agendados', label: '📅 Próximos' },
+        { val: 'encerrados', label: '✅ Encerrados' }
+      ];
+      statusBox.innerHTML = '';
+      opcoes.forEach(op => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (op.val === selectedStatus ? ' active' : '');
+        btn.textContent = op.label;
+        btn.addEventListener('click', () => {
+          if (selectedStatus === op.val) return;
+          selectedStatus = op.val;
+          statusBox.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          buscarJogos(true);
+        });
+        statusBox.appendChild(btn);
+      });
+    }
 
     function popularSelectLigas(ligas) {
       const prev = selectedLiga;
@@ -572,7 +643,7 @@
 
     async function carregarFiltros() {
       try {
-        const r = await fetch(API_BASE + '/historico/filtros');
+        const r = await fetch(API_BASE + '/historico/filtros?incluir_futuros=1');
         const d = await r.json();
         const anos = [''].concat(d.anos || []);
         anosBox.innerHTML = '';
@@ -580,7 +651,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'chip' + (a === selectedAno ? ' active' : '');
-          btn.textContent = a || 'Todos';
+          btn.textContent = a || 'Todos os anos';
           btn.addEventListener('click', () => {
             selectedAno = a;
             anosBox.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -593,6 +664,21 @@
       } catch (_) {}
     }
 
+    function abrirJogoItem(j) {
+      if (j && j.futuro) {
+        const payload = {
+          modelo: j.modelo_utilizado || 'Agenda Automática',
+          id_casa: Number(j.id_casa),
+          id_fora: Number(j.id_fora),
+          game_date: j.data_jogo,
+          campo_neutro: Boolean(j.campo_neutro)
+        };
+        abrirTelaProbabilidade(payload, j.time_casa, j.time_fora);
+      } else if (j) {
+        abrirDetalheJogo(j);
+      }
+    }
+
     function renderLista() {
       if (!jogos.length) {
         resumoEl.textContent = '';
@@ -600,27 +686,70 @@
         btnMais.style.display = 'none';
         return;
       }
-      resumoEl.textContent = `Exibindo ${jogos.length} de ${total} jogos`;
-      listaEl.innerHTML = jogos.map((j, idx) => `
-        <div class="hist-match-card" data-idx="${idx}">
-          <div class="hm-top">
-            <span>${escHtml(j.nome_liga)}${j.pais ? ' • ' + escHtml(j.pais) : ''}</span>
-            <span>${escHtml(j.data)}</span>
-          </div>
-          <div class="hm-score-row">
-            <span style="flex:1;text-align:right;">${escHtml(j.time_casa)}</span>
-            <span class="hm-score-box">${j.placar_casa ?? '-'} × ${j.placar_fora ?? '-'}</span>
-            <span style="flex:1;text-align:left;">${escHtml(j.time_fora)}</span>
-          </div>
-          <div class="hm-foot">
-            <span>${j.estadio ? '🏟️ ' + escHtml(j.estadio) : ''}</span>
-            <span style="color:var(--primary);font-weight:600;">Ver estatísticas ›</span>
-          </div>
-        </div>
-      `).join('');
+      if (totalFuturos > 0 && totalPassados > 0) {
+        resumoEl.textContent = `Exibindo ${jogos.length} de ${total} jogos (${totalFuturos} agendados • ${totalPassados} encerrados)`;
+      } else {
+        resumoEl.textContent = `Exibindo ${jogos.length} de ${total} jogos`;
+      }
 
+      let html = '';
+      let mostrouHdrFut = false;
+      let mostrouHdrPas = false;
+
+      jogos.forEach((j, idx) => {
+        if (j.futuro && !mostrouHdrFut) {
+          mostrouHdrFut = true;
+          html += `<div class="hist-section-hdr">📅 Próximos Jogos (${totalFuturos})</div>`;
+        } else if (!j.futuro && !mostrouHdrPas && (mostrouHdrFut || totalFuturos > 0)) {
+          mostrouHdrPas = true;
+          html += `<div class="hist-section-hdr past">✅ Jogos Encerrados (${totalPassados})</div>`;
+        }
+
+        if (j.futuro) {
+          const dataHora = j.horario ? `${j.data} • ${j.horario}` : j.data;
+          const centro = j.horario ? `🕒 ${j.horario}` : 'VS';
+          const pill = j.campo_neutro ? 'Agendado • Campo Neutro' : 'Agendado';
+          html += `
+            <div class="hist-match-card future" data-idx="${idx}">
+              <div class="hm-top">
+                <span>${escHtml(j.nome_liga)}${j.pais ? ' • ' + escHtml(j.pais) : ''}</span>
+                <span>${escHtml(dataHora)}</span>
+              </div>
+              <div class="hm-score-row">
+                <span style="flex:1;text-align:right;">${escHtml(j.time_casa)}</span>
+                <span class="hm-badge-future">${escHtml(centro)}</span>
+                <span style="flex:1;text-align:left;">${escHtml(j.time_fora)}</span>
+              </div>
+              <div class="hm-foot">
+                <span class="hm-status-pill">${escHtml(pill)}</span>
+                <span style="color:var(--primary);font-weight:700;">Ver previsão ›</span>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="hist-match-card" data-idx="${idx}">
+              <div class="hm-top">
+                <span>${escHtml(j.nome_liga)}${j.pais ? ' • ' + escHtml(j.pais) : ''}</span>
+                <span>${escHtml(j.data)}</span>
+              </div>
+              <div class="hm-score-row">
+                <span style="flex:1;text-align:right;">${escHtml(j.time_casa)}</span>
+                <span class="hm-score-box">${j.placar_casa ?? '-'} × ${j.placar_fora ?? '-'}</span>
+                <span style="flex:1;text-align:left;">${escHtml(j.time_fora)}</span>
+              </div>
+              <div class="hm-foot">
+                <span>${j.estadio ? '🏟️ ' + escHtml(j.estadio) : ''}</span>
+                <span style="color:var(--primary);font-weight:600;">Ver estatísticas ›</span>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      listaEl.innerHTML = html;
       listaEl.querySelectorAll('.hist-match-card').forEach(card => {
-        card.addEventListener('click', () => abrirDetalheJogo(jogos[Number(card.dataset.idx)]));
+        card.addEventListener('click', () => abrirJogoItem(jogos[Number(card.dataset.idx)]));
       });
       btnMais.style.display = hasMore ? 'block' : 'none';
     }
@@ -636,7 +765,12 @@
         btnMais.disabled = true;
       }
 
-      const params = new URLSearchParams({ limit: '30', offset: String(offset) });
+      const params = new URLSearchParams({
+        limit: '30',
+        offset: String(offset),
+        incluir_futuros: '1',
+        status: selectedStatus
+      });
       if (q) params.set('q', q);
       if (selectedAno) params.set('ano', selectedAno);
       if (selectedLiga) params.set('liga_id', selectedLiga);
@@ -656,6 +790,8 @@
           jogos = jogos.concat(novos);
         }
         total = d.total || jogos.length;
+        totalFuturos = Number(d.total_futuros || 0);
+        totalPassados = Number(d.total_passados || 0);
         hasMore = Boolean(d.has_more);
         renderLista();
       } catch (_) {
@@ -761,6 +897,7 @@
     });
     btnMais.addEventListener('click', () => buscarJogos(false));
 
+    renderStatusChips();
     carregarFiltros();
     buscarJogos(true);
   }

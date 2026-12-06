@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oraculo-pwa-v2';
+const CACHE_NAME = 'oraculo-pwa-v3';
 const CORE_ASSETS = [
   './',
   './assets/styles.css',
