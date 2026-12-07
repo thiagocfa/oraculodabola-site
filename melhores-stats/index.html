@@ -7,13 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
-  <title>Times com Melhores Stats | Oráculo da Bola</title>
-  <meta name="description" content="Veja os times com melhores médias de gols, posse, escanteios, chutes e passes nas 28 ligas monitoradas." />
+  <title>Times com Melhores Stats — Rankings Personalizáveis | Oráculo da Bola</title>
+  <meta name="description" content="Monte rankings personalizados de médias de gols, posse, escanteios, finalizações e xG escolhendo quantidade de jogos, liga, país, ano e mando de campo." />
   <link rel="canonical" href="https://thiagocfa.github.io/oraculodabola-site/melhores-stats/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Oráculo da Bola" />
-  <meta property="og:title" content="Times com Melhores Stats | Oráculo da Bola" />
-  <meta property="og:description" content="Veja os times com melhores médias de gols, posse, escanteios, chutes e passes nas 28 ligas monitoradas." />
+  <meta property="og:title" content="Times com Melhores Stats — Rankings Personalizáveis | Oráculo da Bola" />
+  <meta property="og:description" content="Monte rankings personalizados de médias de gols, posse, escanteios, finalizações e xG escolhendo quantidade de jogos, liga, país, ano e mando de campo." />
   <meta property="og:url" content="https://thiagocfa.github.io/oraculodabola-site/melhores-stats/" />
   <meta property="og:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
   <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
@@ -30,211 +30,108 @@
   <header class="appbar">
     <div class="appbar-inner">
       <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
-      <div class="appbar-title">Selecione a Liga (Stats)</div>
+      <div class="appbar-title">Melhores Stats</div>
       <a class="appbar-btn" href="../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
     </div>
   </header>
 
   <main class="app-main">
     
-      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Selecione a Liga (Stats)</h1>
-      <div>
-      <a class="list-card" href="./brasileirao-serie-a-325/">
-        <div>
-          <div class="list-card-title">Brasileirão Série A</div>
-          <div class="list-card-sub">Brasil</div>
+      <h1 style="text-align:center;font-size:1.45rem;font-weight:700;margin:4px 0 8px;">Melhores Stats Personalizáveis</h1>
+      <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+        Combine quantidade de jogos, país, liga, ano, mando de campo e estatística para montar seu ranking sob medida.
+      </p>
+      
+    <div id="melhoresStatsApp" data-default-liga="" data-default-liga-nome="" data-auto-load="1">
+      <div class="card">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">Média dos últimos jogos</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div id="msNJogosChips" class="chips-scroll" style="flex:1;min-width:180px;"></div>
+          <input type="number" id="msNJogosCustom" class="ms-custom-n" min="1" max="100" placeholder="Outro" title="Quantidade personalizada de jogos" />
         </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./brasileirao-serie-b-390/">
-        <div>
-          <div class="list-card-title">Brasileirão Série B</div>
-          <div class="list-card-sub">Brasil</div>
+
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 4px;">Mando de campo</div>
+        <div id="msMandoChips" class="chips-scroll"></div>
+
+        <div class="ms-filter-grid">
+          <div class="ms-field">
+            <label for="msPais">País</label>
+            <select id="msPais" class="form-control"><option value="">Todos os países</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msLiga">Liga / Competição</label>
+            <select id="msLiga" class="form-control"><option value="">Todas as Ligas / Copas</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msAno">Ano</label>
+            <select id="msAno" class="form-control"><option value="">Todos os anos</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msStat">Estatística</label>
+            <select id="msStat" class="form-control"><option value="">Todas as estatísticas</option></select>
+          </div>
         </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./brasileirao-serie-c-1281/">
-        <div>
-          <div class="list-card-title">Brasileirão Série C</div>
-          <div class="list-card-sub">Brasil</div>
+
+        <details class="ms-more-details">
+          <summary>Mais filtros (continente, tipo, ordem, top, mínimo de jogos) <span>▾</span></summary>
+          <div class="ms-filter-grid" style="margin-top:8px;">
+            <div class="ms-field">
+              <label for="msContinente">Continente</label>
+              <select id="msContinente" class="form-control"><option value="">Todos os continentes</option></select>
+            </div>
+            <div class="ms-field">
+              <label for="msTipo">Tipo de Competição</label>
+              <select id="msTipo" class="form-control">
+                <option value="todos">Todos (Ligas e Copas)</option>
+                <option value="liga">Somente Ligas</option>
+                <option value="copa">Somente Copas</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msOrdem">Ordenação</label>
+              <select id="msOrdem" class="form-control">
+                <option value="desc">Maiores médias</option>
+                <option value="asc">Menores médias</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msTop">Quantidade por ranking</label>
+              <select id="msTop" class="form-control">
+                <option value="">Padrão (Top 5 / Top 15)</option>
+                <option value="5">Top 5</option>
+                <option value="10">Top 10</option>
+                <option value="20">Top 20</option>
+                <option value="30">Top 30</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msMinJogos">Mínimo de jogos do time</label>
+              <select id="msMinJogos" class="form-control">
+                <option value="">Automático</option>
+                <option value="1">Mín. 1 jogo</option>
+                <option value="3">Mín. 3 jogos</option>
+                <option value="5">Mín. 5 jogos</option>
+                <option value="10">Mín. 10 jogos</option>
+                <option value="15">Mín. 15 jogos</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="ms-actions">
+          <button type="button" id="msAplicar" class="app-btn" style="flex:2;">Aplicar filtros</button>
+          <button type="button" id="msLimpar" class="app-btn app-btn-outline" style="flex:1;">Limpar</button>
         </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./bundesliga-35/">
-        <div>
-          <div class="list-card-title">Bundesliga</div>
-          <div class="list-card-sub">Alemanha</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./2-bundesliga-44/">
-        <div>
-          <div class="list-card-title">2 Bundesliga</div>
-          <div class="list-card-sub">Alemanha</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-profesional-de-futbol-155/">
-        <div>
-          <div class="list-card-title">Liga Profesional de Futbol</div>
-          <div class="list-card-sub">Argentina</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./primera-nacional-703/">
-        <div>
-          <div class="list-card-title">Primera Nacional</div>
-          <div class="list-card-sub">Argentina</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./saudi-pro-league-955/">
-        <div>
-          <div class="list-card-title">Saudi Pro League</div>
-          <div class="list-card-sub">Arábia Saudita</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./pro-league-38/">
-        <div>
-          <div class="list-card-title">Pro League</div>
-          <div class="list-card-sub">Bélgica</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-de-ascenso-1240/">
-        <div>
-          <div class="list-card-title">Liga de Ascenso</div>
-          <div class="list-card-sub">Chile</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-de-primera-11653/">
-        <div>
-          <div class="list-card-title">Liga de Primera</div>
-          <div class="list-card-sub">Chile</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./categoria-primera-b-1238/">
-        <div>
-          <div class="list-card-title">Categoria Primera B</div>
-          <div class="list-card-sub">Colômbia</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./primera-a-apertura-11539/">
-        <div>
-          <div class="list-card-title">Primera A Apertura</div>
-          <div class="list-card-sub">Colômbia</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./mls-242/">
-        <div>
-          <div class="list-card-title">MLS</div>
-          <div class="list-card-sub">EUA</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./laliga-8/">
-        <div>
-          <div class="list-card-title">LaLiga</div>
-          <div class="list-card-sub">Espanha</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./laliga-2-54/">
-        <div>
-          <div class="list-card-title">LaLiga 2</div>
-          <div class="list-card-sub">Espanha</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./ligue-1-34/">
-        <div>
-          <div class="list-card-title">Ligue 1</div>
-          <div class="list-card-sub">França</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./ligue-2-182/">
-        <div>
-          <div class="list-card-title">Ligue 2</div>
-          <div class="list-card-sub">França</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./eredivisie-37/">
-        <div>
-          <div class="list-card-title">Eredivisie</div>
-          <div class="list-card-sub">Holanda</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./eerste-divisie-131/">
-        <div>
-          <div class="list-card-title">Eerste Divisie</div>
-          <div class="list-card-sub">Holanda</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./premier-league-17/">
-        <div>
-          <div class="list-card-title">Premier League</div>
-          <div class="list-card-sub">Inglaterra</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./championship-18/">
-        <div>
-          <div class="list-card-title">Championship</div>
-          <div class="list-card-sub">Inglaterra</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./serie-a-23/">
-        <div>
-          <div class="list-card-title">Serie A</div>
-          <div class="list-card-sub">Itália</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./serie-b-53/">
-        <div>
-          <div class="list-card-title">Serie B</div>
-          <div class="list-card-sub">Itália</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-portugal-238/">
-        <div>
-          <div class="list-card-title">Liga Portugal</div>
-          <div class="list-card-sub">Portugal</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-portugal-2-239/">
-        <div>
-          <div class="list-card-title">Liga Portugal 2</div>
-          <div class="list-card-sub">Portugal</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-mx-apertura-11621/">
-        <div>
-          <div class="list-card-title">Liga MX Apertura</div>
-          <div class="list-card-sub">México</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a>
-      <a class="list-card" href="./liga-de-expansion-mx-apertura-11611/">
-        <div>
-          <div class="list-card-title">Liga de Expansion MX Apertura</div>
-          <div class="list-card-sub">México</div>
-        </div>
-        <span class="list-card-arrow">›</span>
-      </a></div>
+      </div>
+
+      <div id="msResumo" style="font-size:0.82rem;color:var(--muted);font-weight:600;margin:8px 4px;"></div>
+      <div id="msResultados"></div>
+    </div>
+    
+      <details class="card" style="margin-top:18px;">
+        <summary style="cursor:pointer;font-weight:700;color:var(--primary-dark);">Atalhos rápidos por liga (28 ligas)</summary>
+        <div style="margin-top:10px;"><a class="league-card" href="./brasileirao-serie-a-325/"><div><div class="league-title">Brasileirão Série A</div><div class="league-sub">Brasil</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./brasileirao-serie-b-390/"><div><div class="league-title">Brasileirão Série B</div><div class="league-sub">Brasil</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./brasileirao-serie-c-1281/"><div><div class="league-title">Brasileirão Série C</div><div class="league-sub">Brasil</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./bundesliga-35/"><div><div class="league-title">Bundesliga</div><div class="league-sub">Alemanha</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./2-bundesliga-44/"><div><div class="league-title">2 Bundesliga</div><div class="league-sub">Alemanha</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-profesional-de-futbol-155/"><div><div class="league-title">Liga Profesional de Futbol</div><div class="league-sub">Argentina</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./primera-nacional-703/"><div><div class="league-title">Primera Nacional</div><div class="league-sub">Argentina</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./saudi-pro-league-955/"><div><div class="league-title">Saudi Pro League</div><div class="league-sub">Arábia Saudita</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./pro-league-38/"><div><div class="league-title">Pro League</div><div class="league-sub">Bélgica</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-de-ascenso-1240/"><div><div class="league-title">Liga de Ascenso</div><div class="league-sub">Chile</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-de-primera-11653/"><div><div class="league-title">Liga de Primera</div><div class="league-sub">Chile</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./categoria-primera-b-1238/"><div><div class="league-title">Categoria Primera B</div><div class="league-sub">Colômbia</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./primera-a-apertura-11539/"><div><div class="league-title">Primera A Apertura</div><div class="league-sub">Colômbia</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./mls-242/"><div><div class="league-title">MLS</div><div class="league-sub">EUA</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./laliga-8/"><div><div class="league-title">LaLiga</div><div class="league-sub">Espanha</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./laliga-2-54/"><div><div class="league-title">LaLiga 2</div><div class="league-sub">Espanha</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./ligue-1-34/"><div><div class="league-title">Ligue 1</div><div class="league-sub">França</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./ligue-2-182/"><div><div class="league-title">Ligue 2</div><div class="league-sub">França</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./eredivisie-37/"><div><div class="league-title">Eredivisie</div><div class="league-sub">Holanda</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./eerste-divisie-131/"><div><div class="league-title">Eerste Divisie</div><div class="league-sub">Holanda</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./premier-league-17/"><div><div class="league-title">Premier League</div><div class="league-sub">Inglaterra</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./championship-18/"><div><div class="league-title">Championship</div><div class="league-sub">Inglaterra</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./serie-a-23/"><div><div class="league-title">Serie A</div><div class="league-sub">Itália</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./serie-b-53/"><div><div class="league-title">Serie B</div><div class="league-sub">Itália</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-portugal-238/"><div><div class="league-title">Liga Portugal</div><div class="league-sub">Portugal</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-portugal-2-239/"><div><div class="league-title">Liga Portugal 2</div><div class="league-sub">Portugal</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-mx-apertura-11621/"><div><div class="league-title">Liga MX Apertura</div><div class="league-sub">México</div></div><span class="league-arrow">›</span></a><a class="league-card" href="./liga-de-expansion-mx-apertura-11611/"><div><div class="league-title">Liga de Expansion MX Apertura</div><div class="league-sub">México</div></div><span class="league-arrow">›</span></a></div>
+      </details>
     
   </main>
 

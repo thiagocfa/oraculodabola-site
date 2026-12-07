@@ -38,8 +38,92 @@
   <main class="app-main">
     
       <h1 style="text-align:center;font-size:1.55rem;font-weight:700;margin-top:6px;">Premier League</h1>
-      <div class="section-center-sub">(Médias dos Últimos 5 Jogos)</div>
+      <div class="section-center-sub">Use os filtros abaixo para alterar nº de jogos, ano, mando ou comparar com outras ligas</div>
       
+    <div id="melhoresStatsApp" data-default-liga="17" data-default-liga-nome="Premier League" data-auto-load="0">
+      <div class="card">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">Média dos últimos jogos</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div id="msNJogosChips" class="chips-scroll" style="flex:1;min-width:180px;"></div>
+          <input type="number" id="msNJogosCustom" class="ms-custom-n" min="1" max="100" placeholder="Outro" title="Quantidade personalizada de jogos" />
+        </div>
+
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 4px;">Mando de campo</div>
+        <div id="msMandoChips" class="chips-scroll"></div>
+
+        <div class="ms-filter-grid">
+          <div class="ms-field">
+            <label for="msPais">País</label>
+            <select id="msPais" class="form-control"><option value="">Todos os países</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msLiga">Liga / Competição</label>
+            <select id="msLiga" class="form-control"><option value="">Todas as Ligas / Copas</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msAno">Ano</label>
+            <select id="msAno" class="form-control"><option value="">Todos os anos</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msStat">Estatística</label>
+            <select id="msStat" class="form-control"><option value="">Todas as estatísticas</option></select>
+          </div>
+        </div>
+
+        <details class="ms-more-details">
+          <summary>Mais filtros (continente, tipo, ordem, top, mínimo de jogos) <span>▾</span></summary>
+          <div class="ms-filter-grid" style="margin-top:8px;">
+            <div class="ms-field">
+              <label for="msContinente">Continente</label>
+              <select id="msContinente" class="form-control"><option value="">Todos os continentes</option></select>
+            </div>
+            <div class="ms-field">
+              <label for="msTipo">Tipo de Competição</label>
+              <select id="msTipo" class="form-control">
+                <option value="todos">Todos (Ligas e Copas)</option>
+                <option value="liga">Somente Ligas</option>
+                <option value="copa">Somente Copas</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msOrdem">Ordenação</label>
+              <select id="msOrdem" class="form-control">
+                <option value="desc">Maiores médias</option>
+                <option value="asc">Menores médias</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msTop">Quantidade por ranking</label>
+              <select id="msTop" class="form-control">
+                <option value="">Padrão (Top 5 / Top 15)</option>
+                <option value="5">Top 5</option>
+                <option value="10">Top 10</option>
+                <option value="20">Top 20</option>
+                <option value="30">Top 30</option>
+              </select>
+            </div>
+            <div class="ms-field">
+              <label for="msMinJogos">Mínimo de jogos do time</label>
+              <select id="msMinJogos" class="form-control">
+                <option value="">Automático</option>
+                <option value="1">Mín. 1 jogo</option>
+                <option value="3">Mín. 3 jogos</option>
+                <option value="5">Mín. 5 jogos</option>
+                <option value="10">Mín. 10 jogos</option>
+                <option value="15">Mín. 15 jogos</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="ms-actions">
+          <button type="button" id="msAplicar" class="app-btn" style="flex:2;">Aplicar filtros</button>
+          <button type="button" id="msLimpar" class="app-btn app-btn-outline" style="flex:1;">Limpar</button>
+        </div>
+      </div>
+
+      <div id="msResumo" style="font-size:0.82rem;color:var(--muted);font-weight:600;margin:8px 4px;"></div>
+      <div id="msResultados">
         <section class="card">
           <h2 style="text-align:center;font-size:1.12rem;font-weight:600;color:var(--text);">Gols Marcados</h2>
           <table class="stats-card-table"><tbody><tr><td class="rk">1.</td><td>Liverpool</td><td class="val">2.20</td></tr><tr><td class="rk">2.</td><td>Chelsea</td><td class="val">2.20</td></tr><tr><td class="rk">3.</td><td>Brentford</td><td class="val">2.00</td></tr><tr><td class="rk">4.</td><td>Hull</td><td class="val">1.80</td></tr><tr><td class="rk">5.</td><td>Tottenham</td><td class="val">1.80</td></tr></tbody></table>
@@ -87,7 +171,9 @@
         <section class="card">
           <h2 style="text-align:center;font-size:1.12rem;font-weight:600;color:var(--text);">Posse De Bola</h2>
           <table class="stats-card-table"><tbody><tr><td class="rk">1.</td><td>Man City</td><td class="val">0.67</td></tr><tr><td class="rk">2.</td><td>Tottenham</td><td class="val">0.63</td></tr><tr><td class="rk">3.</td><td>Chelsea</td><td class="val">0.63</td></tr><tr><td class="rk">4.</td><td>Liverpool</td><td class="val">0.61</td></tr><tr><td class="rk">5.</td><td>Man Utd</td><td class="val">0.52</td></tr></tbody></table>
-        </section>
+        </section></div>
+    </div>
+    
     
   </main>
 

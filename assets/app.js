@@ -903,6 +903,335 @@
   }
 
   // =========================================================================
+  // 3.5. MELHORES STATS COM FILTROS COMBINÁVEIS (/melhores-stats/ e /melhores-stats/<slug>/)
+  // =========================================================================
+  const msRoot = $('#melhoresStatsApp');
+  if (msRoot) {
+    const defaultLiga = (msRoot.dataset.defaultLiga || '').trim();
+    const defaultLigaNome = (msRoot.dataset.defaultLigaNome || '').trim();
+    const autoLoad = msRoot.dataset.autoLoad === '1';
+
+    const nBox = $('#msNJogosChips');
+    const nCustom = $('#msNJogosCustom');
+    const mandoBox = $('#msMandoChips');
+    const paisSel = $('#msPais');
+    const ligaSel = $('#msLiga');
+    const anoSel = $('#msAno');
+    const statSel = $('#msStat');
+    const contSel = $('#msContinente');
+    const tipoSel = $('#msTipo');
+    const ordemSel = $('#msOrdem');
+    const topSel = $('#msTop');
+    const minSel = $('#msMinJogos');
+    const btnAplicar = $('#msAplicar');
+    const btnLimpar = $('#msLimpar');
+    const resumoEl = $('#msResumo');
+    const resultadosEl = $('#msResultados');
+
+    let allLigas = [];
+    let state = {
+      n_jogos: 5,
+      mando: 'todos',
+      pais: '',
+      liga_id: defaultLiga,
+      ano: defaultLiga ? '' : String(new Date().getFullYear()),
+      stat: '',
+      continente: '',
+      tipo: 'todos',
+      ordem: 'desc',
+      top: '',
+      min_jogos: '',
+    };
+
+    const nPresets = [
+      { val: 3, label: '3 jogos' },
+      { val: 5, label: '5 jogos' },
+      { val: 10, label: '10 jogos' },
+      { val: 15, label: '15 jogos' },
+      { val: 20, label: '20 jogos' },
+      { val: 0, label: 'Todos' },
+    ];
+    const mandoPresets = [
+      { val: 'todos', label: 'Geral' },
+      { val: 'casa', label: 'Em Casa' },
+      { val: 'fora', label: 'Fora' },
+    ];
+
+    function renderNJogosChips() {
+      nBox.innerHTML = '';
+      nPresets.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.n_jogos === p.val ? ' active' : '');
+        b.textContent = p.label;
+        b.addEventListener('click', () => {
+          state.n_jogos = p.val;
+          if (nCustom) nCustom.value = '';
+          renderNJogosChips();
+          buscarMelhoresStats();
+        });
+        nBox.appendChild(b);
+      });
+    }
+
+    function renderMandoChips() {
+      mandoBox.innerHTML = '';
+      mandoPresets.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.mando === p.val ? ' active' : '');
+        b.textContent = p.label;
+        b.addEventListener('click', () => {
+          state.mando = p.val;
+          renderMandoChips();
+          buscarMelhoresStats();
+        });
+        mandoBox.appendChild(b);
+      });
+    }
+
+    function popularLigasFiltradas() {
+      const prev = state.liga_id;
+      const filtradas = allLigas.filter(l => {
+        if (state.pais && l.pais !== state.pais) return false;
+        if (state.continente && l.continente !== state.continente) return false;
+        if (state.tipo && state.tipo !== 'todos' && l.tipo !== state.tipo) return false;
+        return true;
+      });
+      ligaSel.innerHTML = '<option value="">Todas as Ligas / Copas</option>';
+      let found = false;
+      filtradas.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = String(l.id);
+        opt.textContent = l.pais ? `${l.nome} (${l.pais})` : l.nome;
+        if (String(l.id) === String(prev)) found = true;
+        ligaSel.appendChild(opt);
+      });
+      if (!found && prev) {
+        state.liga_id = '';
+      }
+      ligaSel.value = state.liga_id;
+    }
+
+    async function carregarFiltrosMS() {
+      try {
+        const r = await fetch(API_BASE + '/melhores_stats/filtros');
+        const d = await r.json();
+        allLigas = d.ligas || [];
+
+        paisSel.innerHTML = '<option value="">Todos os países</option>';
+        (d.paises || []).forEach(p => {
+          const o = document.createElement('option');
+          o.value = p;
+          o.textContent = p;
+          paisSel.appendChild(o);
+        });
+
+        contSel.innerHTML = '<option value="">Todos os continentes</option>';
+        (d.continentes || []).forEach(c => {
+          const o = document.createElement('option');
+          o.value = c.key;
+          o.textContent = c.label;
+          contSel.appendChild(o);
+        });
+
+        anoSel.innerHTML = '<option value="">Todos os anos</option>';
+        (d.anos || []).forEach(a => {
+          const o = document.createElement('option');
+          o.value = String(a);
+          o.textContent = String(a);
+          anoSel.appendChild(o);
+        });
+        if (state.ano && (d.anos || []).includes(Number(state.ano))) {
+          anoSel.value = state.ano;
+        } else {
+          state.ano = '';
+          anoSel.value = '';
+        }
+
+        statSel.innerHTML = '<option value="">Todas as estatísticas</option>';
+        (d.estatisticas || []).forEach(s => {
+          const o = document.createElement('option');
+          o.value = s.key;
+          o.textContent = s.label;
+          statSel.appendChild(o);
+        });
+
+        popularLigasFiltradas();
+        if (defaultLiga) {
+          state.liga_id = defaultLiga;
+          ligaSel.value = defaultLiga;
+        }
+        if (autoLoad) {
+          buscarMelhoresStats();
+        }
+      } catch (_) {
+        if (resumoEl) resumoEl.textContent = 'Não foi possível carregar os filtros da API agora.';
+      }
+    }
+
+    function montarTextoResumo(d) {
+      const f = d.filtros_aplicados || {};
+      const partes = [];
+      partes.push(f.n_jogos === 0 ? 'Todos os jogos do período' : `Últimos ${f.n_jogos} jogos`);
+      if (f.mando === 'casa') partes.push('Em casa');
+      else if (f.mando === 'fora') partes.push('Fora de casa');
+      if (state.liga_id) {
+        const lObj = allLigas.find(x => String(x.id) === String(state.liga_id));
+        partes.push(lObj ? lObj.nome : (defaultLigaNome || `Liga #${state.liga_id}`));
+      } else if (f.pais) {
+        partes.push(f.pais);
+      } else if (f.continente) {
+        partes.push(f.continente);
+      } else {
+        partes.push('Todas as ligas');
+      }
+      if (f.ano) partes.push(String(f.ano));
+      if (f.tipo === 'liga') partes.push('Só Ligas');
+      else if (f.tipo === 'copa') partes.push('Só Copas');
+      partes.push(f.ordem === 'asc' ? 'Menores médias' : 'Maiores médias');
+      return `${partes.join(' • ')} — ${(d.total_jogos_analisados || 0).toLocaleString('pt-BR')} jogos / ${d.total_times_elegiveis || 0} times (mín. ${f.min_jogos || 1}J)`;
+    }
+
+    async function buscarMelhoresStats() {
+      resultadosEl.innerHTML = '<div class="card" style="text-align:center;padding:28px;color:var(--muted);">Calculando médias com seus filtros...</div>';
+      const params = new URLSearchParams();
+      params.set('n_jogos', String(state.n_jogos));
+      params.set('mando', state.mando);
+      params.set('ordem', state.ordem);
+      if (state.liga_id) params.set('liga_id', state.liga_id);
+      if (state.pais) params.set('pais', state.pais);
+      if (state.continente) params.set('continente', state.continente);
+      if (state.tipo && state.tipo !== 'todos') params.set('tipo', state.tipo);
+      if (state.ano) params.set('ano', state.ano);
+      if (state.stat) params.set('stat', state.stat);
+      if (state.top) params.set('top', state.top);
+      if (state.min_jogos) params.set('min_jogos', state.min_jogos);
+
+      try {
+        const r = await fetch(API_BASE + '/melhores_stats?' + params.toString());
+        const d = await r.json();
+        if (!r.ok || d.erro) {
+          resultadosEl.innerHTML = `<div class="card" style="text-align:center;color:#C62828;padding:24px;">${escHtml(d.erro || 'Erro ao calcular estatísticas.')}</div>`;
+          return;
+        }
+        resumoEl.textContent = montarTextoResumo(d);
+        const rankings = d.rankings || [];
+        if (!rankings.length) {
+          resultadosEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:28px;">Nenhum time atingiu o mínimo de jogos para esta combinação de filtros. Tente reduzir o mínimo de jogos ou ampliar o período.</div>';
+          return;
+        }
+        const mostrarLigaSub = !state.liga_id;
+        let html = '';
+        rankings.forEach(rk => {
+          let rowsHtml = '';
+          (rk.itens || []).forEach((it, idx) => {
+            const valFmt = it.media != null ? Number(it.media).toFixed(2) : '-';
+            const sub = (mostrarLigaSub && it.liga) ? `<span class="ms-team-sub">${escHtml(it.liga)}</span>` : '';
+            rowsHtml += `<tr>
+              <td class="rk">${idx + 1}.</td>
+              <td><strong>${escHtml(it.time)}</strong>${sub}</td>
+              <td class="val"><span class="ms-games-pill">${it.jogos}J</span>${escHtml(valFmt)}</td>
+            </tr>`;
+          });
+          html += `
+            <section class="card">
+              <h2 style="text-align:center;font-size:1.12rem;font-weight:600;color:var(--text);">${escHtml(rk.stat_nome)}</h2>
+              <table class="stats-card-table"><tbody>${rowsHtml}</tbody></table>
+            </section>`;
+        });
+        resultadosEl.innerHTML = html;
+      } catch (_) {
+        resultadosEl.innerHTML = '<div class="card" style="text-align:center;color:#C62828;padding:24px;">Erro de conexão com o servidor. Tente novamente em instantes.</div>';
+      }
+    }
+
+    if (nCustom) {
+      nCustom.addEventListener('change', () => {
+        const v = parseInt(nCustom.value, 10);
+        if (!isNaN(v) && v >= 1 && v <= 100) {
+          state.n_jogos = v;
+          renderNJogosChips();
+          buscarMelhoresStats();
+        }
+      });
+    }
+    paisSel.addEventListener('change', () => {
+      state.pais = paisSel.value;
+      popularLigasFiltradas();
+      buscarMelhoresStats();
+    });
+    contSel.addEventListener('change', () => {
+      state.continente = contSel.value;
+      popularLigasFiltradas();
+      buscarMelhoresStats();
+    });
+    tipoSel.addEventListener('change', () => {
+      state.tipo = tipoSel.value;
+      popularLigasFiltradas();
+      buscarMelhoresStats();
+    });
+    ligaSel.addEventListener('change', () => {
+      state.liga_id = ligaSel.value;
+      buscarMelhoresStats();
+    });
+    anoSel.addEventListener('change', () => {
+      state.ano = anoSel.value;
+      buscarMelhoresStats();
+    });
+    statSel.addEventListener('change', () => {
+      state.stat = statSel.value;
+      buscarMelhoresStats();
+    });
+    ordemSel.addEventListener('change', () => {
+      state.ordem = ordemSel.value;
+      buscarMelhoresStats();
+    });
+    topSel.addEventListener('change', () => {
+      state.top = topSel.value;
+      buscarMelhoresStats();
+    });
+    minSel.addEventListener('change', () => {
+      state.min_jogos = minSel.value;
+      buscarMelhoresStats();
+    });
+    btnAplicar.addEventListener('click', () => buscarMelhoresStats());
+    btnLimpar.addEventListener('click', () => {
+      state = {
+        n_jogos: 5,
+        mando: 'todos',
+        pais: '',
+        liga_id: defaultLiga,
+        ano: defaultLiga ? '' : String(new Date().getFullYear()),
+        stat: '',
+        continente: '',
+        tipo: 'todos',
+        ordem: 'desc',
+        top: '',
+        min_jogos: '',
+      };
+      if (nCustom) nCustom.value = '';
+      paisSel.value = '';
+      contSel.value = '';
+      tipoSel.value = 'todos';
+      anoSel.value = state.ano;
+      statSel.value = '';
+      ordemSel.value = 'desc';
+      topSel.value = '';
+      minSel.value = '';
+      popularLigasFiltradas();
+      ligaSel.value = state.liga_id;
+      renderNJogosChips();
+      renderMandoChips();
+      buscarMelhoresStats();
+    });
+
+    renderNJogosChips();
+    renderMandoChips();
+    carregarFiltrosMS();
+  }
+
+  // =========================================================================
   // 4. PWA — INSTALAÇÃO DIRETA NO CELULAR (ANDROID / PC / IPHONE SAFARI)
   // =========================================================================
   if ('serviceWorker' in navigator) {
