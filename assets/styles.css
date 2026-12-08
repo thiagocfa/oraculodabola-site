@@ -1483,16 +1483,58 @@ a:hover { text-decoration: underline; }
 .cmp-team-val.placeholder { color: #8A8499; font-weight: 500; }
 .cmp-vs { font-size: 0.85rem; font-weight: 800; color: var(--primary); }
 
+.cmp-period-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+.cmp-period-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.cmp-per-btn {
+  border: 1.5px solid #E3DCF0;
+  background: #FAF8FD;
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.cmp-per-btn:hover { border-color: var(--primary-light); background: #F2ECF9; }
+.cmp-per-btn.active {
+  border-color: var(--primary);
+  background: #EDE7F6;
+  box-shadow: 0 2px 8px rgba(94, 53, 177, 0.16);
+}
+.cmp-per-title { font-size: 0.82rem; font-weight: 700; color: var(--text); line-height: 1.15; }
+.cmp-per-btn.active .cmp-per-title { color: var(--primary-dark); }
+.cmp-per-sub { font-size: 0.67rem; color: var(--muted); margin-top: 2px; line-height: 1.15; }
+
 .cmp-veredito-card {
   background: linear-gradient(135deg, #5E35B1 0%, #7E57C2 100%);
   color: #fff;
   border-radius: 18px;
-  padding: 18px 14px;
+  padding: 16px 14px;
   box-shadow: 0 8px 22px rgba(94, 53, 177, 0.28);
   margin: 10px 0 12px;
   text-align: center;
 }
-.cmp-veredito-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 12px; }
+.cmp-horizon-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.cmp-veredito-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 12px; line-height: 1.25; }
 .cmp-ovr-grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1500,19 +1542,22 @@ a:hover { text-decoration: underline; }
   gap: 8px;
 }
 .cmp-ovr-name { font-size: 0.94rem; font-weight: 700; line-height: 1.2; }
-.cmp-ovr-meta { font-size: 0.72rem; opacity: 0.84; margin-top: 2px; }
-.cmp-ovr-score {
-  display: inline-block;
+.cmp-ovr-meta { font-size: 0.72rem; opacity: 0.85; margin-top: 2px; }
+.cmp-aprov-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: 7px;
-  padding: 5px 16px;
-  border-radius: 14px;
-  font-size: 1.55rem;
-  font-weight: 800;
-  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 13px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
 }
-.cmp-ovr-score.win { background: #FFD54F; color: #212121; }
-.cmp-form-row { display: flex; justify-content: center; gap: 4px; margin-top: 7px; }
+.cmp-aprov-box.win { background: #FFD54F; color: #212121; }
+.cmp-aprov-val { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+.cmp-aprov-lbl { font-size: 0.64rem; font-weight: 700; opacity: 0.88; margin-top: 1px; }
+.cmp-ved-txt { font-size: 0.74rem; font-weight: 600; opacity: 0.92; margin-top: 6px; }
+.cmp-form-row { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
 .cmp-dot {
   width: 20px; height: 20px; border-radius: 50%;
   font-size: 0.65rem; font-weight: 800; color: #fff;
@@ -1521,29 +1566,95 @@ a:hover { text-decoration: underline; }
 .cmp-dot-V { background: #43A047; }
 .cmp-dot-E { background: #90A4AE; }
 .cmp-dot-D { background: #E53935; }
-.cmp-veredito-txt { font-size: 0.84rem; opacity: 0.94; margin-top: 12px; line-height: 1.4; }
+.cmp-ind-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.cmp-ind-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.cmp-ind-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.22);
+  gap: 2px;
+}
+.cmp-ind-a { background: #FFD54F; }
+.cmp-ind-b { background: #90CAF9; }
+.cmp-veredito-txt { font-size: 0.82rem; opacity: 0.94; margin-top: 10px; line-height: 1.4; }
 
-.cmp-pillar-row { margin-bottom: 11px; }
-.cmp-pillar-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
-.cmp-pillar-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
-.cmp-bar-a { background: #5E35B1; }
-.cmp-bar-b { background: #1E88E5; }
+.cmp-area-box {
+  background: #FAF8FD;
+  border: 1px solid #ECE6F6;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.cmp-area-box:last-child { margin-bottom: 0; }
+.cmp-area-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cmp-area-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.cmp-area-sub { font-size: 0.72rem; color: var(--muted); }
+.cmp-area-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cmp-area-badge.a { background: #EDE7F6; color: var(--primary-dark); }
+.cmp-area-badge.b { background: #E3F2FD; color: #1565C0; }
+.cmp-area-badge.empate { background: #ECEFF1; color: #546E7A; }
+.cmp-area-metric {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  font-size: 0.84rem;
+  padding: 4px 0;
+  border-top: 1px solid #EFEAF6;
+}
+.cmp-area-metric:first-of-type { border-top: none; }
 
 .cmp-h2h-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 10px; }
 .cmp-h2h-num { font-size: 1.4rem; font-weight: 800; }
 .cmp-h2h-lbl { font-size: 0.74rem; color: var(--muted); }
 .cmp-h2h-match { font-size: 0.8rem; color: #555; text-align: center; padding: 4px 0; border-top: 1px solid #F0EDF5; }
 
+.cmp-stat-row {
+  padding: 8px 2px;
+  border-bottom: 1px solid #F0EDF5;
+}
+.cmp-stat-row:last-child { border-bottom: none; }
 .cmp-stat-line {
   display: grid;
   grid-template-columns: 68px 1fr 68px;
   align-items: center;
-  padding: 8px 2px;
-  border-bottom: 1px solid #F0EDF5;
   font-size: 0.88rem;
 }
-.cmp-stat-line:last-child { border-bottom: none; }
 .cmp-val-a.win { font-weight: 800; color: var(--primary); }
 .cmp-val-b { text-align: right; }
 .cmp-val-b.win { font-weight: 800; color: #1976D2; }
 .cmp-stat-mid { text-align: center; font-size: 0.78rem; color: var(--muted); }
+.cmp-mini-bar {
+  display: flex;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-top: 5px;
+  background: #EFEBF6;
+}
+.cmp-bar-a { background: #5E35B1; }
+.cmp-bar-b { background: #1E88E5; }

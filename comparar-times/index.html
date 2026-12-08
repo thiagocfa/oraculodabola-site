@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
   <title>Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola</title>
-  <meta name="description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta name="description" content="Compare quaisquer dois times ou seleções no curto, médio e longo prazo: aproveitamento, Ataque, Defesa, Controle de Jogo, Elo, confronto direto (H2H) e 12 indicadores estatísticos." />
   <meta name="robots" content="index, follow" />
   
   <link rel="canonical" href="https://thiagocfa.github.io/oraculodabola-site/comparar-times/" />
@@ -16,12 +16,12 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Oráculo da Bola" />
   <meta property="og:title" content="Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola" />
-  <meta property="og:description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta property="og:description" content="Compare quaisquer dois times ou seleções no curto, médio e longo prazo: aproveitamento, Ataque, Defesa, Controle de Jogo, Elo, confronto direto (H2H) e 12 indicadores estatísticos." />
   <meta property="og:url" content="https://thiagocfa.github.io/oraculodabola-site/comparar-times/" />
   <meta property="og:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola" />
-  <meta name="twitter:description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta name="twitter:description" content="Compare quaisquer dois times ou seleções no curto, médio e longo prazo: aproveitamento, Ataque, Defesa, Controle de Jogo, Elo, confronto direto (H2H) e 12 indicadores estatísticos." />
   <meta name="twitter:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
   <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
   <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=20261208195434" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261208201312" />
   
   
 </head>
@@ -63,11 +63,20 @@
           </button>
         </div>
 
-        <div class="chips-scroll" style="margin-top:10px;">
-          <button type="button" class="chip cmp-per-chip" data-per="10">Últimos 10</button>
-          <button type="button" class="chip cmp-per-chip active" data-per="20">Últimos 20</button>
-          <button type="button" class="chip cmp-per-chip" data-per="ano">Ano atual</button>
-          <button type="button" class="chip cmp-per-chip" data-per="todos">Histórico</button>
+        <div class="cmp-period-lbl">Período da comparação</div>
+        <div class="cmp-period-grid">
+          <button type="button" class="cmp-per-btn" data-per="curto">
+            <div class="cmp-per-title">Curto prazo</div>
+            <div class="cmp-per-sub">Últimos 5 jogos</div>
+          </button>
+          <button type="button" class="cmp-per-btn active" data-per="medio">
+            <div class="cmp-per-title">Médio prazo</div>
+            <div class="cmp-per-sub">Últimos 20 jogos</div>
+          </button>
+          <button type="button" class="cmp-per-btn" data-per="longo">
+            <div class="cmp-per-title">Longo prazo</div>
+            <div class="cmp-per-sub">Histórico completo</div>
+          </button>
         </div>
 
         <button type="button" id="cmpBtnGo" class="app-btn" style="margin-top:12px;" disabled>Comparar Times</button>
@@ -75,20 +84,20 @@
 
       <div id="cmpResultado">
         <div class="card" style="text-align:center;color:var(--muted);padding:24px;">
-          Escolha dois times acima para ver o placar geral (0 a 100), notas em 5 pilares (Ataque, Defesa, Controle, Momento e Força Elo), confronto direto na base e tabela frente a frente.
+          Escolha dois times acima para comparar aproveitamento, vitórias/empates/derrotas, desempenho por área (Ataque, Defesa, Controle e Elo), confronto direto na base e todos os indicadores frente a frente.
         </div>
       </div>
 
       <article class="editorial-card">
-        <h2>Como calculamos quem está melhor</h2>
+        <h2>Como funciona o comparativo</h2>
         <p>
-          O comparador avalia os dois times com base exclusivamente em desempenho real registrado em campo, combinando
-          <strong>5 pilares objetivos</strong> (Ataque, Defesa, Controle de Jogo, Momento e Força Competitiva via Elo Rating),
-          além do <strong>confronto direto (H2H)</strong> histórico quando já se enfrentaram.
+          O comparador coloca os dois times lado a lado usando apenas <strong>números reais de campo</strong> — sem notas
+          artificiais. Você vê quem leva vantagem no aproveitamento, no placar de indicadores vencidos e em cada área do jogo
+          (<strong>Ataque, Defesa, Controle de Jogo e Nível Competitivo via Elo</strong>), além do <strong>confronto direto (H2H)</strong>.
         </p>
         <p style="margin-bottom:0;">
-          Como o Elo ajusta a força de acordo com o nível dos adversários, você pode comparar até clubes de países diferentes
-          ou seleções que raramente se cruzam.
+          Alterne entre <strong>Curto prazo</strong> (últimos 5 jogos), <strong>Médio prazo</strong> (últimos 20 jogos) e
+          <strong>Longo prazo</strong> (todo o histórico na base) para enxergar tanto o momento atual quanto a consistência ao longo do tempo.
         </p>
       </article>
     </div>
@@ -158,6 +167,6 @@
   </nav>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
-  <script src="../assets/app.js?v=20261208195434"></script>
+  <script src="../assets/app.js?v=20261208201312"></script>
 </body>
 </html>

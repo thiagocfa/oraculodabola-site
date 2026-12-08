@@ -516,12 +516,19 @@
           searchList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Nenhum time encontrado.</div>';
           return;
         }
-        searchList.innerHTML = teams.map(t => `
-          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(t.nome)}">
-            <div><div class="list-card-title">${escHtml(t.nome)}</div></div>
+        searchList.innerHTML = teams.map(t => {
+          const nomeLimpo = t.nome_curto || cleanTeamName(t.nome);
+          const paisTxt = t.pais || 'Internacional';
+          const nomeCompleto = nomeLimpo + ' (' + paisTxt + ')';
+          return `
+          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(nomeCompleto)}">
+            <div>
+              <div class="list-card-title">${escHtml(nomeLimpo)}</div>
+              <div class="list-card-sub">${escHtml(paisTxt)}</div>
+            </div>
             <span class="list-card-arrow">›</span>
-          </button>
-        `).join('');
+          </button>`;
+        }).join('');
         searchList.querySelectorAll('.list-card').forEach(btn => {
           btn.addEventListener('click', () => {
             const chosen = { id: Number(btn.dataset.tid), nome: btn.dataset.tnome };
@@ -683,12 +690,19 @@
           searchList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Nenhum time encontrado.</div>';
           return;
         }
-        searchList.innerHTML = teams.map(t => `
-          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(t.nome)}">
-            <div><div class="list-card-title">${escHtml(t.nome)}</div></div>
+        searchList.innerHTML = teams.map(t => {
+          const nomeLimpo = t.nome_curto || cleanTeamName(t.nome);
+          const paisTxt = t.pais || 'Internacional';
+          const nomeCompleto = nomeLimpo + ' (' + paisTxt + ')';
+          return `
+          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(nomeCompleto)}">
+            <div>
+              <div class="list-card-title">${escHtml(nomeLimpo)}</div>
+              <div class="list-card-sub">${escHtml(paisTxt)}</div>
+            </div>
             <span class="list-card-arrow">›</span>
-          </button>
-        `).join('');
+          </button>`;
+        }).join('');
         searchList.querySelectorAll('.list-card').forEach(btn => {
           btn.addEventListener('click', () => {
             const chosen = { id: Number(btn.dataset.tid), nome: btn.dataset.tnome };
@@ -1487,7 +1501,7 @@
     let timeA = null;
     let timeB = null;
     let slot = 'a';
-    let periodo = '20';
+    let periodo = 'medio';
 
     const btnA = document.getElementById('cmpBtnA');
     const btnB = document.getElementById('cmpBtnB');
@@ -1495,7 +1509,7 @@
     const valB = document.getElementById('cmpValB');
     const btnGo = document.getElementById('cmpBtnGo');
     const resEl = document.getElementById('cmpResultado');
-    const perChips = cmpRoot.querySelectorAll('.cmp-per-chip');
+    const perChips = cmpRoot.querySelectorAll('.cmp-per-btn');
 
     const searchOverlay = document.getElementById('teamSearchOverlay');
     const searchInput = document.getElementById('teamSearchInput');
@@ -1539,12 +1553,19 @@
           searchList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Nenhum time encontrado.</div>';
           return;
         }
-        searchList.innerHTML = teams.map(t => `
-          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(t.nome)}">
-            <div><div class="list-card-title">${escHtml(t.nome)}</div></div>
+        searchList.innerHTML = teams.map(t => {
+          const nomeLimpo = t.nome_curto || cleanTeamName(t.nome);
+          const paisTxt = t.pais || 'Internacional';
+          const nomeCompleto = nomeLimpo + ' (' + paisTxt + ')';
+          return `
+          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(nomeCompleto)}">
+            <div>
+              <div class="list-card-title">${escHtml(nomeLimpo)}</div>
+              <div class="list-card-sub">${escHtml(paisTxt)}</div>
+            </div>
             <span class="list-card-arrow">›</span>
-          </button>
-        `).join('');
+          </button>`;
+        }).join('');
         searchList.querySelectorAll('.list-card').forEach(btn => {
           btn.addEventListener('click', () => {
             const chosen = { id: Number(btn.dataset.tid), nome: btn.dataset.tnome };
@@ -1573,7 +1594,7 @@
 
     perChips.forEach(ch => {
       ch.addEventListener('click', () => {
-        periodo = ch.dataset.per || '20';
+        periodo = ch.dataset.per || 'medio';
         perChips.forEach(x => x.classList.toggle('active', x === ch));
         if (timeA && timeB) executarComparacao();
       });
@@ -1586,6 +1607,22 @@
       if (fmt === '%') return n.toFixed(1) + '%';
       if (fmt === 'int') return Math.round(n).toLocaleString('pt-BR');
       return n.toFixed(2);
+    }
+
+    function calcBarWidths(va, vb, menorMelhor) {
+      const a = Number(va);
+      const b = Number(vb);
+      if (!Number.isFinite(a) || !Number.isFinite(b) || (a <= 0 && b <= 0)) return [50, 50];
+      let pa = Math.max(0, a);
+      let pb = Math.max(0, b);
+      if (menorMelhor) {
+        const mx = Math.max(pa, pb) + 0.25;
+        pa = Math.max(0.05, mx - pa);
+        pb = Math.max(0.05, mx - pb);
+      }
+      const tot = pa + pb || 1;
+      const wa = Math.max(10, Math.min(90, (pa / tot) * 100));
+      return [wa.toFixed(1), (100 - wa).toFixed(1)];
     }
 
     async function executarComparacao() {
@@ -1612,29 +1649,38 @@
         const h2h = d.h2h || {};
         const dots = arr => (arr || []).map(x => `<span class="cmp-dot cmp-dot-${escHtml(x)}">${escHtml(x)}</span>`).join('');
 
-        const pilaresHtml = (d.pilares || []).map(p => {
-          const na = Number(p.nota_a || 0);
-          const nb = Number(p.nota_b || 0);
-          const tot = (na + nb) || 1;
-          const wa = Math.max(8, Math.min(92, (na / tot) * 100)).toFixed(1);
-          const wb = (100 - Number(wa)).toFixed(1);
+        const vaStats = Number(d.vitorias_stats_a || 0);
+        const vbStats = Number(d.vitorias_stats_b || 0);
+        const totInd = (vaStats + vbStats) || 1;
+        const indWa = Math.max(8, Math.min(92, (vaStats / totInd) * 100)).toFixed(1);
+        const indWb = (100 - Number(indWa)).toFixed(1);
+
+        const areasHtml = (d.areas || []).map(ar => {
+          const badgeTxt = ar.vencedor === 'a'
+            ? ('Vantagem: ' + ta.nome)
+            : (ar.vencedor === 'b' ? ('Vantagem: ' + tb.nome) : 'Equilibrado');
+          const mRows = (ar.metricas || []).map(m => `
+            <div class="cmp-area-metric">
+              <span class="cmp-val-a ${m.vencedor === 'a' ? 'win' : ''}">${escHtml(fmtCmpVal(m.valor_a, m.fmt))}</span>
+              <span class="cmp-stat-mid">${escHtml(m.label)}</span>
+              <span class="cmp-val-b ${m.vencedor === 'b' ? 'win' : ''}">${escHtml(fmtCmpVal(m.valor_b, m.fmt))}</span>
+            </div>`).join('');
           return `
-            <div class="cmp-pillar-row">
-              <div class="cmp-pillar-head">
-                <span style="font-weight:${na > nb ? '800' : '600'};color:${na > nb ? 'var(--primary)' : '#555'};">${Math.round(na)}</span>
-                <span style="font-weight:600;color:var(--text);">${escHtml(p.label)}</span>
-                <span style="font-weight:${nb > na ? '800' : '600'};color:${nb > na ? '#1976D2' : '#555'};">${Math.round(nb)}</span>
+            <div class="cmp-area-box">
+              <div class="cmp-area-top">
+                <div>
+                  <div class="cmp-area-title">${escHtml(ar.label)}</div>
+                  <div class="cmp-area-sub">${escHtml(ar.subtitulo || '')}</div>
+                </div>
+                <span class="cmp-area-badge ${escHtml(ar.vencedor || 'empate')}">${escHtml(badgeTxt)}</span>
               </div>
-              <div class="cmp-pillar-bar">
-                <div class="cmp-bar-a" style="width:${wa}%"></div>
-                <div class="cmp-bar-b" style="width:${wb}%"></div>
-              </div>
+              ${mRows}
             </div>`;
         }).join('');
 
         let h2hBody = '';
         if (!h2h.total_jogos) {
-          h2hBody = '<p style="text-align:center;font-size:0.84rem;color:var(--muted);margin:0;">Estes dois times ainda não se enfrentaram na nossa base histórica — compare o desempenho geral e o Elo acima.</p>';
+          h2hBody = '<p style="text-align:center;font-size:0.84rem;color:var(--muted);margin:0;">Estes dois times ainda não se enfrentaram na nossa base histórica — compare os números por área e o Elo acima.</p>';
         } else {
           const ultimos = (h2h.ultimos_jogos || []).map(u =>
             `<div class="cmp-h2h-match">${escHtml(u.data)} • <strong>${escHtml(u.casa)}</strong> ${escHtml(u.placar)} <strong>${escHtml(u.fora)}</strong></div>`
@@ -1648,37 +1694,68 @@
             ${ultimos}`;
         }
 
-        const statsHtml = (d.comparativo || []).map(c => `
-          <div class="cmp-stat-line">
-            <span class="cmp-val-a ${c.vencedor === 'a' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_a, c.fmt))}</span>
-            <span class="cmp-stat-mid">${escHtml(c.label)}</span>
-            <span class="cmp-val-b ${c.vencedor === 'b' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_b, c.fmt))}</span>
-          </div>`).join('');
+        const statsHtml = (d.comparativo || []).map(c => {
+          const [wa, wb] = calcBarWidths(c.valor_a, c.valor_b, c.menor_melhor);
+          return `
+          <div class="cmp-stat-row">
+            <div class="cmp-stat-line">
+              <span class="cmp-val-a ${c.vencedor === 'a' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_a, c.fmt))}</span>
+              <span class="cmp-stat-mid">${escHtml(c.label)}</span>
+              <span class="cmp-val-b ${c.vencedor === 'b' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_b, c.fmt))}</span>
+            </div>
+            <div class="cmp-mini-bar">
+              <div class="cmp-bar-a" style="width:${wa}%"></div>
+              <div class="cmp-bar-b" style="width:${wb}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const perTag = (d.periodo_titulo || 'Médio prazo') + ' • ' + (d.periodo_descricao || '');
 
         resEl.innerHTML = `
           <div class="cmp-veredito-card">
+            <div class="cmp-horizon-pill">${escHtml(perTag)}</div>
             <div class="cmp-veredito-title">${escHtml(d.veredito_titulo)}</div>
             <div class="cmp-ovr-grid">
               <div>
                 <div class="cmp-ovr-name">${escHtml(ta.nome)}</div>
-                <div class="cmp-ovr-meta">${escHtml(ta.pais)} • ${ta.jogos}J</div>
-                <div class="cmp-ovr-score ${d.vencedor_geral === 'a' ? 'win' : ''}">${Math.round(ta.overall)}</div>
+                <div class="cmp-ovr-meta">${escHtml(ta.pais)} • ${ta.jogos} jogos</div>
+                <div class="cmp-aprov-box ${Number(ta.aproveitamento) > Number(tb.aproveitamento) ? 'win' : ''}">
+                  <span class="cmp-aprov-val">${Number(ta.aproveitamento || 0).toFixed(1)}%</span>
+                  <span class="cmp-aprov-lbl">Aproveitamento</span>
+                </div>
+                <div class="cmp-ved-txt">${ta.vitorias}V · ${ta.empates}E · ${ta.derrotas}D</div>
                 <div class="cmp-form-row">${dots(ta.forma)}</div>
               </div>
-              <div style="font-size:1.4rem;font-weight:700;opacity:0.75;">×</div>
+              <div style="font-size:1.3rem;font-weight:700;opacity:0.75;">×</div>
               <div>
                 <div class="cmp-ovr-name">${escHtml(tb.nome)}</div>
-                <div class="cmp-ovr-meta">${escHtml(tb.pais)} • ${tb.jogos}J</div>
-                <div class="cmp-ovr-score ${d.vencedor_geral === 'b' ? 'win' : ''}">${Math.round(tb.overall)}</div>
+                <div class="cmp-ovr-meta">${escHtml(tb.pais)} • ${tb.jogos} jogos</div>
+                <div class="cmp-aprov-box ${Number(tb.aproveitamento) > Number(ta.aproveitamento) ? 'win' : ''}">
+                  <span class="cmp-aprov-val">${Number(tb.aproveitamento || 0).toFixed(1)}%</span>
+                  <span class="cmp-aprov-lbl">Aproveitamento</span>
+                </div>
+                <div class="cmp-ved-txt">${tb.vitorias}V · ${tb.empates}E · ${tb.derrotas}D</div>
                 <div class="cmp-form-row">${dots(tb.forma)}</div>
+              </div>
+            </div>
+            <div class="cmp-ind-wrap">
+              <div class="cmp-ind-head">
+                <span>${escHtml(ta.nome)}: ${vaStats}</span>
+                <span style="opacity:0.85;">Indicadores vencidos</span>
+                <span>${vbStats} :${escHtml(tb.nome)}</span>
+              </div>
+              <div class="cmp-ind-bar">
+                <div class="cmp-ind-a" style="width:${indWa}%"></div>
+                <div class="cmp-ind-b" style="width:${indWb}%"></div>
               </div>
             </div>
             <div class="cmp-veredito-txt">${escHtml(d.veredito_texto)}</div>
           </div>
 
           <section class="card">
-            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:12px;">Nota por Pilar (0 a 100)</h2>
-            ${pilaresHtml}
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:10px;">Onde Cada Time é Melhor</h2>
+            ${areasHtml}
           </section>
 
           <section class="card">
@@ -1687,7 +1764,11 @@
           </section>
 
           <section class="card">
-            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:8px;">Frente a Frente (${d.vitorias_stats_a} × ${d.vitorias_stats_b})</h2>
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:6px;">Todos os Indicadores (${vaStats} × ${vbStats})</h2>
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;margin-bottom:6px;">
+              <span style="color:var(--primary);">● ${escHtml(ta.nome)}</span>
+              <span style="color:#1976D2;">${escHtml(tb.nome)} ●</span>
+            </div>
             ${statsHtml}
           </section>
 
