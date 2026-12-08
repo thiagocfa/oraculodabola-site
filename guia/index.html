@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Guia de Estatísticas de Futebol e Metodologia | Oráculo da Bola</title>
+  <meta name="description" content="Entenda como funcionam xG, Poisson, Dixon-Coles, Elo Rating e as métricas usadas pelo Oráculo da Bola para analisar partidas de futebol." />
+  <meta name="robots" content="index, follow" />
+  
+  <link rel="canonical" href="https://thiagocfa.github.io/oraculodabola-site/guia/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Guia de Estatísticas de Futebol e Metodologia | Oráculo da Bola" />
+  <meta property="og:description" content="Entenda como funcionam xG, Poisson, Dixon-Coles, Elo Rating e as métricas usadas pelo Oráculo da Bola para analisar partidas de futebol." />
+  <meta property="og:url" content="https://thiagocfa.github.io/oraculodabola-site/guia/" />
+  <meta property="og:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Guia de Estatísticas de Futebol e Metodologia | Oráculo da Bola" />
+  <meta name="twitter:description" content="Entenda como funcionam xG, Poisson, Dixon-Coles, Elo Rating e as métricas usadas pelo Oráculo da Bola para analisar partidas de futebol." />
+  <meta name="twitter:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261207220607" />
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "As probabilidades garantem o resultado de uma partida?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O futebol envolve variáveis imprevisíveis. As estimativas do Oráculo da Bola são ferramentas estatísticas e educacionais baseadas em dados históricos e Machine Learning."}}, {"@type": "Question", "name": "Com que frequência os dados são atualizados?", "acceptedAnswer": {"@type": "Answer", "text": "A base de partidas encerradas, classificações, agenda de próximos jogos e rankings de médias é atualizada diariamente de forma automatizada."}}, {"@type": "Question", "name": "Posso simular jogos entre times de países ou ligas diferentes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Na página Faça do seu jeito é possível escolher quaisquer duas equipes ou seleções da base e ativar a opção de Campo Neutro."}}, {"@type": "Question", "name": "O Oráculo da Bola é gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Todas as ferramentas de probabilidades, classificações, histórico de jogos e Melhores Stats são gratuitas no site e no aplicativo Android."}}]}</script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Guia de Estatísticas</div>
+      <a class="appbar-btn" href="../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+    <article class="card prose" style="padding:18px;">
+      <h1 style="font-size:1.35rem;color:var(--primary-dark);margin-bottom:10px;">Guia de Estatísticas e Metodologia</h1>
+      <p>
+        O <strong>Oráculo da Bola</strong> transforma dados de mais de <strong>95,617 partidas oficiais</strong> em
+        indicadores objetivos para análise esportiva. Abaixo explicamos, de forma transparente, como nossos modelos funcionam
+        e o que significa cada métrica exibida no site e no aplicativo.
+      </p>
+
+      <h2>1. Como funcionam as probabilidades</h2>
+      <p>
+        Para estimar a probabilidade percentual de vitória da casa, empate e vitória do visitante, combinamos quatro camadas complementares:
+      </p>
+      <ul>
+        <li><strong>Hierarquia de modelos (XGBoost):</strong> damos prioridade a modelos treinados especificamente com os padrões de cada liga (ex.: Brasileirão, Premier League, LaLiga). Em jogos entre clubes de países ou divisões diferentes, usamos modelos regionais ou o modelo global.</li>
+        <li><strong>Regressão de Poisson + Correção de Dixon-Coles:</strong> a partir da expectativa de gols de cada equipe, projetamos a distribuição de placares possíveis (0×0, 1×0, 2×1, etc.) com ajuste para placares baixos, onde empates costumam ser ligeiramente mais frequentes no futebol real.</li>
+        <li><strong>Elo Rating e Momentum:</strong> avaliamos a força relativa dos adversários enfrentados recentemente, diferenciando uma boa sequência contra times da parte de cima da tabela de jogos contra adversários mais frágeis.</li>
+        <li><strong>k-NN (Memória Histórica):</strong> buscamos confrontos passados com perfil estatístico semelhante para calibrar a estimativa final.</li>
+        <li><strong>Campo Neutro (Simulação Espelhada):</strong> em finais únicas ou torneios em sede neutra (como Copa do Mundo), calculamos o confronto nos dois sentidos (A×B e B×A) e tiramos a média para anular o viés do fator casa.</li>
+      </ul>
+
+      <h2>2. Glossário das principais estatísticas</h2>
+      <ul>
+        <li><strong>xG (Gols Esperados):</strong> mede a qualidade das chances criadas com base na posição, tipo de finalização e contexto do lance. Um time com xG consistentemente alto tende a converter mais gols no médio prazo.</li>
+        <li><strong>Finalizações Totais e no Gol:</strong> mostram o volume ofensivo e a pontaria da equipe. Comparar finalizações de dentro da área ajuda a separar pressão real de chutes de longa distância.</li>
+        <li><strong>Posse de Bola e Passes Certos:</strong> indicam o estilo de jogo — equipes dominantes em posse nem sempre finalizam mais do que times reativos eficientes em contra-ataque.</li>
+        <li><strong>Escanteios:</strong> refletem a presença constante no terço final do campo e o volume de bolas cruzadas ou bloqueadas pela defesa adversária.</li>
+        <li><strong>Mando de Campo (Casa vs. Fora):</strong> no futebol, atuar diante da própria torcida costuma elevar significativamente a média de gols esperados e finalizações.</li>
+        <li><strong>Janela de Jogos (3 a 30+ partidas):</strong> nos <a href="../melhores-stats/">Melhores Stats</a>, janelas curtas (3 a 5 jogos) capturam o momento atual; janelas longas (15 a 30+ jogos) revelam consistência ao longo da temporada.</li>
+      </ul>
+
+      <h2>3. Perguntas Frequentes (FAQ)</h2>
+      <details class="faq-item" open>
+        <summary>As probabilidades garantem o resultado de uma partida?</summary>
+        <p>Não. O futebol envolve variáveis imprevisíveis (lesões de última hora, expulsões, clima, arbitragem e fator emocional). Nossas estimativas são ferramentas estatísticas e educacionais de análise.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Com que frequência os dados são atualizados?</summary>
+        <p>A base de partidas encerradas, classificações, agenda de próximos jogos e rankings de médias é atualizada diariamente de forma automatizada.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso simular jogos entre times de países ou ligas diferentes?</summary>
+        <p>Sim! Na tela <a href="../faca-do-seu-jeito/">Faça do seu jeito</a> você pode escolher quaisquer duas equipes ou seleções do banco e ainda ativar a opção de Campo Neutro.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O Oráculo da Bola é gratuito?</summary>
+        <p>Sim. Todas as consultas de probabilidades, classificações, histórico de jogos e rankings de Melhores Stats são gratuitos no site e no aplicativo Android.</p>
+      </details>
+
+      <p style="font-style:italic;margin-top:16px;">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+      <div style="margin:18px 0 8px;display:flex;flex-direction:column;gap:12px;"><button type="button" class="app-btn app-btn-pwa js-pwa-install">📲 Instalar App (iPhone / Navegador)</button><a class="app-btn app-btn-play" href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">📱 Baixe nosso App Android</a></div>
+    </article>
+    
+  </main>
+
+  
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../guia/">Guia de Estatísticas</a>
+      <a href="../sobre/">Sobre</a>
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+      <a href="../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
+  <script src="../assets/app.js?v=20261207220607"></script>
+</body>
+</html>

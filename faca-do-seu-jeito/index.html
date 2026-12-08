@@ -9,20 +9,27 @@
   <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
   <title>Faça do seu jeito — Simulador de Partidas | Oráculo da Bola</title>
   <meta name="description" content="Selecione quaisquer dois times ou seleções do mundo para calcular probabilidades 1X2, expectativa de gols (xG), escanteios, finalizações e opção de campo neutro." />
+  <meta name="robots" content="index, follow" />
+  
   <link rel="canonical" href="https://thiagocfa.github.io/oraculodabola-site/faca-do-seu-jeito/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Oráculo da Bola" />
   <meta property="og:title" content="Faça do seu jeito — Simulador de Partidas | Oráculo da Bola" />
   <meta property="og:description" content="Selecione quaisquer dois times ou seleções do mundo para calcular probabilidades 1X2, expectativa de gols (xG), escanteios, finalizações e opção de campo neutro." />
   <meta property="og:url" content="https://thiagocfa.github.io/oraculodabola-site/faca-do-seu-jeito/" />
   <meta property="og:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Faça do seu jeito — Simulador de Partidas | Oráculo da Bola" />
+  <meta name="twitter:description" content="Selecione quaisquer dois times ou seleções do mundo para calcular probabilidades 1X2, expectativa de gols (xG), escanteios, finalizações e opção de campo neutro." />
+  <meta name="twitter:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
   <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
   <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=20261207211829" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261207220607" />
   
   
 </head>
@@ -77,6 +84,23 @@
       <div style="margin-top:22px;">
         <button type="button" id="vtBtnVerProb" class="app-btn" disabled>Ver Probabilidade</button>
       </div>
+
+      <article class="editorial-card">
+        <h2>Como o simulador escolhe o melhor modelo</h2>
+        <p>
+          O modo <strong>Faça do seu jeito</strong> permite simular qualquer confronto entre clubes e seleções da nossa base —
+          mesmo equipes de divisões, países ou continentes diferentes.
+        </p>
+        <ul>
+          <li><strong>1º Modelo da Liga:</strong> quando os dois times jogam o mesmo campeonato, usamos o modelo treinado especificamente com os padrões daquela liga.</li>
+          <li><strong>2º Modelo do País ou Continente:</strong> para duelos entre divisões diferentes ou torneios continentais (como Libertadores e Champions), selecionamos automaticamente o modelo regional.</li>
+          <li><strong>3º Modelo Global:</strong> para amistosos internacionais, Copa do Mundo ou confrontos intercontinentais, entra em ação o modelo global calibrado com toda a base histórica.</li>
+        </ul>
+        <p style="margin-bottom:0;">
+          Quando a opção <strong>Campo Neutro</strong> está marcada, o sistema executa duas simulações invertendo mandante e visitante e calcula a média entre ambas.
+          Veja todos os detalhes técnicos no <a href="../guia/">Guia de Estatísticas e Metodologia</a>.
+        </p>
+      </article>
     </div>
     
   </main>
@@ -121,6 +145,7 @@
   <footer class="disclaimer-footer">
     <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
     <div class="legal-mini-links">
+      <a href="../guia/">Guia de Estatísticas</a>
       <a href="../sobre/">Sobre</a>
       <a href="../privacidade/">Privacidade</a>
       <a href="../termos/">Termos</a>
@@ -130,6 +155,6 @@
   </footer>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
-  <script src="../assets/app.js?v=20261207211829"></script>
+  <script src="../assets/app.js?v=20261207220607"></script>
 </body>
 </html>
