@@ -1075,6 +1075,7 @@
     const ligaSel = document.getElementById('msLiga');
     const anoSel = document.getElementById('msAno');
     const statSel = document.getElementById('msStat');
+    const modoSel = document.getElementById('msModo');
     const contSel = document.getElementById('msContinente');
     const tipoSel = document.getElementById('msTipo');
     const ordemSel = document.getElementById('msOrdem');
@@ -1096,6 +1097,7 @@
       continente: '',
       tipo: 'todos',
       ordem: 'desc',
+      modo: 'media',
       top: '5',
       min_jogos: '',
     };
@@ -1281,17 +1283,23 @@
       if (f.ano) partes.push(String(f.ano));
       if (f.tipo === 'liga') partes.push('Só Ligas');
       else if (f.tipo === 'copa') partes.push('Só Copas');
-      partes.push(f.ordem === 'asc' ? 'Menores médias' : 'Maiores médias');
+      const ehTotal = f.modo === 'total';
+      partes.push(
+        f.ordem === 'asc'
+          ? (ehTotal ? 'Menores totais' : 'Menores médias')
+          : (ehTotal ? 'Maiores totais' : 'Maiores médias')
+      );
       if (f.top) partes.push(`Top ${f.top}`);
       return `${partes.join(' • ')} — ${(d.total_jogos_analisados || 0).toLocaleString('pt-BR')} jogos / ${d.total_times_elegiveis || 0} times (mín. ${f.min_jogos || 1}J)`;
     }
 
     async function buscarMelhoresStats() {
-      resultadosEl.innerHTML = '<div class="card" style="text-align:center;padding:28px;color:var(--muted);">Calculando médias com seus filtros...</div>';
+      resultadosEl.innerHTML = '<div class="card" style="text-align:center;padding:28px;color:var(--muted);">Calculando ranking com seus filtros...</div>';
       const params = new URLSearchParams();
       params.set('n_jogos', String(state.n_jogos));
       params.set('mando', state.mando);
       params.set('ordem', state.ordem);
+      params.set('modo', state.modo || 'media');
       if (state.liga_id) params.set('liga_id', state.liga_id);
       if (state.pais) params.set('pais', state.pais);
       if (state.continente) params.set('continente', state.continente);
@@ -1317,9 +1325,19 @@
         const mostrarPaisSub = !state.liga_id;
         let html = '';
         rankings.forEach(rk => {
+          const rkModo = rk.modo || state.modo || 'media';
           let rowsHtml = '';
           (rk.itens || []).forEach((it, idx) => {
-            const valFmt = it.media != null ? Number(it.media).toFixed(2) : '-';
+            const rawVal = rkModo === 'total' ? (it.total != null ? it.total : it.valor) : (it.media != null ? it.media : it.valor);
+            let valFmt = '-';
+            if (rawVal != null) {
+              const num = Number(rawVal);
+              if (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6) {
+                valFmt = Math.round(num).toLocaleString('pt-BR');
+              } else {
+                valFmt = num.toFixed(2);
+              }
+            }
             const paisTxt = it.pais || state.pais || '';
             const sub = (mostrarPaisSub && paisTxt) ? `<span class="ms-team-sub">${escHtml(paisTxt)}</span>` : '';
             rowsHtml += `<tr>
@@ -1386,6 +1404,12 @@
       state.stat = statSel.value;
       buscarMelhoresStats();
     });
+    if (modoSel) {
+      modoSel.addEventListener('change', () => {
+        state.modo = modoSel.value || 'media';
+        buscarMelhoresStats();
+      });
+    }
     ordemSel.addEventListener('change', () => {
       state.ordem = ordemSel.value;
       buscarMelhoresStats();
@@ -1406,10 +1430,12 @@
         continente: '',
         tipo: 'todos',
         ordem: 'desc',
+        modo: 'media',
         top: '5',
         min_jogos: '',
       };
       if (nCustom) nCustom.value = '';
+      if (modoSel) modoSel.value = 'media';
       paisSel.value = '';
       contSel.value = '';
       tipoSel.value = 'todos';

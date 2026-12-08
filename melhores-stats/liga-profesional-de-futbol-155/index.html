@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261208184846" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261208191145" />
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://thiagocfa.github.io/oraculodabola-site/"}, {"@type": "ListItem", "position": 2, "name": "Melhores Stats", "item": "https://thiagocfa.github.io/oraculodabola-site/melhores-stats/"}, {"@type": "ListItem", "position": 3, "name": "Liga Profesional de Futbol", "item": "https://thiagocfa.github.io/oraculodabola-site/melhores-stats/liga-profesional-de-futbol-155/"}]}</script>
 </head>
@@ -49,7 +49,7 @@
       
     <div id="melhoresStatsApp" data-default-liga="155" data-default-liga-nome="Liga Profesional de Futbol" data-auto-load="0">
       <div class="card">
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Média dos últimos jogos</div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Últimos jogos considerados</div>
         <div id="msNJogosChips" class="chips-scroll">
           <button type="button" class="chip">3 jogos</button>
           <button type="button" class="chip active">5 jogos</button>
@@ -84,6 +84,13 @@
           <div class="ms-field">
             <label for="msStat">Estatística</label>
             <select id="msStat" class="form-control"><option value="">Todas as estatísticas</option></select>
+          </div>
+          <div class="ms-field">
+            <label for="msModo">Tipo de valor</label>
+            <select id="msModo" class="form-control">
+              <option value="media">Média</option>
+              <option value="total">Totais</option>
+            </select>
           </div>
         </div>
 
@@ -243,6 +250,6 @@
   </nav>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../../";</script>
-  <script src="../../assets/app.js?v=20261208184846"></script>
+  <script src="../../assets/app.js?v=20261208191145"></script>
 </body>
 </html>
