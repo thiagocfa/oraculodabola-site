@@ -1028,27 +1028,156 @@ a:hover { text-decoration: underline; }
 }
 .bn-fab-lbl { margin-top: 4px; line-height: 1; color: var(--primary-dark); }
 
-/* Home limpa e centralizada */
+/* Home moderna baseada em botões (cores e logo oficiais) */
 .home-dash {
   width: 100%;
-  max-width: 640px;
+  max-width: 480px;
   margin: 0 auto;
-  padding: 4px 0 8px;
+  padding: 6px 2px 10px;
 }
 .home-logo-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 0 14px;
+  padding: 8px 0 18px;
 }
 .home-logo-center img {
-  height: 122px;
+  height: 152px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
 }
+.home-tagline {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: center;
+}
+.modern-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+}
+.mbtn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #E7DFF5;
+  box-shadow: 0 3px 10px rgba(45, 22, 96, 0.06);
+  color: var(--text);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+}
+.mbtn:hover {
+  text-decoration: none;
+  color: var(--text);
+  border-color: #C5B3E6;
+  box-shadow: 0 6px 16px rgba(94, 53, 177, 0.12);
+  transform: translateY(-1px);
+}
+.mbtn:active { transform: scale(0.985); }
+.mbtn-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mbtn-ico svg { width: 22px; height: 22px; fill: currentColor; }
+.mbtn-body { flex: 1; min-width: 0; }
+.mbtn-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mbtn-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+.mbtn-arrow {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #B39DDB;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Botões principais em destaque (roxo oficial com gradiente suave) */
+.mbtn-hero {
+  background: linear-gradient(135deg, #6E44C4 0%, #5E35B1 58%, #4A2796 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(94, 53, 177, 0.30);
+}
+.mbtn-hero:hover {
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(94, 53, 177, 0.38);
+}
+.mbtn-hero .mbtn-ico {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.mbtn-hero .mbtn-sub { color: rgba(255, 255, 255, 0.86); }
+.mbtn-hero .mbtn-arrow { color: rgba(255, 255, 255, 0.8); }
+
+/* Pares compactos (Guia/Sobre e Instalar/Play Store) */
+.mbtn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+.mbtn-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 10px;
+  border-radius: 13px;
+  background: #F4EFFB;
+  border: 1px solid #E2D8F3;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, transform 0.1s;
+}
+.mbtn-compact:hover { background: #EAE1F8; text-decoration: none; color: var(--primary-dark); }
+.mbtn-compact:active { transform: scale(0.98); }
+.mbtn-compact-pwa {
+  background: #3949AB;
+  border-color: #3949AB;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(57, 73, 171, 0.24);
+}
+.mbtn-compact-pwa:hover { background: #283593; color: #fff; }
+.mbtn-compact-play {
+  background: #00897B;
+  border-color: #00897B;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 137, 123, 0.24);
+}
+.mbtn-compact-play:hover { background: #00695C; color: #fff; }
 
 /* Card limpo de Simulador Rápido */
 .hero-sim-card {

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=20261207233355" />
+  <link rel="stylesheet" href="./assets/styles.css?v=20261208070555" />
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Oráculo da Bola", "url": "https://thiagocfa.github.io/oraculodabola-site", "applicationCategory": "SportsApplication", "operatingSystem": "Web, Android", "inLanguage": "pt-BR", "description": "Estatísticas de futebol, classificações atualizadas e probabilidades de jogos calculadas com Machine Learning para 28 ligas e 95,617 partidas."}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Oráculo da Bola", "url": "https://thiagocfa.github.io/oraculodabola-site", "inLanguage": "pt-BR"}</script>
@@ -45,519 +45,71 @@
 
   <main class="app-main">
     
-    <section id="homeQuickApp" class="home-dash">
+    <section class="home-dash">
       <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
         Oráculo da Bola — Futebol, Estatísticas e Probabilidades com Machine Learning
       </h1>
 
       <div class="home-logo-center">
         <img src="./assets/oraculo_logo.png" alt="Oráculo da Bola" />
+        <div class="home-tagline">Estatísticas e probabilidades de futebol com IA</div>
       </div>
 
-      <div class="hero-sim-card">
-        <div class="hero-sim-head">
-          <h2 class="hero-sim-title">Simulador Rápido</h2>
-          <span class="hero-sim-hint">Escolha 2 times</span>
-        </div>
-        <div class="hq-pick-row">
-          <button type="button" id="hqBtnCasa" class="hq-team-btn">
-            <div id="hqLblCasa" class="hq-team-lbl">Casa</div>
-            <div id="hqValCasa" class="hq-team-val placeholder">Selecionar...</div>
-          </button>
-          <div class="hq-vs">×</div>
-          <button type="button" id="hqBtnFora" class="hq-team-btn">
-            <div id="hqLblFora" class="hq-team-lbl">Fora</div>
-            <div id="hqValFora" class="hq-team-val placeholder">Selecionar...</div>
-          </button>
-        </div>
-        <div class="hq-bottom-row">
-          <label class="hq-neutral-pill">
-            <input type="checkbox" id="hqCampoNeutro" />
-            <span>Campo neutro</span>
-          </label>
-          <button type="button" id="hqBtnSimular" class="hq-go-btn" disabled>Simular</button>
-        </div>
-      </div>
-
-      <div class="quick-tiles">
-        <a class="qtile qtile-purple" href="./probabilidade/">
-          <span class="qtile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
-          <span class="qtile-title">Por Liga</span>
-          <span class="qtile-sub">Agendas &amp; IA</span>
+      <div class="modern-btn-stack">
+        <a class="mbtn mbtn-hero" href="./probabilidade/">
+          <span class="mbtn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
+          <span class="mbtn-body">
+            <div class="mbtn-title">Probabilidade (por Liga)</div>
+            <div class="mbtn-sub">Agenda e previsões das 28 principais ligas</div>
+          </span>
+          <span class="mbtn-arrow">›</span>
         </a>
-        <a class="qtile qtile-teal" href="./melhores-stats/">
-          <span class="qtile-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg></span>
-          <span class="qtile-title">Melhores Stats</span>
-          <span class="qtile-sub">Rankings livres</span>
-        </a>
-        <a class="qtile qtile-amber" href="./classificacao/">
-          <span class="qtile-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3zm16 4H5V7h14v2zm-8 2h8v2h-8v-2zm0 4h8v2h-8v-2zm-6-4h4v6H5v-6z"/></svg></span>
-          <span class="qtile-title">Classificação</span>
-          <span class="qtile-sub">28 tabelas</span>
-        </a>
-      </div>
 
-      
-        <section class="home-feed-card">
-          <div class="home-feed-head">
-            <h2 class="home-feed-title">⚽ Próximos Jogos</h2>
-            <div class="hq-tabs"><button type="button" class="hq-tab-btn active" data-tab="g0">Hoje (8)</button><button type="button" class="hq-tab-btn " data-tab="g1">Amanhã (8)</button></div>
-          </div>
-          <div class="hq-tab-pane active" data-pane="g0">
-                <button type="button" class="hq-match-item"
-                  data-id-casa="168090"
-                  data-id-fora="269199"
-                  data-nome-casa="Abha"
-                  data-nome-fora="Al-Kholood"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="SaudiProLeague_955"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Saudi Pro League</span>
-                    <span>🕒 10:40</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Abha × Al-Kholood</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:23%"></span>
-                        <span class="hq-prob-e" style="width:28%"></span>
-                        <span class="hq-prob-f" style="width:49%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 23%</span>
-                        <span>Empate 28%</span>
-                        <span>Fora 49%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="2833"
-                  data-id-fora="2830"
-                  data-nome-casa="Sevilla"
-                  data-nome-fora="Málaga"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="LaLiga_8"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">LaLiga</span>
-                    <span>🕒 17:00</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Sevilla × Málaga</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:61%"></span>
-                        <span class="hq-prob-e" style="width:24%"></span>
-                        <span class="hq-prob-f" style="width:15%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 61%</span>
-                        <span>Empate 24%</span>
-                        <span>Fora 15%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="2854"
-                  data-id-fora="4488"
-                  data-nome-casa="Burgos"
-                  data-nome-fora="Cádiz"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="LaLiga2_54"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">LaLiga 2</span>
-                    <span>🕒 12:15</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Burgos × Cádiz</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:58%"></span>
-                        <span class="hq-prob-e" style="width:25%"></span>
-                        <span class="hq-prob-f" style="width:17%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 58%</span>
-                        <span>Empate 25%</span>
-                        <span>Fora 17%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="2850"
-                  data-id-fora="6577"
-                  data-nome-casa="Córdoba"
-                  data-nome-fora="Las Palmas"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="LaLiga2_54"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">LaLiga 2</span>
-                    <span>🕒 14:30</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Córdoba × Las Palmas</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:42%"></span>
-                        <span class="hq-prob-e" style="width:30%"></span>
-                        <span class="hq-prob-f" style="width:28%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 42%</span>
-                        <span>Empate 30%</span>
-                        <span>Fora 28%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="6925"
-                  data-id-fora="1682"
-                  data-nome-casa="Rodez"
-                  data-nome-fora="Reims"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="Ligue2_182"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Ligue 2</span>
-                    <span>🕒 16:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Rodez × Reims</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:37%"></span>
-                        <span class="hq-prob-e" style="width:31%"></span>
-                        <span class="hq-prob-f" style="width:32%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 37%</span>
-                        <span>Empate 31%</span>
-                        <span>Fora 32%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="46168"
-                  data-id-fora="2949"
-                  data-nome-casa="Jong PSV"
-                  data-nome-fora="De Graafschap"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="EersteDivisie_131"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Eerste Divisie</span>
-                    <span>🕒 16:00</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Jong PSV × De Graafschap</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:31%"></span>
-                        <span class="hq-prob-e" style="width:29%"></span>
-                        <span class="hq-prob-f" style="width:40%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 31%</span>
-                        <span>Empate 29%</span>
-                        <span>Fora 40%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="2973"
-                  data-id-fora="2958"
-                  data-nome-casa="Dordrecht"
-                  data-nome-fora="Vitesse"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="EersteDivisie_131"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Eerste Divisie</span>
-                    <span>🕒 16:00</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Dordrecht × Vitesse</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:34%"></span>
-                        <span class="hq-prob-e" style="width:27%"></span>
-                        <span class="hq-prob-f" style="width:39%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 34%</span>
-                        <span>Empate 27%</span>
-                        <span>Fora 39%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="46161"
-                  data-id-fora="2978"
-                  data-nome-casa="Jong AZ"
-                  data-nome-fora="TOP Oss"
-                  data-data-jogo="2026-12-07"
-                  data-modelo="EersteDivisie_131"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Eerste Divisie</span>
-                    <span>🕒 16:00</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Jong AZ × TOP Oss</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:49%"></span>
-                        <span class="hq-prob-e" style="width:27%"></span>
-                        <span class="hq-prob-f" style="width:24%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 49%</span>
-                        <span>Empate 27%</span>
-                        <span>Fora 24%</span>
-                      </div>
-                </button></div><div class="hq-tab-pane " data-pane="g1">
-                <button type="button" class="hq-match-item"
-                  data-id-casa="6119"
-                  data-id-fora="6114"
-                  data-nome-casa="Real Cartagena"
-                  data-nome-fora="Envigado"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="GLOBAL_Vale_Tudo"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Categoria Primera B</span>
-                    <span>🕒 21:30</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Real Cartagena × Envigado</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:54%"></span>
-                        <span class="hq-prob-e" style="width:26%"></span>
-                        <span class="hq-prob-f" style="width:20%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 54%</span>
-                        <span>Empate 26%</span>
-                        <span>Fora 20%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="6102"
-                  data-id-fora="6103"
-                  data-nome-casa="América"
-                  data-nome-fora="Bucaramanga"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="PrimeraAApertura_11539"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Primera A Apertura</span>
-                    <span>🕒 22:15</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>América × Bucaramanga</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:48%"></span>
-                        <span class="hq-prob-e" style="width:30%"></span>
-                        <span class="hq-prob-f" style="width:22%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 48%</span>
-                        <span>Empate 30%</span>
-                        <span>Fora 22%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="6117"
-                  data-id-fora="6112"
-                  data-nome-casa="Millonarios"
-                  data-nome-fora="Dep. Cali"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="PrimeraAApertura_11539"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Primera A Apertura</span>
-                    <span>🕒 22:15</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Millonarios × Dep. Cali</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:46%"></span>
-                        <span class="hq-prob-e" style="width:30%"></span>
-                        <span class="hq-prob-f" style="width:24%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 46%</span>
-                        <span>Empate 30%</span>
-                        <span>Fora 24%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="2980"
-                  data-id-fora="2956"
-                  data-nome-casa="VVV-Venlo"
-                  data-nome-fora="Waalwijk"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="EersteDivisie_131"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Eerste Divisie</span>
-                    <span>🕒 14:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>VVV-Venlo × Waalwijk</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:30%"></span>
-                        <span class="hq-prob-e" style="width:24%"></span>
-                        <span class="hq-prob-f" style="width:46%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 30%</span>
-                        <span>Empate 24%</span>
-                        <span>Fora 46%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="46"
-                  data-id-fora="263"
-                  data-nome-casa="Blackburn"
-                  data-nome-fora="Norwich"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="Championship_18"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Championship</span>
-                    <span>🕒 16:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Blackburn × Norwich</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:48%"></span>
-                        <span class="hq-prob-e" style="width:27%"></span>
-                        <span class="hq-prob-f" style="width:25%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 48%</span>
-                        <span>Empate 27%</span>
-                        <span>Fora 25%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="25"
-                  data-id-fora="15"
-                  data-nome-casa="Millwall"
-                  data-nome-fora="Sheffield Utd"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="Championship_18"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Championship</span>
-                    <span>🕒 16:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Millwall × Sheffield Utd</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:39%"></span>
-                        <span class="hq-prob-e" style="width:31%"></span>
-                        <span class="hq-prob-f" style="width:30%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 39%</span>
-                        <span>Empate 31%</span>
-                        <span>Fora 30%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="1"
-                  data-id-fora="3"
-                  data-nome-casa="QPR"
-                  data-nome-fora="Wolves"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="Championship_18"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Championship</span>
-                    <span>🕒 16:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>QPR × Wolves</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:33%"></span>
-                        <span class="hq-prob-e" style="width:29%"></span>
-                        <span class="hq-prob-f" style="width:38%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 33%</span>
-                        <span>Empate 29%</span>
-                        <span>Fora 38%</span>
-                      </div>
-                </button>
-                <button type="button" class="hq-match-item"
-                  data-id-casa="74"
-                  data-id-fora="5"
-                  data-nome-casa="Swansea"
-                  data-nome-fora="Bolton"
-                  data-data-jogo="2026-12-08"
-                  data-modelo="Championship_18"
-                  data-campo-neutro="0">
-                  <div class="hq-match-meta">
-                    <span class="hq-league-tag">Championship</span>
-                    <span>🕒 16:45</span>
-                  </div>
-                  <div class="hq-match-teams">
-                    <span>Swansea × Bolton</span>
-                    <span style="color:var(--primary);font-size:0.8rem;">Ver ›</span>
-                  </div>
-                  
-                      <div class="hq-prob-bar">
-                        <span class="hq-prob-c" style="width:47%"></span>
-                        <span class="hq-prob-e" style="width:27%"></span>
-                        <span class="hq-prob-f" style="width:26%"></span>
-                      </div>
-                      <div class="hq-prob-labels">
-                        <span>Casa 47%</span>
-                        <span>Empate 27%</span>
-                        <span>Fora 26%</span>
-                      </div>
-                </button></div>
-          <a class="app-btn app-btn-outline" style="margin-top:8px;padding:11px 14px;font-size:0.88rem;" href="./probabilidade/">Ver agenda completa das 28 ligas →</a>
-        </section>
+        <a class="mbtn mbtn-hero" href="./faca-do-seu-jeito/">
+          <span class="mbtn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></svg></span>
+          <span class="mbtn-body">
+            <div class="mbtn-title">Faça do seu jeito</div>
+            <div class="mbtn-sub">Simule qualquer confronto ou campo neutro</div>
+          </span>
+          <span class="mbtn-arrow">›</span>
+        </a>
 
-      <div class="home-secondary-row">
-        <button type="button" class="home-mini-btn app-btn-pwa js-pwa-install">📲 Instalar App (iPhone / Web)</button>
-        <a class="home-mini-btn app-btn-play" href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">📱 App Android (Play Store)</a>
+        <a class="mbtn" href="./melhores-stats/">
+          <span class="mbtn-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg></span>
+          <span class="mbtn-body">
+            <div class="mbtn-title">Times com Melhores Stats</div>
+            <div class="mbtn-sub">Rankings filtráveis por jogos, liga, país e ano</div>
+          </span>
+          <span class="mbtn-arrow">›</span>
+        </a>
+
+        <a class="mbtn" href="./classificacao/">
+          <span class="mbtn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18V5H3zm16 4H5V7h14v2zm-8 2h8v2h-8v-2zm0 4h8v2h-8v-2zm-6-4h4v6H5v-6z"/></svg></span>
+          <span class="mbtn-body">
+            <div class="mbtn-title">Classificação de Ligas</div>
+            <div class="mbtn-sub">Tabelas atualizadas de 28 campeonatos</div>
+          </span>
+          <span class="mbtn-arrow">›</span>
+        </a>
+
+        <a class="mbtn" href="./jogos-por-time/">
+          <span class="mbtn-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          <span class="mbtn-body">
+            <div class="mbtn-title">Pesquisar Jogos por Time</div>
+            <div class="mbtn-sub">Próximos jogos e histórico de 95.617 partidas</div>
+          </span>
+          <span class="mbtn-arrow">›</span>
+        </a>
+
+        <div class="mbtn-pair">
+          <a class="mbtn-compact" href="./guia/">📘 Guia &amp; IA</a>
+          <a class="mbtn-compact" href="./sobre/">ℹ️ Sobre o App</a>
+        </div>
+
+        <div class="mbtn-pair">
+          <button type="button" class="mbtn-compact mbtn-compact-pwa js-pwa-install">📲 Instalar App</button>
+          <a class="mbtn-compact mbtn-compact-play" href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">📱 App Android</a>
+        </div>
       </div>
 
       <article class="editorial-card">
@@ -605,41 +157,6 @@
   </main>
 
   
-    <div id="teamSearchOverlay" class="screen-overlay" role="dialog" aria-modal="true" aria-label="Pesquisar Time">
-      <header class="appbar">
-        <div class="appbar-inner">
-          <button type="button" class="appbar-btn" data-close-overlay="teamSearchOverlay" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
-          <div class="appbar-title">Selecionar Time</div>
-          <span></span>
-        </div>
-      </header>
-      <div class="screen-overlay-body">
-        <div class="card">
-          <div class="search-bar-wrap">
-            <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
-            <input type="search" id="teamSearchInput" class="form-control" placeholder="Digite o nome do time (ex: Flamengo, Real Madrid)..." autocomplete="off" />
-            <button type="button" id="teamSearchClear" class="search-clear" aria-label="Limpar">✕</button>
-          </div>
-        </div>
-        <div id="teamSearchList"></div>
-      </div>
-    </div>
-    
-  <div id="probOverlay" class="screen-overlay" role="dialog" aria-modal="true" aria-label="Probabilidade da Partida">
-    <header class="appbar">
-      <div class="appbar-inner">
-        <button type="button" class="appbar-btn" data-close-overlay="probOverlay" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
-        <div class="appbar-title">Probabilidade da Partida</div>
-        <span></span>
-      </div>
-    </header>
-    <div id="probOverlayBody" class="screen-overlay-body"></div>
-    <div class="disclaimer-footer">
-      <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
-    </div>
-  </div>
-
-    
 
   <footer class="disclaimer-footer">
     <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
@@ -667,6 +184,6 @@
   </nav>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "./";</script>
-  <script src="./assets/app.js?v=20261207233355"></script>
+  <script src="./assets/app.js?v=20261208070555"></script>
 </body>
 </html>
