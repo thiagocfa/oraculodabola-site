@@ -1458,6 +1458,28 @@
   }
 
   // =========================================================================
+  // 3.6. SELETOR DE OUTRAS LIGAS E COPAS (/probabilidade/)
+  // =========================================================================
+  const probOutrasSel = document.getElementById('probOutrasSelect');
+  const probOutrasBtn = document.getElementById('probOutrasIr');
+  if (probOutrasSel) {
+    probOutrasSel.addEventListener('change', () => {
+      if (probOutrasSel.value) {
+        window.location.href = probOutrasSel.value;
+      }
+    });
+    if (probOutrasBtn) {
+      probOutrasBtn.addEventListener('click', () => {
+        if (probOutrasSel.value) {
+          window.location.href = probOutrasSel.value;
+        } else {
+          probOutrasSel.focus();
+        }
+      });
+    }
+  }
+
+  // =========================================================================
   // 4. PWA — INSTALAÇÃO DIRETA NO CELULAR (ANDROID / PC / IPHONE SAFARI)
   // =========================================================================
   if ('serviceWorker' in navigator) {
