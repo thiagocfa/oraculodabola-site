@@ -1006,138 +1006,75 @@ a:hover { text-decoration: underline; }
 }
 .bn-fab-wrap:hover { text-decoration: none; color: var(--primary); }
 .bn-fab {
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7E57C2 0%, #5E35B1 60%, #4527A0 100%);
-  color: #fff;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid #fff;
-  box-shadow: 0 8px 20px rgba(94, 53, 177, 0.42);
+  border: 3px solid var(--primary);
+  box-shadow: 0 6px 20px rgba(94, 53, 177, 0.34), 0 0 0 4px #fff;
+  padding: 5px;
+  overflow: hidden;
   transition: transform 0.14s, box-shadow 0.14s;
 }
-.bn-fab-wrap:active .bn-fab { transform: scale(0.94); }
-.bn-fab svg { width: 26px; height: 26px; fill: currentColor; }
-.bn-fab-lbl { margin-top: 2px; line-height: 1; }
-
-/* Cabeçalho roxo com logo em destaque na Home */
-.appbar-home {
-  background: linear-gradient(135deg, #512DA8 0%, #5E35B1 55%, #7E57C2 100%);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(94, 53, 177, 0.28);
-  border-radius: 0 0 22px 22px;
-  padding: 12px 14px 14px;
+.bn-fab-wrap:active .bn-fab { transform: scale(0.93); }
+.bn-fab-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
-.appbar-home-inner {
-  max-width: 680px;
+.bn-fab-lbl { margin-top: 4px; line-height: 1; color: var(--primary-dark); }
+
+/* Home limpa e centralizada */
+.home-dash {
+  width: 100%;
+  max-width: 640px;
   margin: 0 auto;
+  padding: 4px 0 8px;
+}
+.home-logo-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 14px;
+}
+.home-logo-center img {
+  height: 122px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Card limpo de Simulador Rápido */
+.hero-sim-card {
+  background: #fff;
+  border: 1px solid #E7E0F5;
+  border-top: 3.5px solid var(--primary);
+  border-radius: 18px;
+  padding: 14px 14px 13px;
+  box-shadow: 0 4px 16px rgba(94, 53, 177, 0.08);
+  margin-bottom: 12px;
+}
+.hero-sim-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-.appbar-home-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.appbar-logo-badge {
-  background: #fff;
-  border-radius: 16px;
-  width: 88px;
-  height: 88px;
-  padding: 2px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  flex-shrink: 0;
-}
-.appbar-logo-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  transform: scale(1.14);
-}
-.appbar-home-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.15;
-}
-.appbar-home-sub {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.88);
-  margin-top: 3px;
-}
-.appbar-home-pill {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #fff;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 6px 11px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-/* Home Dashboard compacto */
-.home-dash {
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 2px 0 8px;
-}
-
-/* Hero Card: Simulador Rápido (roxo vibrante com identidade do Oráculo) */
-.hero-sim-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #5E35B1 0%, #6E44C4 52%, #7E57C2 100%);
-  color: #fff;
-  border-radius: 20px;
-  padding: 18px 16px 16px;
-  box-shadow: 0 10px 26px rgba(94, 53, 177, 0.28);
-  margin-bottom: 14px;
-}
-.hero-sim-card::after {
-  content: '';
-  position: absolute;
-  right: -36px;
-  top: -36px;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-}
-.hero-sim-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.16);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .hero-sim-title {
-  font-size: 1.22rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  margin: 0 0 4px;
-  line-height: 1.2;
+  color: var(--text);
+  margin: 0;
 }
-.hero-sim-desc {
-  font-size: 0.82rem;
-  opacity: 0.9;
-  margin-bottom: 14px;
+.hero-sim-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
 }
 .hq-pick-row {
   display: grid;
@@ -1145,33 +1082,29 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 8px;
 }
-@media (max-width: 420px) {
-  .hq-pick-row { grid-template-columns: 1fr; gap: 6px; }
-  .hq-vs { margin: -2px auto; }
-}
 .hq-team-btn {
   width: 100%;
-  background: rgba(255, 255, 255, 0.96);
+  min-width: 0;
+  background: #F6F4FA;
   color: var(--text);
-  border: 2px solid transparent;
-  border-radius: 13px;
-  padding: 10px 12px;
+  border: 1.5px solid #E4DDF2;
+  border-radius: 12px;
+  padding: 9px 10px;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.1s, border-color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
-.hq-team-btn:hover { border-color: #D1C4E9; }
-.hq-team-btn:active { transform: scale(0.985); }
+.hq-team-btn:hover { border-color: var(--primary-light); background: #EFEBF8; }
 .hq-team-lbl {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--primary);
   letter-spacing: 0.3px;
 }
 .hq-team-val {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
@@ -1179,26 +1112,19 @@ a:hover { text-decoration: underline; }
   text-overflow: ellipsis;
   margin-top: 2px;
 }
-.hq-team-val.placeholder { color: #757575; font-weight: 500; }
+.hq-team-val.placeholder { color: #8A8499; font-weight: 500; }
 .hq-vs {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--primary-light);
+  padding: 0 2px;
 }
 .hq-bottom-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 12px;
-  flex-wrap: wrap;
+  margin-top: 10px;
 }
 .hq-neutral-pill {
   display: inline-flex;
@@ -1206,38 +1132,34 @@ a:hover { text-decoration: underline; }
   gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 7px 12px;
-  border-radius: 20px;
+  color: var(--muted);
   cursor: pointer;
   user-select: none;
 }
-.hq-neutral-pill input { accent-color: #fff; width: 15px; height: 15px; }
+.hq-neutral-pill input { accent-color: var(--primary); width: 15px; height: 15px; }
 .hq-go-btn {
-  flex: 1;
-  min-width: 170px;
-  background: #fff;
-  color: var(--primary-dark);
+  background: var(--primary);
+  color: #fff;
   border: none;
-  border-radius: 12px;
-  padding: 11px 16px;
+  border-radius: 11px;
+  padding: 10px 20px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-  transition: transform 0.1s, opacity 0.15s;
+  box-shadow: 0 3px 10px rgba(94, 53, 177, 0.28);
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
 }
+.hq-go-btn:hover { background: var(--primary-dark); }
 .hq-go-btn:active { transform: scale(0.98); }
-.hq-go-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.hq-go-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
-/* 3 Cards de Acesso Rápido (inspirados nos 3 blocos coloridos) */
+/* 3 Cards limpos de acesso rápido */
 .quick-tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .qtile {
   display: flex;
@@ -1245,31 +1167,32 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 15px 8px 13px;
-  border-radius: 16px;
-  color: #fff;
+  padding: 13px 6px 12px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #ECE7F6;
+  color: var(--text);
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
-  transition: transform 0.12s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(45, 22, 96, 0.05);
+  transition: transform 0.12s, border-color 0.15s;
 }
-.qtile:hover { text-decoration: none; color: #fff; transform: translateY(-2px); }
+.qtile:hover { text-decoration: none; color: var(--primary-dark); border-color: #C5B3E6; transform: translateY(-1px); }
 .qtile:active { transform: scale(0.97); }
-.qtile-purple { background: linear-gradient(145deg, #7E57C2, #5E35B1); }
-.qtile-teal { background: linear-gradient(145deg, #26A69A, #00897B); }
-.qtile-amber { background: linear-gradient(145deg, #FFA726, #EF6C00); }
 .qtile-ico {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.22);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
-.qtile-ico svg { width: 22px; height: 22px; fill: #fff; }
-.qtile-title { font-size: 0.88rem; font-weight: 700; line-height: 1.15; }
-.qtile-sub { font-size: 0.69rem; opacity: 0.9; margin-top: 3px; }
+.qtile-purple .qtile-ico { background: #EDE7F6; color: #5E35B1; }
+.qtile-teal .qtile-ico { background: #E0F2F1; color: #00796B; }
+.qtile-amber .qtile-ico { background: #FFF3E0; color: #E65100; }
+.qtile-ico svg { width: 20px; height: 20px; fill: currentColor; }
+.qtile-title { font-size: 0.84rem; font-weight: 700; line-height: 1.15; }
+.qtile-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
 
 /* Feed de Jogos de Hoje e Amanhã na Home */
 .home-feed-card {
