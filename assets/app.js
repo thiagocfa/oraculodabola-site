@@ -446,6 +446,163 @@
   }
 
   // =========================================================================
+  // 0. HOME DASHBOARD — SIMULADOR RÁPIDO + JOGOS DE HOJE / AMANHÃ
+  // =========================================================================
+  const hqRoot = document.getElementById('homeQuickApp');
+  if (hqRoot) {
+    let hqCasa = null;
+    let hqFora = null;
+    let hqSlot = 'casa';
+
+    const btnCasa = document.getElementById('hqBtnCasa');
+    const btnFora = document.getElementById('hqBtnFora');
+    const valCasa = document.getElementById('hqValCasa');
+    const valFora = document.getElementById('hqValFora');
+    const lblCasa = document.getElementById('hqLblCasa');
+    const lblFora = document.getElementById('hqLblFora');
+    const chkNeutro = document.getElementById('hqCampoNeutro');
+    const btnSimular = document.getElementById('hqBtnSimular');
+
+    const searchOverlay = document.getElementById('teamSearchOverlay');
+    const searchInput = document.getElementById('teamSearchInput');
+    const searchClear = document.getElementById('teamSearchClear');
+    const searchList = document.getElementById('teamSearchList');
+
+    function updateHqUI() {
+      const neutro = chkNeutro && chkNeutro.checked;
+      if (lblCasa) lblCasa.textContent = neutro ? 'Time A' : 'Time da Casa';
+      if (lblFora) lblFora.textContent = neutro ? 'Time B' : 'Visitante';
+      if (valCasa) {
+        valCasa.textContent = hqCasa ? cleanTeamName(hqCasa.nome) : 'Escolher time...';
+        valCasa.classList.toggle('placeholder', !hqCasa);
+      }
+      if (valFora) {
+        valFora.textContent = hqFora ? cleanTeamName(hqFora.nome) : 'Escolher time...';
+        valFora.classList.toggle('placeholder', !hqFora);
+      }
+      if (btnSimular) btnSimular.disabled = !(hqCasa && hqFora);
+    }
+
+    function openHqSearch(slot) {
+      if (!searchOverlay || !searchInput) return;
+      hqSlot = slot;
+      searchOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      searchInput.value = '';
+      if (searchClear) searchClear.style.display = 'none';
+      if (searchList) {
+        searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar um time ou seleção...</div>';
+      }
+      setTimeout(() => searchInput.focus(), 60);
+    }
+
+    if (btnCasa) btnCasa.addEventListener('click', () => openHqSearch('casa'));
+    if (btnFora) btnFora.addEventListener('click', () => openHqSearch('fora'));
+    if (chkNeutro) chkNeutro.addEventListener('change', updateHqUI);
+
+    let hqTimer = null;
+    async function runHqSearch() {
+      const q = normSpaces(searchInput.value);
+      if (searchClear) searchClear.style.display = searchInput.value ? 'block' : 'none';
+      if (q.length < 2) {
+        searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar...</div>';
+        return;
+      }
+      searchList.innerHTML = '<div class="loader-wrap"><div class="loader"></div></div>';
+      try {
+        const resp = await fetch(API_BASE + '/search_teams?q=' + encodeURIComponent(q));
+        const teams = await resp.json();
+        if (!Array.isArray(teams) || !teams.length) {
+          searchList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Nenhum time encontrado.</div>';
+          return;
+        }
+        searchList.innerHTML = teams.map(t => `
+          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(t.nome)}">
+            <div><div class="list-card-title">${escHtml(t.nome)}</div></div>
+            <span class="list-card-arrow">›</span>
+          </button>
+        `).join('');
+        searchList.querySelectorAll('.list-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = { id: Number(btn.dataset.tid), nome: btn.dataset.tnome };
+            if (hqSlot === 'casa') hqCasa = chosen;
+            else hqFora = chosen;
+            fecharOverlay('teamSearchOverlay');
+            updateHqUI();
+          });
+        });
+      } catch (_) {
+        searchList.innerHTML = '<div class="card" style="color:#C62828;text-align:center;">Erro ao buscar times. Tente novamente.</div>';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        clearTimeout(hqTimer);
+        hqTimer = setTimeout(runHqSearch, 300);
+      });
+    }
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        searchInput.focus();
+        searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar...</div>';
+      });
+    }
+    if (btnSimular) {
+      btnSimular.addEventListener('click', () => {
+        if (!hqCasa || !hqFora) return;
+        if (String(hqCasa.id) === String(hqFora.id)) {
+          alert('Selecione dois times diferentes para simular.');
+          return;
+        }
+        abrirTelaProbabilidade({
+          modelo: 'Vale_Tudo',
+          id_casa: hqCasa.id,
+          id_fora: hqFora.id,
+          game_date: new Date().toISOString().slice(0, 10),
+          campo_neutro: Boolean(chkNeutro && chkNeutro.checked)
+        }, hqCasa.nome, hqFora.nome);
+      });
+    }
+
+    // Abas Hoje / Amanhã
+    hqRoot.querySelectorAll('.hq-tab-btn').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        hqRoot.querySelectorAll('.hq-tab-btn').forEach(t => t.classList.toggle('active', t === tab));
+        hqRoot.querySelectorAll('.hq-tab-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === target));
+      });
+    });
+
+    // Clique nos jogos do feed da Home
+    hqRoot.querySelectorAll('.hq-match-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        abrirTelaProbabilidade({
+          modelo: btn.dataset.modelo || 'Vale_Tudo',
+          id_casa: Number(btn.dataset.idCasa),
+          id_fora: Number(btn.dataset.idFora),
+          game_date: btn.dataset.dataJogo,
+          campo_neutro: btn.dataset.campoNeutro === '1'
+        }, btn.dataset.nomeCasa, btn.dataset.nomeFora);
+      });
+    });
+
+    // Botão Astro central: na Home, leva direto ao simulador rápido
+    const fabSim = document.getElementById('bnFabSimular');
+    if (fabSim) {
+      fabSim.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => openHqSearch(hqCasa ? 'fora' : 'casa'), 220);
+      });
+    }
+
+    updateHqUI();
+  }
+
+  // =========================================================================
   // 2. FAÇA DO SEU JEITO (ValeTudoHybridScreen + TeamSearchScreen)
   // =========================================================================
   const vtRoot = document.getElementById('valeTudoApp');
