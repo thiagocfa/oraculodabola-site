@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/styles.css" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261207211219" />
   
   
 </head>
@@ -42,14 +42,24 @@
       
     <div id="melhoresStatsApp" data-default-liga="325" data-default-liga-nome="Brasileirão Série A" data-auto-load="0">
       <div class="card">
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;">Média dos últimos jogos</div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div id="msNJogosChips" class="chips-scroll" style="flex:1;min-width:180px;"></div>
-          <input type="number" id="msNJogosCustom" class="ms-custom-n" min="1" max="100" placeholder="Outro" title="Quantidade personalizada de jogos" />
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">Média dos últimos jogos</div>
+        <div id="msNJogosChips" class="chips-scroll">
+          <button type="button" class="chip">3 jogos</button>
+          <button type="button" class="chip active">5 jogos</button>
+          <button type="button" class="chip">8 jogos</button>
+          <button type="button" class="chip">10 jogos</button>
+          <button type="button" class="chip">15 jogos</button>
+          <button type="button" class="chip">20 jogos</button>
+          <button type="button" class="chip">30 jogos</button>
+          <button type="button" class="chip">Todos</button>
         </div>
 
-        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 4px;">Mando de campo</div>
-        <div id="msMandoChips" class="chips-scroll"></div>
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 6px;">Mando de campo</div>
+        <div id="msMandoChips" class="chips-scroll">
+          <button type="button" class="chip active">Geral</button>
+          <button type="button" class="chip">Em Casa</button>
+          <button type="button" class="chip">Fora</button>
+        </div>
 
         <div class="ms-filter-grid">
           <div class="ms-field">
@@ -112,6 +122,10 @@
                 <option value="10">Mín. 10 jogos</option>
                 <option value="15">Mín. 15 jogos</option>
               </select>
+            </div>
+            <div class="ms-field">
+              <label for="msNJogosCustom">Qtd. exata de jogos (opcional)</label>
+              <input type="number" id="msNJogosCustom" class="form-control" min="1" max="100" placeholder="Ex.: 7, 12, 38" />
             </div>
           </div>
         </details>
@@ -191,6 +205,6 @@
   </footer>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../../";</script>
-  <script src="../../assets/app.js"></script>
+  <script src="../../assets/app.js?v=20261207211219"></script>
 </body>
 </html>

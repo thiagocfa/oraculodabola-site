@@ -905,28 +905,28 @@
   // =========================================================================
   // 3.5. MELHORES STATS COM FILTROS COMBINÁVEIS (/melhores-stats/ e /melhores-stats/<slug>/)
   // =========================================================================
-  const msRoot = $('#melhoresStatsApp');
+  const msRoot = document.getElementById('melhoresStatsApp');
   if (msRoot) {
     const defaultLiga = (msRoot.dataset.defaultLiga || '').trim();
     const defaultLigaNome = (msRoot.dataset.defaultLigaNome || '').trim();
     const autoLoad = msRoot.dataset.autoLoad === '1';
 
-    const nBox = $('#msNJogosChips');
-    const nCustom = $('#msNJogosCustom');
-    const mandoBox = $('#msMandoChips');
-    const paisSel = $('#msPais');
-    const ligaSel = $('#msLiga');
-    const anoSel = $('#msAno');
-    const statSel = $('#msStat');
-    const contSel = $('#msContinente');
-    const tipoSel = $('#msTipo');
-    const ordemSel = $('#msOrdem');
-    const topSel = $('#msTop');
-    const minSel = $('#msMinJogos');
-    const btnAplicar = $('#msAplicar');
-    const btnLimpar = $('#msLimpar');
-    const resumoEl = $('#msResumo');
-    const resultadosEl = $('#msResultados');
+    const nBox = document.getElementById('msNJogosChips');
+    const nCustom = document.getElementById('msNJogosCustom');
+    const mandoBox = document.getElementById('msMandoChips');
+    const paisSel = document.getElementById('msPais');
+    const ligaSel = document.getElementById('msLiga');
+    const anoSel = document.getElementById('msAno');
+    const statSel = document.getElementById('msStat');
+    const contSel = document.getElementById('msContinente');
+    const tipoSel = document.getElementById('msTipo');
+    const ordemSel = document.getElementById('msOrdem');
+    const topSel = document.getElementById('msTop');
+    const minSel = document.getElementById('msMinJogos');
+    const btnAplicar = document.getElementById('msAplicar');
+    const btnLimpar = document.getElementById('msLimpar');
+    const resumoEl = document.getElementById('msResumo');
+    const resultadosEl = document.getElementById('msResultados');
 
     let allLigas = [];
     let state = {
@@ -946,9 +946,11 @@
     const nPresets = [
       { val: 3, label: '3 jogos' },
       { val: 5, label: '5 jogos' },
+      { val: 8, label: '8 jogos' },
       { val: 10, label: '10 jogos' },
       { val: 15, label: '15 jogos' },
       { val: 20, label: '20 jogos' },
+      { val: 30, label: '30 jogos' },
       { val: 0, label: 'Todos' },
     ];
     const mandoPresets = [
@@ -959,6 +961,7 @@
 
     function renderNJogosChips() {
       nBox.innerHTML = '';
+      const ehPreset = nPresets.some(p => p.val === state.n_jogos);
       nPresets.forEach(p => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -972,6 +975,13 @@
         });
         nBox.appendChild(b);
       });
+      if (!ehPreset && state.n_jogos > 0) {
+        const bc = document.createElement('button');
+        bc.type = 'button';
+        bc.className = 'chip active';
+        bc.textContent = `${state.n_jogos} jogos`;
+        nBox.appendChild(bc);
+      }
     }
 
     function renderMandoChips() {
@@ -1147,12 +1157,21 @@
     }
 
     if (nCustom) {
-      nCustom.addEventListener('change', () => {
-        const v = parseInt(nCustom.value, 10);
+      const aplicarCustomN = () => {
+        const raw = (nCustom.value || '').trim();
+        if (!raw) return;
+        const v = parseInt(raw, 10);
         if (!isNaN(v) && v >= 1 && v <= 100) {
           state.n_jogos = v;
           renderNJogosChips();
           buscarMelhoresStats();
+        }
+      };
+      nCustom.addEventListener('change', aplicarCustomN);
+      nCustom.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          aplicarCustomN();
         }
       });
     }
