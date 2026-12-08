@@ -1678,20 +1678,21 @@
             </div>`;
         }).join('');
 
+        const h2hTotal = Number(h2h.total_jogos || 0);
+        const h2hTituloSub = h2hTotal === 0 ? 'Nenhum jogo' : (h2hTotal === 1 ? '1 jogo' : (h2hTotal + ' jogos'));
         let h2hBody = '';
-        if (!h2h.total_jogos) {
-          h2hBody = '<p style="text-align:center;font-size:0.84rem;color:var(--muted);margin:0;">Estes dois times ainda não se enfrentaram na nossa base histórica — compare os números por área e o Elo acima.</p>';
+        if (!h2hTotal) {
+          h2hBody = '<p style="text-align:center;font-size:0.86rem;color:var(--muted);margin:0;">Nenhum jogo entre os dois times neste período.</p>';
         } else {
-          const ultimos = (h2h.ultimos_jogos || []).map(u =>
-            `<div class="cmp-h2h-match">${escHtml(u.data)} • <strong>${escHtml(u.casa)}</strong> ${escHtml(u.placar)} <strong>${escHtml(u.fora)}</strong></div>`
-          ).join('');
           h2hBody = `
             <div class="cmp-h2h-grid">
               <div><div class="cmp-h2h-num" style="color:var(--primary);">${h2h.vitorias_a}</div><div class="cmp-h2h-lbl">Vitórias ${escHtml(ta.nome)}</div></div>
               <div><div class="cmp-h2h-num" style="color:#78909C;">${h2h.empates}</div><div class="cmp-h2h-lbl">Empates</div></div>
               <div><div class="cmp-h2h-num" style="color:#1976D2;">${h2h.vitorias_b}</div><div class="cmp-h2h-lbl">Vitórias ${escHtml(tb.nome)}</div></div>
             </div>
-            ${ultimos}`;
+            <div class="cmp-h2h-match" style="margin-top:4px;font-weight:600;">
+              Gols no confronto: <span style="color:var(--primary);">${Number(h2h.gols_a || 0)}</span> × <span style="color:#1976D2;">${Number(h2h.gols_b || 0)}</span>
+            </div>`;
         }
 
         const statsHtml = (d.comparativo || []).map(c => {
@@ -1759,7 +1760,7 @@
           </section>
 
           <section class="card">
-            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:10px;">Confronto Direto na Base (${h2h.total_jogos || 0} jogos)</h2>
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:10px;">Confronto Direto no Período (${escHtml(h2hTituloSub)})</h2>
             ${h2hBody}
           </section>
 
