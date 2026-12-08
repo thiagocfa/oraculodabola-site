@@ -47,9 +47,12 @@
 
   function fmtStatValue(value, isPercent) {
     if (value == null || value === '') return '-';
-    const n = Number(value);
+    let n = Number(value);
     if (!Number.isFinite(n)) return '-';
-    if (isPercent) return n.toFixed(1) + '%';
+    if (isPercent) {
+      if (n > 0 && n <= 1.0) n = n * 100;
+      return n.toFixed(1) + '%';
+    }
     let s = n.toFixed(2);
     if (s.endsWith('.00')) return String(Math.trunc(n));
     if (s.endsWith('0')) return s.slice(0, -1);
@@ -592,12 +595,18 @@
 
       // Pill de jogos + Valor
       const rawVal = rkModo === 'total' ? (it.total != null ? it.total : it.valor) : (it.media != null ? it.media : it.valor);
+      const rkIsPct = Boolean(rk.is_percent) || rk.stat_key === 'posse_de_bola' || rk.stat_key === 'duelos';
       let valFmt = '-';
       if (rawVal != null) {
-        const num = Number(rawVal);
-        valFmt = (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6)
-          ? Math.round(num).toLocaleString('pt-BR')
-          : num.toFixed(2);
+        let num = Number(rawVal);
+        if (rkIsPct) {
+          if (num > 0 && num <= 1.0) num = num * 100;
+          valFmt = num.toFixed(1) + '%';
+        } else if (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6) {
+          valFmt = Math.round(num).toLocaleString('pt-BR');
+        } else {
+          valFmt = num.toFixed(2);
+        }
       }
       ctx.textAlign = 'right';
       ctx.fillStyle = '#5E35B1';
@@ -2033,13 +2042,17 @@
         let html = '';
         rankings.forEach((rk, rkIdx) => {
           const rkModo = rk.modo || state.modo || 'media';
+          const rkIsPct = Boolean(rk.is_percent) || rk.stat_key === 'posse_de_bola' || rk.stat_key === 'duelos';
           let rowsHtml = '';
           (rk.itens || []).forEach((it, idx) => {
             const rawVal = rkModo === 'total' ? (it.total != null ? it.total : it.valor) : (it.media != null ? it.media : it.valor);
             let valFmt = '-';
             if (rawVal != null) {
-              const num = Number(rawVal);
-              if (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6) {
+              let num = Number(rawVal);
+              if (rkIsPct) {
+                if (num > 0 && num <= 1.0) num = num * 100;
+                valFmt = num.toFixed(1) + '%';
+              } else if (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6) {
                 valFmt = Math.round(num).toLocaleString('pt-BR');
               } else {
                 valFmt = num.toFixed(2);
@@ -2311,9 +2324,12 @@
 
     function fmtCmpVal(v, fmt) {
       if (v == null) return '-';
-      const n = Number(v);
+      let n = Number(v);
       if (!Number.isFinite(n)) return '-';
-      if (fmt === '%') return n.toFixed(1) + '%';
+      if (fmt === '%') {
+        if (n > 0 && n <= 1.0) n = n * 100;
+        return n.toFixed(1) + '%';
+      }
       if (fmt === 'int') return Math.round(n).toLocaleString('pt-BR');
       return n.toFixed(2);
     }
