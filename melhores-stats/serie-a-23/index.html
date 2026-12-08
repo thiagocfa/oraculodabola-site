@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../assets/styles.css?v=20261207211219" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261207211829" />
   
   
 </head>
@@ -80,8 +80,18 @@
           </div>
         </div>
 
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin:10px 0 6px;">Quantos times mostrar</div>
+        <div id="msTopChips" class="chips-scroll">
+          <button type="button" class="chip active">Top 5</button>
+          <button type="button" class="chip">Top 10</button>
+          <button type="button" class="chip">Top 15</button>
+          <button type="button" class="chip">Top 20</button>
+          <button type="button" class="chip">Top 30</button>
+          <button type="button" class="chip">Top 50</button>
+        </div>
+
         <details class="ms-more-details">
-          <summary>Mais filtros (continente, tipo, ordem, top, mínimo de jogos) <span>▾</span></summary>
+          <summary>Mais filtros (continente, tipo, ordem, mínimo de jogos, qtd. exata) <span>▾</span></summary>
           <div class="ms-filter-grid" style="margin-top:8px;">
             <div class="ms-field">
               <label for="msContinente">Continente</label>
@@ -100,16 +110,6 @@
               <select id="msOrdem" class="form-control">
                 <option value="desc">Maiores médias</option>
                 <option value="asc">Menores médias</option>
-              </select>
-            </div>
-            <div class="ms-field">
-              <label for="msTop">Quantidade por ranking</label>
-              <select id="msTop" class="form-control">
-                <option value="">Padrão (Top 5 / Top 15)</option>
-                <option value="5">Top 5</option>
-                <option value="10">Top 10</option>
-                <option value="20">Top 20</option>
-                <option value="30">Top 30</option>
               </select>
             </div>
             <div class="ms-field">
@@ -205,6 +205,6 @@
   </footer>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../../";</script>
-  <script src="../../assets/app.js?v=20261207211219"></script>
+  <script src="../../assets/app.js?v=20261207211829"></script>
 </body>
 </html>

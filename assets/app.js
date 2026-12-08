@@ -921,7 +921,7 @@
     const contSel = document.getElementById('msContinente');
     const tipoSel = document.getElementById('msTipo');
     const ordemSel = document.getElementById('msOrdem');
-    const topSel = document.getElementById('msTop');
+    const topBox = document.getElementById('msTopChips');
     const minSel = document.getElementById('msMinJogos');
     const btnAplicar = document.getElementById('msAplicar');
     const btnLimpar = document.getElementById('msLimpar');
@@ -939,7 +939,7 @@
       continente: '',
       tipo: 'todos',
       ordem: 'desc',
-      top: '',
+      top: '5',
       min_jogos: '',
     };
 
@@ -957,6 +957,14 @@
       { val: 'todos', label: 'Geral' },
       { val: 'casa', label: 'Em Casa' },
       { val: 'fora', label: 'Fora' },
+    ];
+    const topPresets = [
+      { val: '5', label: 'Top 5' },
+      { val: '10', label: 'Top 10' },
+      { val: '15', label: 'Top 15' },
+      { val: '20', label: 'Top 20' },
+      { val: '30', label: 'Top 30' },
+      { val: '50', label: 'Top 50' },
     ];
 
     function renderNJogosChips() {
@@ -997,6 +1005,23 @@
           buscarMelhoresStats();
         });
         mandoBox.appendChild(b);
+      });
+    }
+
+    function renderTopChips() {
+      if (!topBox) return;
+      topBox.innerHTML = '';
+      topPresets.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (String(state.top) === p.val ? ' active' : '');
+        b.textContent = p.label;
+        b.addEventListener('click', () => {
+          state.top = p.val;
+          renderTopChips();
+          buscarMelhoresStats();
+        });
+        topBox.appendChild(b);
       });
     }
 
@@ -1100,6 +1125,7 @@
       if (f.tipo === 'liga') partes.push('Só Ligas');
       else if (f.tipo === 'copa') partes.push('Só Copas');
       partes.push(f.ordem === 'asc' ? 'Menores médias' : 'Maiores médias');
+      if (f.top) partes.push(`Top ${f.top}`);
       return `${partes.join(' • ')} — ${(d.total_jogos_analisados || 0).toLocaleString('pt-BR')} jogos / ${d.total_times_elegiveis || 0} times (mín. ${f.min_jogos || 1}J)`;
     }
 
@@ -1206,10 +1232,6 @@
       state.ordem = ordemSel.value;
       buscarMelhoresStats();
     });
-    topSel.addEventListener('change', () => {
-      state.top = topSel.value;
-      buscarMelhoresStats();
-    });
     minSel.addEventListener('change', () => {
       state.min_jogos = minSel.value;
       buscarMelhoresStats();
@@ -1226,7 +1248,7 @@
         continente: '',
         tipo: 'todos',
         ordem: 'desc',
-        top: '',
+        top: '5',
         min_jogos: '',
       };
       if (nCustom) nCustom.value = '';
@@ -1236,17 +1258,18 @@
       anoSel.value = state.ano;
       statSel.value = '';
       ordemSel.value = 'desc';
-      topSel.value = '';
       minSel.value = '';
       popularLigasFiltradas();
       ligaSel.value = state.liga_id;
       renderNJogosChips();
       renderMandoChips();
+      renderTopChips();
       buscarMelhoresStats();
     });
 
     renderNJogosChips();
     renderMandoChips();
+    renderTopChips();
     carregarFiltrosMS();
   }
 
