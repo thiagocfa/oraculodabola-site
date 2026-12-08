@@ -1480,6 +1480,244 @@
   }
 
   // =========================================================================
+  // 3.7. COMPARAR DOIS TIMES (/comparar-times/)
+  // =========================================================================
+  const cmpRoot = document.getElementById('compararTimesApp');
+  if (cmpRoot) {
+    let timeA = null;
+    let timeB = null;
+    let slot = 'a';
+    let periodo = '20';
+
+    const btnA = document.getElementById('cmpBtnA');
+    const btnB = document.getElementById('cmpBtnB');
+    const valA = document.getElementById('cmpValA');
+    const valB = document.getElementById('cmpValB');
+    const btnGo = document.getElementById('cmpBtnGo');
+    const resEl = document.getElementById('cmpResultado');
+    const perChips = cmpRoot.querySelectorAll('.cmp-per-chip');
+
+    const searchOverlay = document.getElementById('teamSearchOverlay');
+    const searchInput = document.getElementById('teamSearchInput');
+    const searchClear = document.getElementById('teamSearchClear');
+    const searchList = document.getElementById('teamSearchList');
+
+    function updateCmpUI() {
+      valA.textContent = timeA ? cleanTeamName(timeA.nome) : 'Selecionar...';
+      valA.classList.toggle('placeholder', !timeA);
+      valB.textContent = timeB ? cleanTeamName(timeB.nome) : 'Selecionar...';
+      valB.classList.toggle('placeholder', !timeB);
+      btnGo.disabled = !(timeA && timeB);
+    }
+
+    function openCmpSearch(s) {
+      slot = s;
+      searchOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar um time ou seleção...</div>';
+      setTimeout(() => searchInput.focus(), 60);
+    }
+
+    btnA.addEventListener('click', () => openCmpSearch('a'));
+    btnB.addEventListener('click', () => openCmpSearch('b'));
+
+    let cmpTimer = null;
+    async function runCmpSearch() {
+      const q = normSpaces(searchInput.value);
+      searchClear.style.display = searchInput.value ? 'block' : 'none';
+      if (q.length < 2) {
+        searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar...</div>';
+        return;
+      }
+      searchList.innerHTML = '<div class="loader-wrap"><div class="loader"></div></div>';
+      try {
+        const resp = await fetch(API_BASE + '/search_teams?q=' + encodeURIComponent(q));
+        const teams = await resp.json();
+        if (!Array.isArray(teams) || !teams.length) {
+          searchList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Nenhum time encontrado.</div>';
+          return;
+        }
+        searchList.innerHTML = teams.map(t => `
+          <button type="button" class="list-card" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(t.nome)}">
+            <div><div class="list-card-title">${escHtml(t.nome)}</div></div>
+            <span class="list-card-arrow">›</span>
+          </button>
+        `).join('');
+        searchList.querySelectorAll('.list-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = { id: Number(btn.dataset.tid), nome: btn.dataset.tnome };
+            if (slot === 'a') timeA = chosen;
+            else timeB = chosen;
+            fecharOverlay('teamSearchOverlay');
+            updateCmpUI();
+            if (timeA && timeB) executarComparacao();
+          });
+        });
+      } catch (_) {
+        searchList.innerHTML = '<div class="card" style="color:#C62828;text-align:center;">Erro ao buscar times. Tente novamente.</div>';
+      }
+    }
+
+    searchInput.addEventListener('input', () => {
+      clearTimeout(cmpTimer);
+      cmpTimer = setTimeout(runCmpSearch, 300);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.style.display = 'none';
+      searchInput.focus();
+      searchList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px 12px;">Digite pelo menos 2 letras para buscar...</div>';
+    });
+
+    perChips.forEach(ch => {
+      ch.addEventListener('click', () => {
+        periodo = ch.dataset.per || '20';
+        perChips.forEach(x => x.classList.toggle('active', x === ch));
+        if (timeA && timeB) executarComparacao();
+      });
+    });
+
+    function fmtCmpVal(v, fmt) {
+      if (v == null) return '-';
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '-';
+      if (fmt === '%') return n.toFixed(1) + '%';
+      if (fmt === 'int') return Math.round(n).toLocaleString('pt-BR');
+      return n.toFixed(2);
+    }
+
+    async function executarComparacao() {
+      if (!timeA || !timeB) return;
+      if (String(timeA.id) === String(timeB.id)) {
+        alert('Selecione dois times diferentes para comparar.');
+        return;
+      }
+      resEl.innerHTML = '<div class="card" style="text-align:center;padding:28px;color:var(--muted);">Montando raio-x comparativo...</div>';
+      try {
+        const params = new URLSearchParams({
+          id_a: String(timeA.id),
+          id_b: String(timeB.id),
+          periodo: periodo
+        });
+        const r = await fetch(API_BASE + '/comparar_times?' + params.toString());
+        const d = await r.json();
+        if (!r.ok || d.erro) {
+          resEl.innerHTML = `<div class="card" style="text-align:center;color:#C62828;padding:22px;">${escHtml(d.erro || 'Erro ao comparar times.')}</div>`;
+          return;
+        }
+        const ta = d.time_a;
+        const tb = d.time_b;
+        const h2h = d.h2h || {};
+        const dots = arr => (arr || []).map(x => `<span class="cmp-dot cmp-dot-${escHtml(x)}">${escHtml(x)}</span>`).join('');
+
+        const pilaresHtml = (d.pilares || []).map(p => {
+          const na = Number(p.nota_a || 0);
+          const nb = Number(p.nota_b || 0);
+          const tot = (na + nb) || 1;
+          const wa = Math.max(8, Math.min(92, (na / tot) * 100)).toFixed(1);
+          const wb = (100 - Number(wa)).toFixed(1);
+          return `
+            <div class="cmp-pillar-row">
+              <div class="cmp-pillar-head">
+                <span style="font-weight:${na > nb ? '800' : '600'};color:${na > nb ? 'var(--primary)' : '#555'};">${Math.round(na)}</span>
+                <span style="font-weight:600;color:var(--text);">${escHtml(p.label)}</span>
+                <span style="font-weight:${nb > na ? '800' : '600'};color:${nb > na ? '#1976D2' : '#555'};">${Math.round(nb)}</span>
+              </div>
+              <div class="cmp-pillar-bar">
+                <div class="cmp-bar-a" style="width:${wa}%"></div>
+                <div class="cmp-bar-b" style="width:${wb}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        let h2hBody = '';
+        if (!h2h.total_jogos) {
+          h2hBody = '<p style="text-align:center;font-size:0.84rem;color:var(--muted);margin:0;">Estes dois times ainda não se enfrentaram na nossa base histórica — compare o desempenho geral e o Elo acima.</p>';
+        } else {
+          const ultimos = (h2h.ultimos_jogos || []).map(u =>
+            `<div class="cmp-h2h-match">${escHtml(u.data)} • <strong>${escHtml(u.casa)}</strong> ${escHtml(u.placar)} <strong>${escHtml(u.fora)}</strong></div>`
+          ).join('');
+          h2hBody = `
+            <div class="cmp-h2h-grid">
+              <div><div class="cmp-h2h-num" style="color:var(--primary);">${h2h.vitorias_a}</div><div class="cmp-h2h-lbl">Vitórias ${escHtml(ta.nome)}</div></div>
+              <div><div class="cmp-h2h-num" style="color:#78909C;">${h2h.empates}</div><div class="cmp-h2h-lbl">Empates</div></div>
+              <div><div class="cmp-h2h-num" style="color:#1976D2;">${h2h.vitorias_b}</div><div class="cmp-h2h-lbl">Vitórias ${escHtml(tb.nome)}</div></div>
+            </div>
+            ${ultimos}`;
+        }
+
+        const statsHtml = (d.comparativo || []).map(c => `
+          <div class="cmp-stat-line">
+            <span class="cmp-val-a ${c.vencedor === 'a' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_a, c.fmt))}</span>
+            <span class="cmp-stat-mid">${escHtml(c.label)}</span>
+            <span class="cmp-val-b ${c.vencedor === 'b' ? 'win' : ''}">${escHtml(fmtCmpVal(c.valor_b, c.fmt))}</span>
+          </div>`).join('');
+
+        resEl.innerHTML = `
+          <div class="cmp-veredito-card">
+            <div class="cmp-veredito-title">${escHtml(d.veredito_titulo)}</div>
+            <div class="cmp-ovr-grid">
+              <div>
+                <div class="cmp-ovr-name">${escHtml(ta.nome)}</div>
+                <div class="cmp-ovr-meta">${escHtml(ta.pais)} • ${ta.jogos}J</div>
+                <div class="cmp-ovr-score ${d.vencedor_geral === 'a' ? 'win' : ''}">${Math.round(ta.overall)}</div>
+                <div class="cmp-form-row">${dots(ta.forma)}</div>
+              </div>
+              <div style="font-size:1.4rem;font-weight:700;opacity:0.75;">×</div>
+              <div>
+                <div class="cmp-ovr-name">${escHtml(tb.nome)}</div>
+                <div class="cmp-ovr-meta">${escHtml(tb.pais)} • ${tb.jogos}J</div>
+                <div class="cmp-ovr-score ${d.vencedor_geral === 'b' ? 'win' : ''}">${Math.round(tb.overall)}</div>
+                <div class="cmp-form-row">${dots(tb.forma)}</div>
+              </div>
+            </div>
+            <div class="cmp-veredito-txt">${escHtml(d.veredito_texto)}</div>
+          </div>
+
+          <section class="card">
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:12px;">Nota por Pilar (0 a 100)</h2>
+            ${pilaresHtml}
+          </section>
+
+          <section class="card">
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:10px;">Confronto Direto na Base (${h2h.total_jogos || 0} jogos)</h2>
+            ${h2hBody}
+          </section>
+
+          <section class="card">
+            <h2 style="text-align:center;font-size:1.02rem;font-weight:700;margin-bottom:8px;">Frente a Frente (${d.vitorias_stats_a} × ${d.vitorias_stats_b})</h2>
+            ${statsHtml}
+          </section>
+
+          <div style="margin-top:12px;">
+            <button type="button" id="cmpBtnSimular" class="app-btn">⚡ Simular partida entre eles agora</button>
+          </div>
+        `;
+
+        const btnSim = document.getElementById('cmpBtnSimular');
+        if (btnSim) {
+          btnSim.addEventListener('click', () => {
+            abrirTelaProbabilidade({
+              modelo: 'Vale_Tudo',
+              id_casa: timeA.id,
+              id_fora: timeB.id,
+              game_date: new Date().toISOString().slice(0, 10),
+              campo_neutro: true
+            }, timeA.nome, timeB.nome);
+          });
+        }
+      } catch (_) {
+        resEl.innerHTML = '<div class="card" style="text-align:center;color:#C62828;padding:22px;">Erro de conexão com o servidor. Tente novamente.</div>';
+      }
+    }
+
+    btnGo.addEventListener('click', executarComparacao);
+    updateCmpUI();
+  }
+
+  // =========================================================================
   // 4. PWA — INSTALAÇÃO DIRETA NO CELULAR (ANDROID / PC / IPHONE SAFARI)
   // =========================================================================
   if ('serviceWorker' in navigator) {

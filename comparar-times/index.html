@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola</title>
+  <meta name="description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta name="robots" content="index, follow" />
+  
+  <link rel="canonical" href="https://thiagocfa.github.io/oraculodabola-site/comparar-times/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola" />
+  <meta property="og:description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta property="og:url" content="https://thiagocfa.github.io/oraculodabola-site/comparar-times/" />
+  <meta property="og:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Comparar Dois Times — Quem Está Melhor? | Oráculo da Bola" />
+  <meta name="twitter:description" content="Compare quaisquer dois times ou seleções frente a frente: nota geral (0 a 100), Ataque, Defesa, Controle, Momento, Força Elo, confronto direto (H2H) e médias estatísticas." />
+  <meta name="twitter:image" content="https://thiagocfa.github.io/oraculodabola-site/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261208195434" />
+  
+  
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Comparar Dois Times</div>
+      <a class="appbar-btn" href="../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+    <div id="compararTimesApp">
+      <h1 style="text-align:center;font-size:1.4rem;font-weight:700;margin:4px 0 6px;">Comparar Dois Times</h1>
+      <p style="text-align:center;font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+        Quem está melhor? Escolha quaisquer dois clubes ou seleções para um raio-x estatístico completo.
+      </p>
+
+      <div class="card">
+        <div class="cmp-pick-row">
+          <button type="button" id="cmpBtnA" class="cmp-team-btn">
+            <div class="cmp-team-lbl a">Time A</div>
+            <div id="cmpValA" class="cmp-team-val placeholder">Selecionar...</div>
+          </button>
+          <div class="cmp-vs">VS</div>
+          <button type="button" id="cmpBtnB" class="cmp-team-btn">
+            <div class="cmp-team-lbl b">Time B</div>
+            <div id="cmpValB" class="cmp-team-val placeholder">Selecionar...</div>
+          </button>
+        </div>
+
+        <div class="chips-scroll" style="margin-top:10px;">
+          <button type="button" class="chip cmp-per-chip" data-per="10">Últimos 10</button>
+          <button type="button" class="chip cmp-per-chip active" data-per="20">Últimos 20</button>
+          <button type="button" class="chip cmp-per-chip" data-per="ano">Ano atual</button>
+          <button type="button" class="chip cmp-per-chip" data-per="todos">Histórico</button>
+        </div>
+
+        <button type="button" id="cmpBtnGo" class="app-btn" style="margin-top:12px;" disabled>Comparar Times</button>
+      </div>
+
+      <div id="cmpResultado">
+        <div class="card" style="text-align:center;color:var(--muted);padding:24px;">
+          Escolha dois times acima para ver o placar geral (0 a 100), notas em 5 pilares (Ataque, Defesa, Controle, Momento e Força Elo), confronto direto na base e tabela frente a frente.
+        </div>
+      </div>
+
+      <article class="editorial-card">
+        <h2>Como calculamos quem está melhor</h2>
+        <p>
+          O comparador avalia os dois times com base exclusivamente em desempenho real registrado em campo, combinando
+          <strong>5 pilares objetivos</strong> (Ataque, Defesa, Controle de Jogo, Momento e Força Competitiva via Elo Rating),
+          além do <strong>confronto direto (H2H)</strong> histórico quando já se enfrentaram.
+        </p>
+        <p style="margin-bottom:0;">
+          Como o Elo ajusta a força de acordo com o nível dos adversários, você pode comparar até clubes de países diferentes
+          ou seleções que raramente se cruzam.
+        </p>
+      </article>
+    </div>
+    
+  </main>
+
+  
+    <div id="teamSearchOverlay" class="screen-overlay" role="dialog" aria-modal="true" aria-label="Pesquisar Time">
+      <header class="appbar">
+        <div class="appbar-inner">
+          <button type="button" class="appbar-btn" data-close-overlay="teamSearchOverlay" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+          <div class="appbar-title">Selecionar Time</div>
+          <span></span>
+        </div>
+      </header>
+      <div class="screen-overlay-body">
+        <div class="card">
+          <div class="search-bar-wrap">
+            <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+            <input type="search" id="teamSearchInput" class="form-control" placeholder="Digite o nome do time (ex: Flamengo, Real Madrid)..." autocomplete="off" />
+            <button type="button" id="teamSearchClear" class="search-clear" aria-label="Limpar">✕</button>
+          </div>
+        </div>
+        <div id="teamSearchList"></div>
+      </div>
+    </div>
+    
+  <div id="probOverlay" class="screen-overlay" role="dialog" aria-modal="true" aria-label="Probabilidade da Partida">
+    <header class="appbar">
+      <div class="appbar-inner">
+        <button type="button" class="appbar-btn" data-close-overlay="probOverlay" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+        <div class="appbar-title">Probabilidade da Partida</div>
+        <span></span>
+      </div>
+    </header>
+    <div id="probOverlayBody" class="screen-overlay-body"></div>
+    <div class="disclaimer-footer">
+      <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    </div>
+  </div>
+
+    
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../guia/">Guia de Estatísticas</a>
+      <a href="../sobre/">Sobre</a>
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+      <a href="../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+  
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <a class="bn-item " href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Início</span></a>
+      <a class="bn-item " href="../probabilidade/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span>Agenda</span></a>
+      <a id="bnFabSimular" class="bn-fab-wrap" href="../faca-do-seu-jeito/" aria-label="Simular Qualquer Jogo">
+        <span class="bn-fab"><img class="bn-fab-img" src="../assets/oraculo_icone.png" alt="Simular" /></span>
+        <span class="bn-fab-lbl">Simular</span>
+      </a>
+      <a class="bn-item " href="../melhores-stats/"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg><span>Rankings</span></a>
+      <a class="bn-item " href="../jogos-por-time/"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Buscar</span></a>
+    </div>
+  </nav>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../";</script>
+  <script src="../assets/app.js?v=20261208195434"></script>
+</body>
+</html>
