@@ -1314,13 +1314,14 @@
           resultadosEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:28px;">Nenhum time atingiu o mínimo de jogos para esta combinação de filtros. Tente reduzir o mínimo de jogos ou ampliar o período.</div>';
           return;
         }
-        const mostrarLigaSub = !state.liga_id;
+        const mostrarPaisSub = !state.liga_id;
         let html = '';
         rankings.forEach(rk => {
           let rowsHtml = '';
           (rk.itens || []).forEach((it, idx) => {
             const valFmt = it.media != null ? Number(it.media).toFixed(2) : '-';
-            const sub = (mostrarLigaSub && it.liga) ? `<span class="ms-team-sub">${escHtml(it.liga)}</span>` : '';
+            const paisTxt = it.pais || state.pais || '';
+            const sub = (mostrarPaisSub && paisTxt) ? `<span class="ms-team-sub">${escHtml(paisTxt)}</span>` : '';
             rowsHtml += `<tr>
               <td class="rk">${idx + 1}.</td>
               <td><strong>${escHtml(it.time)}</strong>${sub}</td>
