@@ -162,19 +162,22 @@
     const filename = (opts && opts.filename) || 'oraculo-da-bola.png';
     const shareTitle = (opts && opts.shareTitle) || 'Oráculo da Bola';
     const iconUrl = (window.ORACULO_PREFIX || './') + 'assets/oraculo_icone.png';
+    const STAGE_W = 480;
 
-    // Palco off-screen com largura exata de celular (420px) e altura total (comprido)
+    // Palco off-screen com largura de celular (480px) e altura total (comprido) em Ultra-HD
     const stage = document.createElement('div');
     stage.style.cssText = [
       'position:fixed',
       'left:-99999px',
       'top:0',
-      'width:420px',
+      `width:${STAGE_W}px`,
       'background:#F4F1FA',
       'color:#221C35',
       'font-family:Poppins,system-ui,-apple-system,sans-serif',
       'box-sizing:border-box',
       'overflow:visible',
+      '-webkit-font-smoothing:antialiased',
+      'text-rendering:geometricPrecision',
       'z-index:-1'
     ].join(';');
 
@@ -185,15 +188,15 @@
       'padding:14px 16px',
       'display:flex',
       'align-items:center',
-      'gap:10px'
+      'gap:11px'
     ].join(';');
     header.innerHTML = `
-      <div style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
-        <img src="${escHtml(iconUrl)}" alt="" style="width:32px;height:32px;object-fit:contain;" />
+      <div style="width:40px;height:40px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+        <img src="${escHtml(iconUrl)}" alt="" style="width:36px;height:36px;object-fit:contain;" />
       </div>
       <div style="min-width:0;flex:1;">
-        <div style="font-size:0.96rem;font-weight:800;line-height:1.15;">Oráculo da Bola</div>
-        <div style="font-size:0.74rem;opacity:0.9;line-height:1.2;">${escHtml(tituloSecao)}</div>
+        <div style="font-size:1.05rem;font-weight:800;line-height:1.15;">Oráculo da Bola</div>
+        <div style="font-size:0.78rem;opacity:0.92;line-height:1.2;">${escHtml(tituloSecao)}</div>
       </div>`;
     stage.appendChild(header);
 
@@ -202,7 +205,7 @@
 
     if (subtitulo) {
       const subBox = document.createElement('div');
-      subBox.style.cssText = 'font-size:0.74rem;color:#6B6480;text-align:center;margin:0 0 8px;line-height:1.35;';
+      subBox.style.cssText = 'font-size:0.78rem;color:#6B6480;text-align:center;margin:0 0 8px;line-height:1.35;';
       subBox.textContent = subtitulo;
       contentWrap.appendChild(subBox);
     }
@@ -214,21 +217,38 @@
     stage.appendChild(contentWrap);
 
     const footer = document.createElement('div');
-    footer.style.cssText = 'text-align:center;font-size:0.72rem;font-weight:700;color:#5E35B1;padding:10px 14px 14px;background:#ECE6F7;margin-top:8px;';
+    footer.style.cssText = 'text-align:center;font-size:0.76rem;font-weight:700;color:#5E35B1;padding:11px 14px 14px;background:#ECE6F7;margin-top:8px;';
     footer.textContent = 'Oráculo da Bola • Estatísticas e Probabilidades de Futebol';
     stage.appendChild(footer);
 
     document.body.appendChild(stage);
     try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
       const imgs = Array.from(stage.querySelectorAll('img'));
       await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; })));
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      const stageH = Math.max(1, stage.scrollHeight);
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      const maxArea = isIos ? 15500000 : 52000000;
+      const maxEdge = isIos ? 8192 : 15000;
+      const scaleByArea = Math.sqrt(maxArea / (STAGE_W * stageH));
+      const scaleByEdge = maxEdge / stageH;
+      const targetScale = Math.max(2.5, Math.min(4, scaleByArea, scaleByEdge));
+
       const canvas = await h2c(stage, {
-        scale: 2,
+        scale: targetScale,
         backgroundColor: '#F4F1FA',
         useCORS: true,
         logging: false,
-        windowWidth: 420
+        width: STAGE_W,
+        height: stageH,
+        windowWidth: STAGE_W,
+        windowHeight: stageH,
+        scrollX: 0,
+        scrollY: 0
       });
       await exportarOuCompartilharCanvas(canvas, filename, shareTitle);
     } finally {
