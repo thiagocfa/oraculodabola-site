@@ -1718,3 +1718,33 @@ a:hover { text-decoration: underline; }
   border: 1px solid #E4DCF2;
   display: block;
 }
+
+/* Autocomplete de times na busca do Histórico */
+.hist-suggest-box {
+  margin-top: 6px;
+  background: #FFFFFF;
+  border: 1.5px solid #D9CEF0;
+  border-radius: 13px;
+  max-height: 260px;
+  overflow-y: auto;
+  box-shadow: 0 8px 22px rgba(45, 22, 96, 0.12);
+}
+.hist-suggest-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #F1ECF9;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hist-suggest-item:last-child { border-bottom: none; }
+.hist-suggest-item:hover { background: #F5F0FF; }
+.hist-suggest-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.hist-suggest-sub { font-size: 0.74rem; color: var(--muted); }
+.hist-suggest-msg { padding: 12px; text-align: center; font-size: 0.82rem; color: var(--muted); }

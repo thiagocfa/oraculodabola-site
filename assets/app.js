@@ -1619,6 +1619,7 @@
   if (histRoot) {
     const qInput = document.getElementById('histQuery');
     const qClear = document.getElementById('histClear');
+    const suggestBox = document.getElementById('histSuggest');
     const statusBox = document.getElementById('histStatus');
     const anosBox = document.getElementById('histAnos');
     const ligaSel = document.getElementById('histLiga');
@@ -1628,6 +1629,7 @@
     const detailOverlay = document.getElementById('matchDetailOverlay');
     const detailBody = document.getElementById('matchDetailBody');
 
+    let selectedTeam = null;
     let selectedStatus = 'todos';
     let selectedAno = '';
     let selectedLiga = '';
@@ -1636,8 +1638,8 @@
     let totalFuturos = 0;
     let totalPassados = 0;
     let hasMore = false;
-    let lastQ = '';
-    let timer = null;
+    let suggestTimer = null;
+    let suggestSeq = 0;
 
     function renderStatusChips() {
       if (!statusBox) return;
@@ -1792,8 +1794,7 @@
     }
 
     async function buscarJogos(reset) {
-      const q = normSpaces(qInput.value);
-      lastQ = q;
+      const q = selectedTeam ? '' : normSpaces(qInput.value);
       const offset = reset ? 0 : jogos.length;
       if (reset) {
         listaEl.innerHTML = '<div class="loader-wrap"><div class="loader"></div><p style="margin-top:10px;">Pesquisando partidas...</p></div>';
@@ -1808,7 +1809,11 @@
         incluir_futuros: '1',
         status: selectedStatus
       });
-      if (q) params.set('q', q);
+      if (selectedTeam && selectedTeam.id) {
+        params.set('team_id', String(selectedTeam.id));
+      } else if (q) {
+        params.set('q', q);
+      }
       if (selectedAno) params.set('ano', selectedAno);
       if (selectedLiga) params.set('liga_id', selectedLiga);
 
@@ -1919,28 +1924,101 @@
       }
     }
 
+    function fecharSugestoes() {
+      if (suggestBox) {
+        suggestBox.style.display = 'none';
+        suggestBox.innerHTML = '';
+      }
+    }
+
+    async function buscarSugestoesTimes(q) {
+      if (!suggestBox) return;
+      const mySeq = ++suggestSeq;
+      suggestBox.style.display = 'block';
+      suggestBox.innerHTML = '<div class="hist-suggest-msg">Buscando times...</div>';
+      try {
+        const resp = await fetch(API_BASE + '/search_teams?q=' + encodeURIComponent(q));
+        const teams = await resp.json();
+        if (mySeq !== suggestSeq) return;
+        if (!Array.isArray(teams) || !teams.length) {
+          suggestBox.innerHTML = '<div class="hist-suggest-msg">Nenhum time encontrado.</div>';
+          return;
+        }
+        suggestBox.innerHTML = teams.slice(0, 20).map(t => {
+          const nomeLimpo = t.nome_curto || cleanTeamName(t.nome);
+          const paisTxt = t.pais || 'Internacional';
+          return `
+            <button type="button" class="hist-suggest-item" data-tid="${escHtml(t.id)}" data-tnome="${escHtml(nomeLimpo)}" data-tpais="${escHtml(paisTxt)}">
+              <div>
+                <div class="hist-suggest-name">${escHtml(nomeLimpo)}</div>
+                <div class="hist-suggest-sub">${escHtml(paisTxt)}</div>
+              </div>
+              <span class="list-card-arrow">›</span>
+            </button>`;
+        }).join('');
+        suggestBox.querySelectorAll('.hist-suggest-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tid = btn.dataset.tid;
+            const tnome = btn.dataset.tnome || '';
+            const tpais = btn.dataset.tpais || 'Internacional';
+            selectedTeam = { id: tid, nome: tnome, pais: tpais };
+            qInput.value = `${tnome} (${tpais})`;
+            qClear.style.display = 'block';
+            fecharSugestoes();
+            selectedLiga = '';
+            buscarJogos(true);
+          });
+        });
+      } catch (_) {
+        if (mySeq !== suggestSeq) return;
+        suggestBox.innerHTML = '<div class="hist-suggest-msg" style="color:#C62828;">Erro ao buscar times.</div>';
+      }
+    }
+
     qInput.addEventListener('input', () => {
-      qClear.style.display = qInput.value ? 'block' : 'none';
-      clearTimeout(timer);
-      const clean = normSpaces(qInput.value);
-      timer = setTimeout(() => {
-        if (clean === lastQ) return;
+      const raw = qInput.value;
+      qClear.style.display = raw ? 'block' : 'none';
+      selectedTeam = null;
+      clearTimeout(suggestTimer);
+      const clean = normSpaces(raw);
+      if (!clean) {
+        fecharSugestoes();
         selectedLiga = '';
         buscarJogos(true);
-      }, 450);
+        return;
+      }
+      if (clean.length < 2) {
+        if (suggestBox) {
+          suggestBox.style.display = 'block';
+          suggestBox.innerHTML = '<div class="hist-suggest-msg">Digite pelo menos 2 letras para ver os times...</div>';
+        }
+        return;
+      }
+      // Mostra opções de times na caixa SEM buscar jogos lá embaixo ainda
+      suggestTimer = setTimeout(() => buscarSugestoesTimes(clean), 280);
     });
     qInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
+        clearTimeout(suggestTimer);
+        fecharSugestoes();
         selectedLiga = '';
         buscarJogos(true);
       }
     });
     qClear.addEventListener('click', () => {
+      clearTimeout(suggestTimer);
       qInput.value = '';
       qClear.style.display = 'none';
+      selectedTeam = null;
+      fecharSugestoes();
       selectedLiga = '';
       buscarJogos(true);
+    });
+    document.addEventListener('click', (e) => {
+      if (suggestBox && !suggestBox.contains(e.target) && e.target !== qInput) {
+        fecharSugestoes();
+      }
     });
     ligaSel.addEventListener('change', () => {
       selectedLiga = ligaSel.value;
