@@ -74,121 +74,26 @@
   }
 
   // =========================================================================
-  // COMPARTILHAR RESULTADO COMO IMAGEM PNG (HD 1080px — CANVAS 2D PURO)
+  // COMPARTILHAR RESULTADO COMO IMAGEM PNG (CAPTURA FIEL DA TELA DO CELULAR)
   // =========================================================================
   const SVG_SHARE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>';
-  let _oraculoIconImg = null;
+  let _h2cPromise = null;
 
-  function loadOraculoIcon() {
-    if (_oraculoIconImg) return Promise.resolve(_oraculoIconImg);
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => { _oraculoIconImg = img; resolve(img); };
-      img.onerror = () => resolve(null);
-      img.src = (window.ORACULO_PREFIX || './') + 'assets/oraculo_icone.png';
+  function loadHtml2Canvas() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (_h2cPromise) return _h2cPromise;
+    _h2cPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = (window.ORACULO_PREFIX || './') + 'assets/html2canvas.min.js';
+      s.async = true;
+      s.onload = () => window.html2canvas ? resolve(window.html2canvas) : reject(new Error('html2canvas indisponível'));
+      s.onerror = () => reject(new Error('Falha ao carregar motor de imagem'));
+      document.head.appendChild(s);
     });
+    return _h2cPromise;
   }
 
-  function rrPath(ctx, x, y, w, h, r) {
-    const rad = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + rad, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rad);
-    ctx.arcTo(x + w, y + h, x, y + h, rad);
-    ctx.arcTo(x, y + h, x, y, rad);
-    ctx.arcTo(x, y, x + w, y, rad);
-    ctx.closePath();
-  }
-
-  function fillRR(ctx, x, y, w, h, r, fill, stroke, lw) {
-    rrPath(ctx, x, y, w, h, r);
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
-  }
-
-  function fitText(ctx, text, maxW) {
-    const s = String(text ?? '');
-    if (ctx.measureText(s).width <= maxW) return s;
-    let out = s;
-    while (out.length > 1 && ctx.measureText(out + '…').width > maxW) {
-      out = out.slice(0, -1);
-    }
-    return out + '…';
-  }
-
-  function wrapLines(ctx, text, maxW, maxLines) {
-    const words = String(text ?? '').split(/\s+/).filter(Boolean);
-    const lines = [];
-    let cur = '';
-    for (const w of words) {
-      const test = cur ? (cur + ' ' + w) : w;
-      if (ctx.measureText(test).width <= maxW) {
-        cur = test;
-      } else {
-        if (cur) lines.push(cur);
-        cur = w;
-        if (maxLines && lines.length >= maxLines - 1) break;
-      }
-    }
-    if (cur) lines.push(fitText(ctx, cur, maxW));
-    return lines.slice(0, maxLines || 4);
-  }
-
-  function drawBrandHeader(ctx, W, badgeText, iconImg) {
-    const grad = ctx.createLinearGradient(0, 0, W, 170);
-    grad.addColorStop(0, '#4527A0');
-    grad.addColorStop(1, '#7E57C2');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, 166);
-
-    if (iconImg) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(88, 83, 40, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.clip();
-      ctx.drawImage(iconImg, 50, 45, 76, 76);
-      ctx.restore();
-    }
-
-    const tx = iconImg ? 148 : 54;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 38px Poppins, system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Oráculo da Bola', tx, 68);
-
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '600 22px Poppins, system-ui, -apple-system, sans-serif';
-    ctx.fillText('Estatísticas e Probabilidades de Futebol', tx, 108);
-
-    if (badgeText) {
-      ctx.font = '700 20px Poppins, system-ui, -apple-system, sans-serif';
-      const txt = fitText(ctx, badgeText.toUpperCase(), 380);
-      const bw = ctx.measureText(txt).width + 34;
-      fillRR(ctx, W - 48 - bw, 62, bw, 42, 21, 'rgba(255,255,255,0.2)');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.textAlign = 'center';
-      ctx.fillText(txt, W - 48 - bw / 2, 83);
-    }
-    ctx.textAlign = 'left';
-    return 196;
-  }
-
-  function drawBrandFooter(ctx, W, H) {
-    ctx.fillStyle = '#ECE6F7';
-    ctx.fillRect(0, H - 78, W, 78);
-    ctx.fillStyle = '#5E35B1';
-    ctx.font = '700 22px Poppins, system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Oráculo da Bola • Probabilidades e dados reais de futebol', W / 2, H - 39);
-    ctx.textAlign = 'left';
-  }
-
-  function abrirPreviewImagemShare(dataUrl, filename, titleText) {
+  function abrirPreviewImagemShare(dataUrl, filename) {
     let ov = document.getElementById('shareImgOverlay');
     if (!ov) {
       ov = document.createElement('div');
@@ -246,499 +151,89 @@
       if (err && err.name === 'AbortError') return;
     }
     const dataUrl = canvas.toDataURL('image/png');
-    abrirPreviewImagemShare(dataUrl, safeFile, shareTitle);
+    abrirPreviewImagemShare(dataUrl, safeFile);
   }
 
-  async function sharePrevisaoImagem(res, nomeCasaRaw, nomeForaRaw, isNeutro) {
-    const icon = await loadOraculoIcon();
-    const W = 1080;
-    const nomeCasa = cleanTeamName(nomeCasaRaw || 'Time Casa');
-    const nomeFora = cleanTeamName(nomeForaRaw || 'Time Fora');
-    const labelA = isNeutro ? nomeCasa : 'Casa';
-    const labelB = isNeutro ? nomeFora : 'Fora';
-    const temExtras = Number(res.total_corners_esperado || 0) > 0.1 || Number(res.total_finalizacoes_esperado || 0) > 0.1;
-    const H = temExtras ? 1160 : 980;
+  async function capturarElementoComoImagem(sourceEl, opts) {
+    if (!sourceEl) return;
+    const h2c = await loadHtml2Canvas();
+    const tituloSecao = (opts && opts.tituloSecao) || 'Oráculo da Bola';
+    const subtitulo = (opts && opts.subtitulo) || '';
+    const filename = (opts && opts.filename) || 'oraculo-da-bola.png';
+    const shareTitle = (opts && opts.shareTitle) || 'Oráculo da Bola';
+    const iconUrl = (window.ORACULO_PREFIX || './') + 'assets/oraculo_icone.png';
 
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
+    // Palco off-screen com largura exata de celular (420px) e altura total (comprido)
+    const stage = document.createElement('div');
+    stage.style.cssText = [
+      'position:fixed',
+      'left:-99999px',
+      'top:0',
+      'width:420px',
+      'background:#F4F1FA',
+      'color:#221C35',
+      'font-family:Poppins,system-ui,-apple-system,sans-serif',
+      'box-sizing:border-box',
+      'overflow:visible',
+      'z-index:-1'
+    ].join(';');
 
-    ctx.fillStyle = '#F4F1FA';
-    ctx.fillRect(0, 0, W, H);
-    let y = drawBrandHeader(ctx, W, isNeutro ? 'Campo Neutro' : 'Previsão IA', icon);
+    const header = document.createElement('div');
+    header.style.cssText = [
+      'background:linear-gradient(135deg,#4527A0 0%,#7E57C2 100%)',
+      'color:#FFFFFF',
+      'padding:14px 16px',
+      'display:flex',
+      'align-items:center',
+      'gap:10px'
+    ].join(';');
+    header.innerHTML = `
+      <div style="width:36px;height:36px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+        <img src="${escHtml(iconUrl)}" alt="" style="width:32px;height:32px;object-fit:contain;" />
+      </div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:0.96rem;font-weight:800;line-height:1.15;">Oráculo da Bola</div>
+        <div style="font-size:0.74rem;opacity:0.9;line-height:1.2;">${escHtml(tituloSecao)}</div>
+      </div>`;
+    stage.appendChild(header);
 
-    // Card 1: Times + Probabilidades
-    fillRR(ctx, 44, y, W - 88, 430, 26, '#FFFFFF', '#E5DDF5', 2);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#221C35';
-    ctx.font = '800 40px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, `${nomeCasa}  ×  ${nomeFora}`, W - 140), W / 2, y + 66);
+    const contentWrap = document.createElement('div');
+    contentWrap.style.cssText = 'padding:12px 12px 4px;box-sizing:border-box;';
 
-    ctx.fillStyle = '#6B6480';
-    ctx.font = '600 22px Poppins, system-ui, sans-serif';
-    ctx.fillText(isNeutro ? 'Simulação em Campo Neutro' : 'Probabilidades Estimadas da Partida', W / 2, y + 112);
-
-    const pH = Number(res.prob_casa || 0);
-    const pD = Number(res.prob_empate || 0);
-    const pA = Number(res.prob_fora || 0);
-    const cols = [
-      { lbl: isNeutro ? ('Vitória ' + fitText(ctx, nomeCasa, 220)) : 'Vitória Casa', val: fmtPct1(pH), bg: '#E8F5E9', fg: '#2E7D32' },
-      { lbl: 'Empate', val: fmtPct1(pD), bg: '#ECEFF1', fg: '#455A64' },
-      { lbl: isNeutro ? ('Vitória ' + fitText(ctx, nomeFora, 220)) : 'Vitória Fora', val: fmtPct1(pA), bg: '#E3F2FD', fg: '#1565C0' }
-    ];
-    const boxW = 290;
-    const gap = 24;
-    const startX = (W - (boxW * 3 + gap * 2)) / 2;
-    cols.forEach((c, i) => {
-      const bx = startX + i * (boxW + gap);
-      fillRR(ctx, bx, y + 152, boxW, 152, 22, c.bg);
-      ctx.fillStyle = c.fg;
-      ctx.font = '800 50px Poppins, system-ui, sans-serif';
-      ctx.fillText(c.val, bx + boxW / 2, y + 216);
-      ctx.fillStyle = '#4A4458';
-      ctx.font = '600 20px Poppins, system-ui, sans-serif';
-      ctx.fillText(fitText(ctx, c.lbl, boxW - 20), bx + boxW / 2, y + 272);
-    });
-
-    // Barra tripla
-    const barX = 84, barW = W - 168, barY = y + 344, barH = 26;
-    const totP = (pH + pD + pA) || 1;
-    const wH = Math.max(16, (pH / totP) * barW);
-    const wD = Math.max(16, (pD / totP) * barW);
-    const wA = Math.max(16, barW - wH - wD);
-    ctx.save();
-    rrPath(ctx, barX, barY, barW, barH, 13);
-    ctx.clip();
-    ctx.fillStyle = '#43A047'; ctx.fillRect(barX, barY, wH, barH);
-    ctx.fillStyle = '#90A4AE'; ctx.fillRect(barX + wH, barY, wD, barH);
-    ctx.fillStyle = '#1E88E5'; ctx.fillRect(barX + wH + wD, barY, wA, barH);
-    ctx.restore();
-
-    y += 458;
-
-    // Card 2: Expectativa de Gols (xG)
-    fillRR(ctx, 44, y, W - 88, 220, 26, '#FFFFFF', '#E5DDF5', 2);
-    ctx.fillStyle = '#5E35B1';
-    ctx.font = '700 25px Poppins, system-ui, sans-serif';
-    ctx.fillText('Expectativa de Gols (xG)', W / 2, y + 46);
-
-    ctx.fillStyle = '#221C35';
-    ctx.font = '700 24px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, labelA, 320), W * 0.27, y + 92);
-    ctx.fillText(fitText(ctx, labelB, 320), W * 0.73, y + 92);
-
-    ctx.fillStyle = '#5E35B1';
-    ctx.font = '800 56px Poppins, system-ui, sans-serif';
-    ctx.fillText(fmtGoal(res.exp_gols_casa), W * 0.27, y + 144);
-    ctx.fillStyle = '#1976D2';
-    ctx.fillText(fmtGoal(res.exp_gols_fora), W * 0.73, y + 144);
-    ctx.fillStyle = '#9E96B0';
-    ctx.font = '700 34px Poppins, system-ui, sans-serif';
-    ctx.fillText('×', W / 2, y + 144);
-
-    ctx.fillStyle = '#6B6480';
-    ctx.font = '600 20px Poppins, system-ui, sans-serif';
-    ctx.fillText(`Chance de marcar: ${fmtPct0(res.prob_marcar_casa)}`, W * 0.27, y + 190);
-    ctx.fillText(`Chance de marcar: ${fmtPct0(res.prob_marcar_fora)}`, W * 0.73, y + 190);
-
-    y += 246;
-
-    if (temExtras) {
-      fillRR(ctx, 44, y, W - 88, 154, 26, '#FFFFFF', '#E5DDF5', 2);
-      const tc = Number(res.total_corners_esperado || 0);
-      const tf = Number(res.total_finalizacoes_esperado || 0);
-      if (tc > 0.1) {
-        ctx.fillStyle = '#E65100';
-        ctx.font = '700 24px Poppins, system-ui, sans-serif';
-        ctx.fillText(`Escanteios esperados:  ${fmtGoal(res.exp_corners_casa)}  ×  ${fmtGoal(res.exp_corners_fora)}   (Total: ${fmtGoal(tc)})`, W / 2, y + (tf > 0.1 ? 52 : 78));
-      }
-      if (tf > 0.1) {
-        ctx.fillStyle = '#C62828';
-        ctx.font = '700 24px Poppins, system-ui, sans-serif';
-        ctx.fillText(`Finalizações esperadas:  ${fmtGoal(res.exp_finalizacoes_casa)}  ×  ${fmtGoal(res.exp_finalizacoes_fora)}   (Total: ${fmtGoal(tf)})`, W / 2, y + (tc > 0.1 ? 106 : 78));
-      }
+    if (subtitulo) {
+      const subBox = document.createElement('div');
+      subBox.style.cssText = 'font-size:0.74rem;color:#6B6480;text-align:center;margin:0 0 8px;line-height:1.35;';
+      subBox.textContent = subtitulo;
+      contentWrap.appendChild(subBox);
     }
 
-    drawBrandFooter(ctx, W, H);
-    await exportarOuCompartilharCanvas(canvas, `previsao-${nomeCasa}-x-${nomeFora}.png`, `Previsão: ${nomeCasa} × ${nomeFora} — Oráculo da Bola`);
-  }
+    const clone = sourceEl.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[data-no-share]').forEach(el => el.remove());
+    contentWrap.appendChild(clone);
+    stage.appendChild(contentWrap);
 
-  async function shareComparativoImagem(d, fmtFn) {
-    const icon = await loadOraculoIcon();
-    const ta = d.time_a || {};
-    const tb = d.time_b || {};
-    const h2h = d.h2h || {};
-    const areas = (d.areas || []).slice(0, 4);
-    const W = 1080;
-    const H = 1480;
+    const footer = document.createElement('div');
+    footer.style.cssText = 'text-align:center;font-size:0.72rem;font-weight:700;color:#5E35B1;padding:10px 14px 14px;background:#ECE6F7;margin-top:8px;';
+    footer.textContent = 'Oráculo da Bola • Estatísticas e Probabilidades de Futebol';
+    stage.appendChild(footer);
 
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#F4F1FA';
-    ctx.fillRect(0, 0, W, H);
-    const perBadge = `${d.periodo_titulo || 'Médio prazo'} • ${d.periodo_descricao || ''}`;
-    let y = drawBrandHeader(ctx, W, d.periodo_titulo || 'Comparativo', icon);
-
-    // Hero roxo comparativo
-    const heroH = 440;
-    const hGrad = ctx.createLinearGradient(44, y, W - 44, y + heroH);
-    hGrad.addColorStop(0, '#5E35B1');
-    hGrad.addColorStop(1, '#7E57C2');
-    fillRR(ctx, 44, y, W - 88, heroH, 28, hGrad);
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '700 20px Poppins, system-ui, sans-serif';
-    ctx.fillText(perBadge.toUpperCase(), W / 2, y + 40);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 34px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, d.veredito_titulo || 'Comparativo', W - 140), W / 2, y + 88);
-
-    // Lado A e Lado B
-    const apA = Number(ta.aproveitamento || 0);
-    const apB = Number(tb.aproveitamento || 0);
-    const sides = [
-      { t: ta, cx: W * 0.28, win: apA > apB },
-      { t: tb, cx: W * 0.72, win: apB > apA }
-    ];
-    sides.forEach(s => {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 32px Poppins, system-ui, sans-serif';
-      ctx.fillText(fitText(ctx, s.t.nome || '', 380), s.cx, y + 148);
-      ctx.fillStyle = 'rgba(255,255,255,0.82)';
-      ctx.font = '600 20px Poppins, system-ui, sans-serif';
-      ctx.fillText(`${s.t.pais || ''} • ${s.t.jogos || 0} jogos`, s.cx, y + 182);
-
-      fillRR(ctx, s.cx - 118, y + 206, 236, 86, 20, s.win ? '#FFD54F' : 'rgba(255,255,255,0.2)');
-      ctx.fillStyle = s.win ? '#212121' : '#FFFFFF';
-      ctx.font = '800 40px Poppins, system-ui, sans-serif';
-      ctx.fillText(`${Number(s.t.aproveitamento || 0).toFixed(1)}%`, s.cx, y + 240);
-      ctx.font = '700 17px Poppins, system-ui, sans-serif';
-      ctx.fillText('Aproveitamento', s.cx, y + 274);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 22px Poppins, system-ui, sans-serif';
-      ctx.fillText(`${s.t.vitorias || 0}V · ${s.t.empates || 0}E · ${s.t.derrotas || 0}D`, s.cx, y + 322);
-    });
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    ctx.font = '800 40px Poppins, system-ui, sans-serif';
-    ctx.fillText('×', W / 2, y + 246);
-
-    // Barra de indicadores vencidos
-    const vaS = Number(d.vitorias_stats_a || 0);
-    const vbS = Number(d.vitorias_stats_b || 0);
-    const totS = (vaS + vbS) || 1;
-    const bx = 92, bw = W - 184, by = y + 392;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 21px Poppins, system-ui, sans-serif';
-    ctx.textAlign = 'left'; ctx.fillText(`${ta.nome}: ${vaS}`, bx, by - 22);
-    ctx.textAlign = 'center'; ctx.fillText('Indicadores vencidos', W / 2, by - 22);
-    ctx.textAlign = 'right'; ctx.fillText(`${vbS} :${tb.nome}`, bx + bw, by - 22);
-    const wA = Math.max(24, Math.min(bw - 24, (vaS / totS) * bw));
-    ctx.save();
-    rrPath(ctx, bx, by, bw, 18, 9);
-    ctx.clip();
-    ctx.fillStyle = '#FFD54F'; ctx.fillRect(bx, by, wA, 18);
-    ctx.fillStyle = '#90CAF9'; ctx.fillRect(bx + wA + 4, by, bw - wA - 4, 18);
-    ctx.restore();
-
-    y += heroH + 26;
-
-    // Card Áreas (2x2)
-    fillRR(ctx, 44, y, W - 88, 520, 26, '#FFFFFF', '#E5DDF5', 2);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#221C35';
-    ctx.font = '800 28px Poppins, system-ui, sans-serif';
-    ctx.fillText('Onde Cada Time é Melhor', W / 2, y + 46);
-
-    const colW = 460, boxH = 198;
-    areas.forEach((ar, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const ax = 72 + col * (colW + 16);
-      const ay = y + 80 + row * (boxH + 16);
-      fillRR(ctx, ax, ay, colW, boxH, 18, '#FAF8FD', '#EAE2F6', 2);
-
-      const cleanTitle = String(ar.label || '').replace(/^[^\w\sÀ-ÿ]+\s*/, '');
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#221C35';
-      ctx.font = '700 22px Poppins, system-ui, sans-serif';
-      ctx.fillText(fitText(ctx, cleanTitle, 240), ax + 18, ay + 34);
-
-      const bBg = ar.vencedor === 'a' ? '#EDE7F6' : (ar.vencedor === 'b' ? '#E3F2FD' : '#ECEFF1');
-      const bFg = ar.vencedor === 'a' ? '#4527A0' : (ar.vencedor === 'b' ? '#1565C0' : '#546E7A');
-      const bTxt = ar.vencedor === 'a' ? fitText(ctx, ta.nome, 155) : (ar.vencedor === 'b' ? fitText(ctx, tb.nome, 155) : 'Equilibrado');
-      ctx.font = '700 17px Poppins, system-ui, sans-serif';
-      const pillW = Math.min(185, ctx.measureText(bTxt).width + 24);
-      fillRR(ctx, ax + colW - 16 - pillW, ay + 18, pillW, 32, 16, bBg);
-      ctx.fillStyle = bFg;
-      ctx.textAlign = 'center';
-      ctx.fillText(bTxt, ax + colW - 16 - pillW / 2, ay + 34);
-
-      (ar.metricas || []).slice(0, 3).forEach((m, mi) => {
-        const my = ay + 82 + mi * 40;
-        ctx.textAlign = 'left';
-        ctx.fillStyle = m.vencedor === 'a' ? '#5E35B1' : '#4A4458';
-        ctx.font = (m.vencedor === 'a' ? '800' : '600') + ' 21px Poppins, system-ui, sans-serif';
-        ctx.fillText(fmtFn(m.valor_a, m.fmt), ax + 18, my);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#756F86';
-        ctx.font = '600 18px Poppins, system-ui, sans-serif';
-        ctx.fillText(fitText(ctx, m.label, 220), ax + colW / 2, my);
-
-        ctx.textAlign = 'right';
-        ctx.fillStyle = m.vencedor === 'b' ? '#1565C0' : '#4A4458';
-        ctx.font = (m.vencedor === 'b' ? '800' : '600') + ' 21px Poppins, system-ui, sans-serif';
-        ctx.fillText(fmtFn(m.valor_b, m.fmt), ax + colW - 18, my);
+    document.body.appendChild(stage);
+    try {
+      const imgs = Array.from(stage.querySelectorAll('img'));
+      await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; })));
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const canvas = await h2c(stage, {
+        scale: 2,
+        backgroundColor: '#F4F1FA',
+        useCORS: true,
+        logging: false,
+        windowWidth: 420
       });
-    });
-
-    y += 546;
-
-    // Card Confronto Direto no Período
-    fillRR(ctx, 44, y, W - 88, 186, 26, '#FFFFFF', '#E5DDF5', 2);
-    const hTot = Number(h2h.total_jogos || 0);
-    const hSub = hTot === 0 ? 'Nenhum jogo' : (hTot === 1 ? '1 jogo' : `${hTot} jogos`);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#221C35';
-    ctx.font = '800 26px Poppins, system-ui, sans-serif';
-    ctx.fillText(`Confronto Direto no Período (${hSub})`, W / 2, y + 44);
-    if (!hTot) {
-      ctx.fillStyle = '#6B6480';
-      ctx.font = '600 24px Poppins, system-ui, sans-serif';
-      ctx.fillText('Nenhum jogo entre os dois times neste período.', W / 2, y + 116);
-    } else {
-      ctx.font = '800 44px Poppins, system-ui, sans-serif';
-      ctx.fillStyle = '#5E35B1'; ctx.fillText(String(h2h.vitorias_a || 0), W * 0.25, y + 104);
-      ctx.fillStyle = '#78909C'; ctx.fillText(String(h2h.empates || 0), W * 0.50, y + 104);
-      ctx.fillStyle = '#1565C0'; ctx.fillText(String(h2h.vitorias_b || 0), W * 0.75, y + 104);
-
-      ctx.fillStyle = '#6B6480';
-      ctx.font = '600 20px Poppins, system-ui, sans-serif';
-      ctx.fillText(`Vitórias ${fitText(ctx, ta.nome, 220)}`, W * 0.25, y + 148);
-      ctx.fillText(`Empates  •  Gols ${h2h.gols_a || 0} × ${h2h.gols_b || 0}`, W * 0.50, y + 148);
-      ctx.fillText(`Vitórias ${fitText(ctx, tb.nome, 220)}`, W * 0.75, y + 148);
+      await exportarOuCompartilharCanvas(canvas, filename, shareTitle);
+    } finally {
+      stage.remove();
     }
-
-    drawBrandFooter(ctx, W, H);
-    await exportarOuCompartilharCanvas(canvas, `comparativo-${ta.nome}-x-${tb.nome}.png`, `Comparativo: ${ta.nome} × ${tb.nome} — Oráculo da Bola`);
-  }
-
-  async function shareRankingImagem(rk, resumoTexto, mostrarPais, defaultPais, modoPadrao) {
-    const icon = await loadOraculoIcon();
-    const itens = (rk.itens || []).slice(0, 12);
-    const rkModo = rk.modo || modoPadrao || 'media';
-    const W = 1080;
-    const rowH = 74;
-    const cardH = 136 + itens.length * rowH + 24;
-    const H = 196 + cardH + 108;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#F4F1FA';
-    ctx.fillRect(0, 0, W, H);
-    let y = drawBrandHeader(ctx, W, rkModo === 'total' ? 'Ranking Totais' : 'Ranking Médias', icon);
-
-    fillRR(ctx, 44, y, W - 88, cardH, 26, '#FFFFFF', '#E5DDF5', 2);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#221C35';
-    ctx.font = '800 36px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, rk.stat_nome || 'Ranking', W - 140), W / 2, y + 52);
-
-    ctx.fillStyle = '#6B6480';
-    ctx.font = '600 20px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, resumoTexto || '', W - 140), W / 2, y + 96);
-
-    itens.forEach((it, idx) => {
-      const ry = y + 136 + idx * rowH;
-      if (idx > 0) {
-        ctx.fillStyle = '#EFEBF6';
-        ctx.fillRect(76, ry, W - 152, 2);
-      }
-      const cy = ry + rowH / 2;
-      // Posição
-      if (idx === 0) {
-        fillRR(ctx, 76, cy - 20, 44, 40, 12, '#EDE7F6');
-        ctx.fillStyle = '#4527A0';
-      } else {
-        ctx.fillStyle = '#756F86';
-      }
-      ctx.textAlign = 'center';
-      ctx.font = '800 24px Poppins, system-ui, sans-serif';
-      ctx.fillText(`${idx + 1}.`, 98, cy);
-
-      // Nome e país
-      const paisTxt = it.pais || defaultPais || '';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#221C35';
-      ctx.font = '700 25px Poppins, system-ui, sans-serif';
-      if (mostrarPais && paisTxt) {
-        ctx.fillText(fitText(ctx, it.time || '', 560), 140, cy - 11);
-        ctx.fillStyle = '#756F86';
-        ctx.font = '600 18px Poppins, system-ui, sans-serif';
-        ctx.fillText(fitText(ctx, paisTxt, 480), 140, cy + 16);
-      } else {
-        ctx.fillText(fitText(ctx, it.time || '', 560), 140, cy);
-      }
-
-      // Pill de jogos + Valor
-      const rawVal = rkModo === 'total' ? (it.total != null ? it.total : it.valor) : (it.media != null ? it.media : it.valor);
-      const rkIsPct = Boolean(rk.is_percent) || rk.stat_key === 'posse_de_bola' || rk.stat_key === 'duelos';
-      let valFmt = '-';
-      if (rawVal != null) {
-        let num = Number(rawVal);
-        if (rkIsPct) {
-          if (num > 0 && num <= 1.0) num = num * 100;
-          valFmt = num.toFixed(1) + '%';
-        } else if (rkModo === 'total' && Math.abs(num - Math.round(num)) < 1e-6) {
-          valFmt = Math.round(num).toLocaleString('pt-BR');
-        } else {
-          valFmt = num.toFixed(2);
-        }
-      }
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#5E35B1';
-      ctx.font = '800 30px Poppins, system-ui, sans-serif';
-      ctx.fillText(valFmt, W - 78, cy);
-
-      const valW = ctx.measureText(valFmt).width;
-      const jTxt = `${it.jogos || 0}J`;
-      ctx.font = '700 18px Poppins, system-ui, sans-serif';
-      const jW = ctx.measureText(jTxt).width + 22;
-      fillRR(ctx, W - 96 - valW - jW, cy - 16, jW, 32, 16, '#F1ECF9');
-      ctx.fillStyle = '#5E35B1';
-      ctx.textAlign = 'center';
-      ctx.fillText(jTxt, W - 96 - valW - jW / 2, cy);
-    });
-
-    drawBrandFooter(ctx, W, H);
-    await exportarOuCompartilharCanvas(canvas, `ranking-${rk.stat_nome || 'stats'}.png`, `Ranking: ${rk.stat_nome} — Oráculo da Bola`);
-  }
-
-  async function shareJogoHistoricoImagem(d) {
-    const icon = await loadOraculoIcon();
-    const allItens = [];
-    (d.grupos || []).forEach(g => {
-      (g.itens || []).forEach(it => allItens.push(it));
-    });
-    const prio = ['posse', 'xg', 'gols esperados', 'finaliza', 'chutes no gol', 'escanteio', 'passes', 'cart'];
-    const escolhidos = [];
-    const vistos = new Set();
-    prio.forEach(kw => {
-      const found = allItens.find(it => !vistos.has(it.nome) && String(it.nome || '').toLowerCase().includes(kw));
-      if (found && escolhidos.length < 8) {
-        vistos.add(found.nome);
-        escolhidos.push(found);
-      }
-    });
-    allItens.forEach(it => {
-      if (escolhidos.length < 8 && !vistos.has(it.nome)) {
-        vistos.add(it.nome);
-        escolhidos.push(it);
-      }
-    });
-
-    const W = 1080;
-    const rowH = 74;
-    const statsH = 70 + Math.max(1, escolhidos.length) * rowH + 24;
-    const H = 196 + 240 + 26 + statsH + 108;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = '#F4F1FA';
-    ctx.fillRect(0, 0, W, H);
-    let y = drawBrandHeader(ctx, W, 'Placar e Stats', icon);
-
-    // Hero placar
-    const hGrad = ctx.createLinearGradient(44, y, W - 44, y + 240);
-    hGrad.addColorStop(0, '#5E35B1');
-    hGrad.addColorStop(1, '#7E57C2');
-    fillRR(ctx, 44, y, W - 88, 240, 26, hGrad);
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '600 22px Poppins, system-ui, sans-serif';
-    ctx.fillText(fitText(ctx, `${d.nome_liga || ''} • ${d.data || ''}`, W - 140), W / 2, y + 48);
-
-    fillRR(ctx, W / 2 - 96, y + 86, 192, 82, 20, 'rgba(255,255,255,0.2)');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 48px Poppins, system-ui, sans-serif';
-    ctx.fillText(`${d.placar_casa ?? '-'} × ${d.placar_fora ?? '-'}`, W / 2, y + 128);
-
-    ctx.font = '800 30px Poppins, system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(fitText(ctx, d.time_casa || '', 340), W / 2 - 118, y + 128);
-    ctx.textAlign = 'left';
-    ctx.fillText(fitText(ctx, d.time_fora || '', 340), W / 2 + 118, y + 128);
-
-    if (d.estadio) {
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(255,255,255,0.82)';
-      ctx.font = '600 19px Poppins, system-ui, sans-serif';
-      ctx.fillText(fitText(ctx, d.estadio, W - 160), W / 2, y + 202);
-    }
-
-    y += 266;
-
-    // Card estatísticas
-    fillRR(ctx, 44, y, W - 88, statsH, 26, '#FFFFFF', '#E5DDF5', 2);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#221C35';
-    ctx.font = '800 26px Poppins, system-ui, sans-serif';
-    ctx.fillText('Principais Estatísticas da Partida', W / 2, y + 42);
-
-    escolhidos.forEach((it, idx) => {
-      const ry = y + 78 + idx * rowH;
-      const cn = it.casa_num;
-      const fn = it.fora_num;
-      const cWin = cn != null && fn != null && cn > fn;
-      const fWin = cn != null && fn != null && fn > cn;
-      ctx.textAlign = 'left';
-      ctx.fillStyle = cWin ? '#5E35B1' : '#333333';
-      ctx.font = (cWin ? '800' : '600') + ' 24px Poppins, system-ui, sans-serif';
-      ctx.fillText(String(it.casa_fmt || '-'), 84, ry + 18);
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#6B6480';
-      ctx.font = '600 21px Poppins, system-ui, sans-serif';
-      ctx.fillText(fitText(ctx, it.nome || '', 540), W / 2, ry + 18);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = fWin ? '#1565C0' : '#333333';
-      ctx.font = (fWin ? '800' : '600') + ' 24px Poppins, system-ui, sans-serif';
-      ctx.fillText(String(it.fora_fmt || '-'), W - 84, ry + 18);
-
-      let ratio = 0.5;
-      if (cn != null && fn != null && (cn > 0 || fn > 0)) {
-        ratio = Math.max(0.08, Math.min(0.92, cn / (cn + fn)));
-      }
-      const bx = 84, bw = W - 168, by = ry + 42;
-      ctx.save();
-      rrPath(ctx, bx, by, bw, 10, 5);
-      ctx.clip();
-      ctx.fillStyle = '#5E35B1'; ctx.fillRect(bx, by, bw * ratio - 2, 10);
-      ctx.fillStyle = '#1E88E5'; ctx.fillRect(bx + bw * ratio + 2, by, bw * (1 - ratio) - 2, 10);
-      ctx.restore();
-    });
-
-    drawBrandFooter(ctx, W, H);
-    await exportarOuCompartilharCanvas(canvas, `jogo-${d.time_casa}-x-${d.time_fora}.png`, `${d.time_casa} ${d.placar_casa} × ${d.placar_fora} ${d.time_fora} — Oráculo da Bola`);
   }
 
   // =========================================================================
@@ -949,7 +444,7 @@
 
   function buildNeutralToggleHtml(checked, disabled) {
     return `
-      <label class="neutral-toggle-bar ${checked ? 'checked' : ''}">
+      <label class="neutral-toggle-bar ${checked ? 'checked' : ''}" data-no-share="1">
         <input type="checkbox" id="probToggleCampoNeutro" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} />
         <div>
           <div style="font-weight:700;line-height:1.25;">🏟️ Jogo sem mandante (campo neutro)</div>
@@ -1009,7 +504,7 @@
       }
       const isNeutroFinal = Boolean(isNeutroReq || data.campo_neutro);
       const shareProbBtnHtml = `
-        <div style="margin:0 0 12px;">
+        <div style="margin:0 0 12px;" data-no-share="1">
           <button type="button" id="probBtnShareImg" class="share-img-btn">${SVG_SHARE_ICO} Compartilhar resultado em imagem</button>
         </div>`;
       body.innerHTML =
@@ -1022,7 +517,13 @@
         btnProbShare.addEventListener('click', async () => {
           btnProbShare.disabled = true;
           try {
-            await sharePrevisaoImagem(data, nomeCasa, nomeFora, isNeutroFinal);
+            const nc = cleanTeamName(nomeCasa || 'Casa');
+            const nf = cleanTeamName(nomeFora || 'Fora');
+            await capturarElementoComoImagem(body, {
+              tituloSecao: 'Probabilidade da Partida',
+              filename: `previsao-${nc}-x-${nf}.png`,
+              shareTitle: `Previsão: ${nc} × ${nf} — Oráculo da Bola`
+            });
           } finally {
             btnProbShare.disabled = false;
           }
@@ -1684,7 +1185,7 @@
               ${d.total_stats || 0} estatísticas registradas nesta partida
             </span>
           </div>
-          <div style="margin:0 0 12px;">
+          <div style="margin:0 0 12px;" data-no-share="1">
             <button type="button" id="histBtnShareImg" class="share-img-btn">${SVG_SHARE_ICO} Compartilhar jogo em imagem</button>
           </div>
         `;
@@ -1729,7 +1230,11 @@
           btnHistShare.addEventListener('click', async () => {
             btnHistShare.disabled = true;
             try {
-              await shareJogoHistoricoImagem(d);
+              await capturarElementoComoImagem(detailBody, {
+                tituloSecao: 'Estatísticas da Partida',
+                filename: `jogo-${d.time_casa}-x-${d.time_fora}.png`,
+                shareTitle: `${d.time_casa} ${d.placar_casa} × ${d.placar_fora} ${d.time_fora} — Oráculo da Bola`
+              });
             } finally {
               btnHistShare.disabled = false;
             }
@@ -2070,7 +1575,7 @@
             <section class="card">
               <div class="rk-card-head">
                 <h2>${escHtml(rk.stat_nome)}</h2>
-                <button type="button" class="share-img-mini js-share-rk" data-rk-idx="${rkIdx}" aria-label="Compartilhar ${escHtml(rk.stat_nome)} em imagem">${SVG_SHARE_ICO} Imagem</button>
+                <button type="button" class="share-img-mini js-share-rk" data-no-share="1" data-rk-idx="${rkIdx}" aria-label="Compartilhar ${escHtml(rk.stat_nome)} em imagem">${SVG_SHARE_ICO} Imagem</button>
               </div>
               <table class="stats-card-table"><tbody>${rowsHtml}</tbody></table>
             </section>`;
@@ -2080,10 +1585,16 @@
           btn.addEventListener('click', async () => {
             const idx = Number(btn.dataset.rkIdx);
             const rkObj = rankings[idx];
-            if (!rkObj) return;
+            const cardEl = btn.closest('section.card');
+            if (!rkObj || !cardEl) return;
             btn.disabled = true;
             try {
-              await shareRankingImagem(rkObj, resumoAtual, mostrarPaisSub, state.pais, state.modo);
+              await capturarElementoComoImagem(cardEl, {
+                tituloSecao: 'Rankings e Estatísticas',
+                subtitulo: resumoAtual,
+                filename: `ranking-${rkObj.stat_nome || 'stats'}.png`,
+                shareTitle: `Ranking: ${rkObj.stat_nome} — Oráculo da Bola`
+              });
             } finally {
               btn.disabled = false;
             }
@@ -2498,7 +2009,7 @@
             ${statsHtml}
           </section>
 
-          <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;">
+          <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;" data-no-share="1">
             <button type="button" id="cmpBtnShareImg" class="share-img-btn">${SVG_SHARE_ICO} Compartilhar comparativo em imagem</button>
             <button type="button" id="cmpBtnSimular" class="app-btn">⚡ Simular partida entre eles agora</button>
           </div>
@@ -2509,7 +2020,11 @@
           btnCmpShare.addEventListener('click', async () => {
             btnCmpShare.disabled = true;
             try {
-              await shareComparativoImagem(d, fmtCmpVal);
+              await capturarElementoComoImagem(resEl, {
+                tituloSecao: 'Comparar Dois Times',
+                filename: `comparativo-${ta.nome}-x-${tb.nome}.png`,
+                shareTitle: `Comparativo: ${ta.nome} × ${tb.nome} — Oráculo da Bola`
+              });
             } finally {
               btnCmpShare.disabled = false;
             }
