@@ -2,7 +2,7 @@
 (function () {
   const API_BASE = window.ORACULO_API_BASE || 'https://thiagocfa-meu-app-futebol.hf.space/api';
   const APP_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.oraculobola.app&pcampaignid=web_share';
-  const SITE_SHARE_URL = window.ORACULO_SITE_URL || 'https://thiagocfa.github.io/oraculodabola-site';
+  const SITE_SHARE_URL = window.ORACULO_SITE_URL || 'https://oraculodabola.com.br';
 
   const STATS_REMOVIDAS = new Set([
     'Chutes Fora do Gol', 'Gols Evitados',

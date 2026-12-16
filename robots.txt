@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thiagocfa.github.io/oraculodabola-site/sitemap.xml
+Sitemap: https://oraculodabola.com.br/sitemap.xml
