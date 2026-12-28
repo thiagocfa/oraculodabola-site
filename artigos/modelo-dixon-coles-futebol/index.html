@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado | Oráculo da Bola</title>
+  <meta name="description" content="Descubra como o famoso artigo de Mark Dixon e Stuart Coles corrigiu o principal viés do Poisson clássico em placares baixos no futebol." />
+  <meta name="robots" content="index, follow" />
+  
+  <link rel="canonical" href="https://oraculodabola.com.br/artigos/modelo-dixon-coles-futebol/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado | Oráculo da Bola" />
+  <meta property="og:description" content="Descubra como o famoso artigo de Mark Dixon e Stuart Coles corrigiu o principal viés do Poisson clássico em placares baixos no futebol." />
+  <meta property="og:url" content="https://oraculodabola.com.br/artigos/modelo-dixon-coles-futebol/" />
+  <meta property="og:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado | Oráculo da Bola" />
+  <meta name="twitter:description" content="Descubra como o famoso artigo de Mark Dixon e Stuart Coles corrigiu o principal viés do Poisson clássico em placares baixos no futebol." />
+  <meta name="twitter:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261228202539" />
+  <meta name="google-adsense-account" content="ca-pub-4731144182089958" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4731144182089958" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado", "description": "Descubra como o famoso artigo de Mark Dixon e Stuart Coles corrigiu o principal viés do Poisson clássico em placares baixos no futebol.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "pt-BR", "author": {"@type": "Organization", "name": "Oráculo da Bola", "url": "https://oraculodabola.com.br"}, "publisher": {"@type": "Organization", "name": "Oráculo da Bola", "url": "https://oraculodabola.com.br"}, "mainEntityOfPage": "https://oraculodabola.com.br/artigos/modelo-dixon-coles-futebol/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://oraculodabola.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Artigos", "item": "https://oraculodabola.com.br/artigos/"}, {"@type": "ListItem", "position": 3, "name": "Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado", "item": "https://oraculodabola.com.br/artigos/modelo-dixon-coles-futebol/"}]}</script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Modelo Dixon-Coles</div>
+      <a class="appbar-btn" href="../../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+        <article class="card art-prose" style="padding:18px;">
+          <div class="art-meta"><span>Modelagem Estatística</span><span>·</span><span>6 min de leitura</span></div>
+          <h1>Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado</h1>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;"><em>Por equipe editorial Oráculo da Bola</em></p>
+          
+      <p>
+        Quem já testou a <a href="../distribuicao-de-poisson-no-futebol/">distribuição de Poisson tradicional</a> em milhares de
+        partidas reais de futebol rapidamente percebe um padrão curioso: o modelo subestima sistematicamente a frequência de
+        <strong>0×0 e 1×1</strong> e, em contrapartida, superestima levemente os placares <strong>1×0 e 0×1</strong>.
+        Em 1997, os estatísticos britânicos <strong>Mark Dixon e Stuart Coles</strong> publicaram um estudo pioneiro na
+        <em>Royal Statistical Society</em> demonstrando exatamente por que isso ocorre — e propuseram uma correção elegante
+        que até hoje é referência mundial em modelagem esportiva.
+      </p>
+
+      <h2>Por que os gols no futebol não são totalmente independentes?</h2>
+      <p>
+        Na matemática pura do Poisson bivariado independente, marcar um gol não mudaria a probabilidade de o adversário marcar.
+        No campo real, porém, o placar transforma o comportamento tático das duas equipes:
+      </p>
+      <ul>
+        <li><strong>Proteção do resultado mínimo:</strong> quando um time abre 1×0 no segundo tempo, tende a baixar as linhas, gastar tempo e reduzir a exposição — o que altera a taxa de gols nos minutos finais.</li>
+        <li><strong>Conformismo mútuo no empate:</strong> em jogos equilibrados de pontos corridos ou partidas de ida em mata-mata, um 0×0 ou 1×1 nos 15 minutos finais costuma ser aceitável para ambos os lados, diminuindo o apetite por risco.</li>
+        <li><strong>Dependência concentrada nos placares baixos:</strong> Dixon e Coles comprovaram empiricamente que essa correlação entre os dois placares é forte justamente nas quatro células mais comuns: <strong>0×0, 1×0, 0×1 e 1×1</strong>. Acima de 2 gols por lado, a independência já funciona muito bem.</li>
+      </ul>
+
+      <h2>Como funciona o parâmetro ρ (rho) de Dixon-Coles</h2>
+      <p>
+        A grande sacada do modelo Dixon-Coles é introduzir um único fator de ajuste chamado <strong>τ (tau)</strong>, controlado por um
+        parâmetro de correlação <strong>ρ (rho)</strong> — geralmente um número negativo pequeno (algo em torno de -0,05 a -0,13,
+        dependendo da liga):
+      </p>
+      <ul>
+        <li>Para <strong>0×0:</strong> a probabilidade original é multiplicada por <code>1 - λ<sub>casa</sub> × λ<sub>fora</sub> × ρ</code> (como ρ é negativo, o resultado <strong>aumenta</strong> a chance de 0×0).</li>
+        <li>Para <strong>1×0:</strong> multiplicada por <code>1 + λ<sub>fora</sub> × ρ</code> (<strong>reduz</strong> levemente a chance de 1×0).</li>
+        <li>Para <strong>0×1:</strong> multiplicada por <code>1 + λ<sub>casa</sub> × ρ</code> (<strong>reduz</strong> levemente a chance de 0×1).</li>
+        <li>Para <strong>1×1:</strong> multiplicada por <code>1 - ρ</code> (<strong>aumenta</strong> a chance de 1×1).</li>
+        <li>Para <strong>todos os outros placares:</strong> fator igual a 1 (inalterado).</li>
+      </ul>
+      <p>
+        O resultado matemático é notável: sem distorcer a média de gols esperada da partida, o modelo redistribui alguns pontos
+        percentuais entre 1×0/0×1 e 0×0/1×1, alinhando a curva prevista à realidade observada em décadas de campeonatos profissionais.
+      </p>
+
+      <h2>Decaimento temporal: jogos recentes valem mais</h2>
+      <p>
+        A segunda grande contribuição do trabalho de Dixon e Coles foi a <strong>ponderação exponencial pelo tempo</strong>.
+        No futebol, elencos mudam a cada janela de transferências, treinadores são trocados e o ritmo físico oscila ao longo da
+        temporada. Uma vitória conquistada há duas semanas diz muito mais sobre a forma atual de um time do que um jogo disputado
+        há oito meses.
+      </p>
+      <p>
+        Por isso, ao cruzar o modelo estatístico com janelas móveis de desempenho — algo que você pode explorar diretamente na
+        ferramenta <a href="../../comparar-times/">Comparar Dois Times</a> (alternando entre 5 jogos, 20 jogos, ano atual e longo prazo)
+        e nos <a href="../../melhores-stats/">Rankings e Estatísticas</a> —, consegue-se equilibrar <strong>momento recente</strong> e
+        <strong>consistência estrutural</strong>.
+      </p>
+
+      <h2>Onde o Dixon-Coles faz mais diferença prática?</h2>
+      <p>
+        A correção de Dixon-Coles brilha especialmente em três cenários do calendário de futebol:
+      </p>
+      <ol>
+        <li><strong>Ligas defensivas ou muito equilibradas:</strong> campeonatos como a Série B brasileira, a Segunda Divisão argentina ou a Ligue 2 francesa têm grande concentração de partidas terminando 0×0 ou 1×1.</li>
+        <li><strong>Clássicos e duelos diretos de parte de cima da tabela:</strong> quando dois times de força semelhante se enfrentam, o Poisson puro costuma subestimar o empate em 2 a 4 pontos percentuais.</li>
+        <li><strong>Mercados de gols totais (Under 2.5 e Ambos Marcam):</strong> corrigir o peso do 0×0 e do 1×1 melhora diretamente a calibração da probabilidade de menos de 2,5 gols e de BTTS.</li>
+      </ol>
+
+      <h2>Conclusão</h2>
+      <p>
+        No <strong>Oráculo da Bola</strong>, combinamos previsões de gols esperados geradas por Machine Learning com a estrutura de
+        Poisson ajustada por Dixon-Coles e memória histórica (k-NN). O objetivo não é "adivinhar o futuro", mas eliminar vieses
+        conhecidos da estatística básica para entregar probabilidades mais fiéis ao futebol real. Experimente testar diferentes
+        confrontos na <a href="../../probabilidade/">Agenda por Liga</a> e compare como a chance de empate reage em jogos truncados
+        versus partidas abertas.
+      </p>
+        
+          <hr class="divider" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+            <a class="app-btn" style="flex:1;min-width:170px;padding:11px 14px;font-size:0.88rem;" href="../../probabilidade/">Ver Próximos Jogos</a>
+            <a class="app-btn app-btn-outline" style="flex:1;min-width:170px;padding:11px 14px;font-size:0.88rem;" href="../../faca-do-seu-jeito/">Simular Partida</a>
+          </div>
+        </article>
+
+        <section class="editorial-card">
+          <h2>Continue lendo</h2>
+          <div class="art-grid">
+          <a class="art-card" href="../distribuicao-de-poisson-no-futebol/">
+            <div class="art-meta"><span>Modelagem Estatística</span><span>·</span><span>6 min de leitura</span></div>
+            <div class="art-title">Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares</div>
+          </a>
+          <a class="art-card" href="../expected-goals-xg-guia-completo/">
+            <div class="art-meta"><span>Métricas Avançadas</span><span>·</span><span>7 min de leitura</span></div>
+            <div class="art-title">O Que é Expected Goals (xG) e Como Analisar Qualidade de Finalizações</div>
+          </a>
+          <a class="art-card" href="../elo-rating-no-futebol/">
+            <div class="art-meta"><span>Metodologia</span><span>·</span><span>6 min de leitura</span></div>
+            <div class="art-title">Elo Rating no Futebol: Medindo a Força Real de Clubes e Seleções</div>
+          </a></div>
+          <p style="margin:12px 0 0;font-size:0.86rem;"><a href="../">← Ver todos os artigos</a></p>
+        </section>
+        
+  </main>
+
+  
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../../artigos/">Artigos</a>
+      <a href="../../guia/">Guia de Estatísticas</a>
+      <a href="../../sobre/">Sobre</a>
+      <a href="../../privacidade/">Privacidade</a>
+      <a href="../../termos/">Termos</a>
+      <a href="../../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+  
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <a class="bn-item " href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Início</span></a>
+      <a class="bn-item " href="../../probabilidade/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span>Agenda</span></a>
+      <a id="bnFabSimular" class="bn-fab-wrap" href="../../faca-do-seu-jeito/" aria-label="Simular Qualquer Jogo">
+        <span class="bn-fab"><img class="bn-fab-img" src="../../assets/oraculo_icone.png" alt="Simular" /></span>
+        <span class="bn-fab-lbl">Simular</span>
+      </a>
+      <a class="bn-item " href="../../melhores-stats/"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg><span>Rankings</span></a>
+      <a class="bn-item " href="../../jogos-por-time/"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Buscar</span></a>
+    </div>
+  </nav>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../../"; window.ORACULO_SITE_URL = "https://oraculodabola.com.br";</script>
+  <script src="../../assets/app.js?v=20261228202539"></script>
+</body>
+</html>

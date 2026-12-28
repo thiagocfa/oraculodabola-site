@@ -1748,3 +1748,125 @@ a:hover { text-decoration: underline; }
 .hist-suggest-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
 .hist-suggest-sub { font-size: 0.74rem; color: var(--muted); }
 .hist-suggest-msg { padding: 12px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+
+/* Destaques na Home, Probabilidades na Agenda, Raio-X por Liga e Artigos */
+.home-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.home-section-head h2 { margin: 0; font-size: 1.02rem; color: var(--primary-dark); }
+.home-section-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-match-list { display: flex; flex-direction: column; gap: 8px; }
+.home-match-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: #FAF8FE;
+  border: 1px solid #E7DFF5;
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.home-match-card:hover { background: #F2ECFC; border-color: #C9B7EC; }
+.home-match-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.home-match-teams { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+.home-match-probs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.prob-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #EDE7F6;
+  color: var(--primary-dark);
+}
+.prob-pill-muted { background: #F1F1F4; color: #555; }
+.agenda-match-col { display: flex; flex-direction: column; flex: 1; min-width: 0; text-align: left; }
+.agenda-probs-inline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: 2px;
+  opacity: 0.88;
+}
+.league-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+@media (min-width: 480px) {
+  .league-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.league-kpi-box {
+  background: #F6F2FC;
+  border: 1px solid #E6DCF6;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.league-kpi-val { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); }
+.league-kpi-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.art-grid { display: flex; flex-direction: column; gap: 10px; }
+.art-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: #FAF8FE;
+  border: 1px solid #E7DFF5;
+  border-radius: 13px;
+  padding: 13px 14px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.art-card:hover { background: #F2ECFC; border-color: #C9B7EC; }
+.art-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.art-title { font-size: 0.96rem; font-weight: 700; color: var(--text); line-height: 1.32; }
+.art-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.art-prose h1 { font-size: 1.38rem; color: var(--primary-dark); line-height: 1.28; margin: 4px 0 8px; }
+.art-prose h2 { font-size: 1.08rem; color: var(--primary-dark); margin: 18px 0 8px; }
+.art-prose p { font-size: 0.92rem; line-height: 1.65; color: #2D2A38; margin-bottom: 11px; }
+.art-prose ul, .art-prose ol { margin: 6px 0 12px 20px; font-size: 0.91rem; line-height: 1.62; color: #2D2A38; }
+.art-prose li { margin-bottom: 6px; }
+.art-prose code {
+  background: #F2ECFC;
+  color: var(--primary-dark);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+.mbtn-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5E35B1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oráculo da Bola" />
+  <title>Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares | Oráculo da Bola</title>
+  <meta name="description" content="Entenda como a distribuição de Poisson transforma médias de ataque e defesa em probabilidades reais de 1×0, 2×1, vitória, empate e Over 2.5." />
+  <meta name="robots" content="index, follow" />
+  
+  <link rel="canonical" href="https://oraculodabola.com.br/artigos/distribuicao-de-poisson-no-futebol/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Oráculo da Bola" />
+  <meta property="og:title" content="Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares | Oráculo da Bola" />
+  <meta property="og:description" content="Entenda como a distribuição de Poisson transforma médias de ataque e defesa em probabilidades reais de 1×0, 2×1, vitória, empate e Over 2.5." />
+  <meta property="og:url" content="https://oraculodabola.com.br/artigos/distribuicao-de-poisson-no-futebol/" />
+  <meta property="og:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares | Oráculo da Bola" />
+  <meta name="twitter:description" content="Entenda como a distribuição de Poisson transforma médias de ataque e defesa em probabilidades reais de 1×0, 2×1, vitória, empate e Over 2.5." />
+  <meta name="twitter:image" content="https://oraculodabola.com.br/assets/oraculo_logo.png" />
+  <link rel="icon" type="image/png" href="../../assets/oraculo_icone.png" />
+  <link rel="apple-touch-icon" href="../../assets/oraculo_icone.png" />
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261228202539" />
+  <meta name="google-adsense-account" content="ca-pub-4731144182089958" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4731144182089958" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares", "description": "Entenda como a distribuição de Poisson transforma médias de ataque e defesa em probabilidades reais de 1×0, 2×1, vitória, empate e Over 2.5.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "pt-BR", "author": {"@type": "Organization", "name": "Oráculo da Bola", "url": "https://oraculodabola.com.br"}, "publisher": {"@type": "Organization", "name": "Oráculo da Bola", "url": "https://oraculodabola.com.br"}, "mainEntityOfPage": "https://oraculodabola.com.br/artigos/distribuicao-de-poisson-no-futebol/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://oraculodabola.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Artigos", "item": "https://oraculodabola.com.br/artigos/"}, {"@type": "ListItem", "position": 3, "name": "Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares", "item": "https://oraculodabola.com.br/artigos/distribuicao-de-poisson-no-futebol/"}]}</script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-btn" href="../" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+      <div class="appbar-title">Poisson no Futebol</div>
+      <a class="appbar-btn" href="../../" aria-label="Início" style="justify-self:end;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+        <article class="card art-prose" style="padding:18px;">
+          <div class="art-meta"><span>Modelagem Estatística</span><span>·</span><span>6 min de leitura</span></div>
+          <h1>Distribuição de Poisson no Futebol: Como Calcular Probabilidades de Placares</h1>
+          <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;"><em>Por equipe editorial Oráculo da Bola</em></p>
+          
+      <p>
+        Quando olhamos para uma partida de futebol antes do apito inicial, uma das perguntas mais naturais é:
+        <strong>qual a probabilidade real de cada placar acontecer?</strong> Embora o futebol seja decidido em detalhes
+        imprevisíveis dentro de campo, a matemática oferece uma base sólida para estimar cenários prováveis a partir
+        do histórico de desempenho das equipes. Entre todas as ferramentas quantitativas usadas na análise esportiva moderna,
+        a <strong>Distribuição de Poisson</strong> ocupa um papel central.
+      </p>
+
+      <h2>O que é a Distribuição de Poisson?</h2>
+      <p>
+        A distribuição de Poisson é uma função probabilística clássica criada para modelar eventos discretos e relativamente
+        raros que ocorrem dentro de um intervalo fixo de tempo — exatamente como os <strong>gols durante 90 minutos de jogo</strong>.
+        Ela precisa de apenas um parâmetro por equipe: o chamado <em>lambda</em> (λ), que representa a <strong>expectativa média de gols</strong>
+        daquele time na partida.
+      </p>
+      <p>
+        A fórmula calcula a chance de um time marcar exatamente <em>k</em> gols (0, 1, 2, 3, 4…) dado o seu λ:
+        <code>P(X = k) = (e<sup>-λ</sup> × λ<sup>k</sup>) / k!</code>. Na prática, se um mandante tem expectativa de marcar
+        <strong>1,60 gol</strong> em casa, a distribuição de Poisson atribui aproximadamente:
+      </p>
+      <ul>
+        <li><strong>0 gols:</strong> 20,2% de probabilidade</li>
+        <li><strong>1 gol:</strong> 32,3% de probabilidade</li>
+        <li><strong>2 gols:</strong> 25,8% de probabilidade</li>
+        <li><strong>3 gols:</strong> 13,8% de probabilidade</li>
+        <li><strong>4 ou mais gols:</strong> 7,9% de probabilidade</li>
+      </ul>
+
+      <h2>Como estimar o λ (expectativa de gols) de cada time</h2>
+      <p>
+        Usar simplesmente a média bruta de gols de um clube costuma gerar distorções, porque nem todos os campeonatos têm o
+        mesmo ritmo ofensivo e nem todos os adversários oferecem a mesma resistência. Por isso, modelos estatísticos sérios
+        decompõem o cálculo em quatro fatores principais:
+      </p>
+      <ol>
+        <li><strong>Força ofensiva do mandante em casa:</strong> quantos gols o time marca como mandante em relação à média da liga.</li>
+        <li><strong>Fragilidade defensiva do visitante fora:</strong> quantos gols o adversário sofre atuando longe de seus domínios em comparação à média do campeonato.</li>
+        <li><strong>Média de gols da competição:</strong> uma liga como a Bundesliga ou a Eredivisie costuma superar 2,9 gols por jogo, enquanto torneios mais truncados ficam próximos de 2,2 gols.</li>
+        <li><strong>Indicadores subjacentes (xG e finalizações):</strong> no <a href="../../faca-do-seu-jeito/">Simulador do Oráculo da Bola</a>, o λ não vem apenas de placares passados — um algoritmo de Machine Learning (XGBoost) combina xG, finalizações de dentro da área, posse, escanteios e força Elo dos oponentes para prever uma expectativa de gols muito mais estável.</li>
+      </ol>
+
+      <h2>Da matriz de placares às probabilidades 1X2 e Over/Under</h2>
+      <p>
+        Depois de estimar λ<sub>casa</sub> e λ<sub>fora</sub>, montamos uma <strong>matriz de placares</strong> cruzando todas as
+        combinações possíveis de gols (de 0×0 até 6×6 ou mais). Supondo, por exemplo, λ<sub>casa</sub> = 1,60 e λ<sub>fora</sub> = 1,10:
+      </p>
+      <ul>
+        <li><strong>Vitória da Casa (1):</strong> soma das probabilidades de todos os placares em que o mandante marca mais gols (1×0, 2×0, 2×1, 3×0, 3×1…).</li>
+        <li><strong>Empate (X):</strong> soma da diagonal principal da matriz (0×0, 1×1, 2×2, 3×3…).</li>
+        <li><strong>Vitória do Visitante (2):</strong> soma dos placares em que o visitante vence (0×1, 0×2, 1×2…).</li>
+        <li><strong>Mais de 2,5 gols (Over 2.5):</strong> soma de todos os placares cuja soma de gols é maior ou igual a 3 (2×1, 3×0, 2×2…).</li>
+        <li><strong>Ambos Marcam (BTTS Sim):</strong> soma de todos os placares em que nenhum dos dois lados fica em zero (1×1, 2×1, 1×2, 2×2…).</li>
+      </ul>
+
+      <h2>Limitações práticas do Poisson puro</h2>
+      <p>
+        Apesar de extremamente útil, a distribuição de Poisson padrão parte de duas premissas simplificadoras que precisam de
+        ajuste fino no futebol profissional:
+      </p>
+      <ul>
+        <li><strong>Independência entre os times:</strong> o Poisson clássico assume que os gols do mandante e do visitante acontecem de forma totalmente independente. Na realidade, um jogo empatado em 0×0 aos 75 minutos faz os dois técnicos adotarem posturas mais cautelosas — aumentando levemente a chance de empates baixos. É exatamente isso que a <a href="../modelo-dixon-coles-futebol/">correção de Dixon-Coles</a> resolve.</li>
+        <li><strong>Ausência de contexto extracampo:</strong> desfalques de última hora, time reserva priorizando mata-mata continental, altitude extrema ou chuva pesada alteram o ritmo real da partida.</li>
+      </ul>
+
+      <h2>Como aplicar esse conceito nas suas análises</h2>
+      <p>
+        Ao consultar a <a href="../../probabilidade/">Agenda de Probabilidades</a> ou montar um confronto personalizado no
+        <a href="../../faca-do-seu-jeito/">Faça do seu jeito</a>, observe sempre a relação entre a expectativa total de gols e as
+        probabilidades 1X2. Confrontos com λ total abaixo de 2,10 tendem a concentrar grande massa probabilística em 0×0, 1×0 e 1×1,
+        elevando naturalmente a chance de empate. Já jogos com λ acima de 3,00 costumam abrir espaço para placares movimentados e
+        maior variância.
+      </p>
+      <p>
+        Entender a distribuição de Poisson ajuda a abandonar a intuição isolada e interpretar o futebol sob a ótica de
+        <strong>cenários prováveis</strong> — sabendo que mesmo um favorito com 65% de probabilidade ainda não vencerá em 35% das vezes.
+      </p>
+        
+          <hr class="divider" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+            <a class="app-btn" style="flex:1;min-width:170px;padding:11px 14px;font-size:0.88rem;" href="../../probabilidade/">Ver Próximos Jogos</a>
+            <a class="app-btn app-btn-outline" style="flex:1;min-width:170px;padding:11px 14px;font-size:0.88rem;" href="../../faca-do-seu-jeito/">Simular Partida</a>
+          </div>
+        </article>
+
+        <section class="editorial-card">
+          <h2>Continue lendo</h2>
+          <div class="art-grid">
+          <a class="art-card" href="../modelo-dixon-coles-futebol/">
+            <div class="art-meta"><span>Modelagem Estatística</span><span>·</span><span>6 min de leitura</span></div>
+            <div class="art-title">Modelo Dixon-Coles: Por Que Empates 0×0 e 1×1 Acontecem Mais do Que o Esperado</div>
+          </a>
+          <a class="art-card" href="../expected-goals-xg-guia-completo/">
+            <div class="art-meta"><span>Métricas Avançadas</span><span>·</span><span>7 min de leitura</span></div>
+            <div class="art-title">O Que é Expected Goals (xG) e Como Analisar Qualidade de Finalizações</div>
+          </a>
+          <a class="art-card" href="../elo-rating-no-futebol/">
+            <div class="art-meta"><span>Metodologia</span><span>·</span><span>6 min de leitura</span></div>
+            <div class="art-title">Elo Rating no Futebol: Medindo a Força Real de Clubes e Seleções</div>
+          </a></div>
+          <p style="margin:12px 0 0;font-size:0.86rem;"><a href="../">← Ver todos os artigos</a></p>
+        </section>
+        
+  </main>
+
+  
+
+  <footer class="disclaimer-footer">
+    <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
+    <div class="legal-mini-links">
+      <a href="../../artigos/">Artigos</a>
+      <a href="../../guia/">Guia de Estatísticas</a>
+      <a href="../../sobre/">Sobre</a>
+      <a href="../../privacidade/">Privacidade</a>
+      <a href="../../termos/">Termos</a>
+      <a href="../../contato/">Contato</a>
+      <a href="https://play.google.com/store/apps/details?id=com.oraculobola.app&amp;pcampaignid=web_share" target="_blank" rel="noopener">App Android</a>
+    </div>
+  </footer>
+  
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <a class="bn-item " href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Início</span></a>
+      <a class="bn-item " href="../../probabilidade/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span>Agenda</span></a>
+      <a id="bnFabSimular" class="bn-fab-wrap" href="../../faca-do-seu-jeito/" aria-label="Simular Qualquer Jogo">
+        <span class="bn-fab"><img class="bn-fab-img" src="../../assets/oraculo_icone.png" alt="Simular" /></span>
+        <span class="bn-fab-lbl">Simular</span>
+      </a>
+      <a class="bn-item " href="../../melhores-stats/"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-5h2v5zm4 0h-2V7h2v10zm4 0h-2v-7h2v7z"/></svg><span>Rankings</span></a>
+      <a class="bn-item " href="../../jogos-por-time/"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Buscar</span></a>
+    </div>
+  </nav>
+
+  <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../../"; window.ORACULO_SITE_URL = "https://oraculodabola.com.br";</script>
+  <script src="../../assets/app.js?v=20261228202539"></script>
+</body>
+</html>

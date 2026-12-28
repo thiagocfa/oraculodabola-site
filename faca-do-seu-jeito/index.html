@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/styles.css?v=20261228112040" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261228202539" />
   <meta name="google-adsense-account" content="ca-pub-4731144182089958" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4731144182089958" crossorigin="anonymous"></script>
   
@@ -90,16 +90,24 @@
         <h2>Como o simulador escolhe o melhor modelo</h2>
         <p>
           O modo <strong>Faça do seu jeito</strong> permite simular qualquer confronto entre clubes e seleções da nossa base —
-          mesmo equipes de divisões, países ou continentes diferentes.
+          mesmo equipes de divisões, países ou continentes diferentes. O motor preditivo seleciona automaticamente a melhor hierarquia estatística disponível:
         </p>
         <ul>
-          <li><strong>1º Modelo da Liga:</strong> quando os dois times jogam o mesmo campeonato, usamos o modelo treinado especificamente com os padrões daquela liga.</li>
-          <li><strong>2º Modelo do País ou Continente:</strong> para duelos entre divisões diferentes ou torneios continentais (como Libertadores e Champions), selecionamos automaticamente o modelo regional.</li>
-          <li><strong>3º Modelo Global:</strong> para amistosos internacionais, Copa do Mundo ou confrontos intercontinentais, entra em ação o modelo global calibrado com toda a base histórica.</li>
+          <li><strong>1º Modelo da Liga:</strong> quando os dois times jogam o mesmo campeonato, usamos o modelo treinado especificamente com os padrões de gols, escanteios e mando de campo daquela liga.</li>
+          <li><strong>2º Modelo do País ou Continente:</strong> para duelos entre divisões diferentes ou torneios continentais (como Copa do Brasil, Libertadores e Champions League), selecionamos automaticamente o modelo regional.</li>
+          <li><strong>3º Modelo Global:</strong> para amistosos internacionais, Copa do Mundo ou confrontos intercontinentais, entra em ação o modelo global calibrado com toda a base histórica e diferenças de Elo Rating.</li>
         </ul>
+        <h3>Quando ativar o modo Campo Neutro?</h3>
+        <p>
+          Em finais únicas, Supercopas, torneios de seleções (Copa do Mundo, Copa América, Eurocopa) ou jogos com mando invertido,
+          ativar a opção <strong>Campo Neutro</strong> faz o sistema executar duas simulações invertendo mandante e visitante
+          (<em>A × B</em> e <em>B × A</em>) e calcular a média simétrica entre ambas, eliminando o viés do fator casa.
+        </p>
         <p style="margin-bottom:0;">
-          Quando a opção <strong>Campo Neutro</strong> está marcada, o sistema executa duas simulações invertendo mandante e visitante e calcula a média entre ambas.
-          Veja todos os detalhes técnicos no <a href="../guia/">Guia de Estatísticas e Metodologia</a>.
+          Para entender os bastidores matemáticos, leia nossos artigos sobre
+          <a href="../artigos/mando-de-campo-e-campo-neutro/">Mando de Campo e Campo Neutro</a>,
+          <a href="../artigos/distribuicao-de-poisson-no-futebol/">Distribuição de Poisson</a> e o
+          <a href="../guia/">Guia de Estatísticas e Metodologia</a>.
         </p>
       </article>
     </div>
@@ -146,6 +154,7 @@
   <footer class="disclaimer-footer">
     <p class="disclaimer-text">Lembre-se: o futebol é imprevisível. As estimativas deste site são baseadas em Machine Learning e dados históricos, servindo como uma ferramenta de análise, não como garantia de resultado.</p>
     <div class="legal-mini-links">
+      <a href="../artigos/">Artigos</a>
       <a href="../guia/">Guia de Estatísticas</a>
       <a href="../sobre/">Sobre</a>
       <a href="../privacidade/">Privacidade</a>
@@ -169,6 +178,6 @@
   </nav>
 
   <script>window.ORACULO_API_BASE = "https://thiagocfa-meu-app-futebol.hf.space/api"; window.ORACULO_PREFIX = "../"; window.ORACULO_SITE_URL = "https://oraculodabola.com.br";</script>
-  <script src="../assets/app.js?v=20261228112040"></script>
+  <script src="../assets/app.js?v=20261228202539"></script>
 </body>
 </html>
