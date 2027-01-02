@@ -1,8 +1,8 @@
-const CACHE_NAME = 'oraculo-pwa-20270101073544';
+const CACHE_NAME = 'oraculo-pwa-20270102074511';
 const CORE_ASSETS = [
   './',
-  './assets/styles.css?v=20270101073544',
-  './assets/app.js?v=20270101073544',
+  './assets/styles.css?v=20270102074511',
+  './assets/app.js?v=20270102074511',
   './assets/oraculo_logo.png',
   './assets/oraculo_icone.png',
   './manifest.json'
